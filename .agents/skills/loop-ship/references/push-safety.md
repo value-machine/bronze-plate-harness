@@ -139,7 +139,7 @@ Reconcile, then re-promote. Typical cause: the same logical change landed on **`
 
 1. Confirm: `git log --oneline --graph origin/main origin/develop -10` shows sibling commits after one parent.
 2. On **`develop`**: `git checkout develop && git pull origin develop && git merge origin/main` (healing merge — **not** the forbidden routine back-merge loop).
-3. Push `develop`; wait until CI `test` is green on the new tip.
+3. Push `develop`; run `pnpm ci:wait <new tip sha>` and continue when it exits 0.
 4. Re-run the pre-promote check; then `gh workflow run promote-to-production.yml`.
 
 **Prevention:** Model B — no app PRs to `main`; no duplicate landing on `main` + `develop`. Model A — squash PRs target **`develop` only**; promote is the only path to `main`.

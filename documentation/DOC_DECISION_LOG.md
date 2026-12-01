@@ -7,6 +7,15 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## ci-wait — claude/epic-babbage-2wjwwf
+
+Model B threads wait on the first finished CI run that contains their commit instead of chasing cancelled runs.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Model B CI watching | closed | After each push, a thread runs `pnpm ci:wait <sha>` in the background; a cancelled run is never a failure; on exit 1 it checks the printed commits to see whether its lap broke it. Replaces "report the commit URL and stop" | owner | Built in the boilerplate so B forks get it on sync (owner pick over "fork realigns" and "fix in the fork"). Rejected: dropping cancel-in-progress (cost) |
+| D2 | Which run settles a commit | closed | The oldest completed, non-cancelled, non-skipped `ci.yml` run whose head contains the commit (`git merge-base --is-ancestor`) | loop-plan | `--workflow ci.yml` by default, because `gh run list --branch` also lists Release Please and other workflows |
+
 ## foundations — claude/epic-babbage-2wjwwf
 
 Challenge foundations, don't inherit them: compare precedents against the standard technique, treat a wrong foundation as a lesson's cause, label stand-ins, and check the foundation before a third patch of a kind.
