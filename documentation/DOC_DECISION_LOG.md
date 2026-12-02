@@ -7,6 +7,16 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## afk-board — claude/epic-babbage-2wjwwf
+
+Away-switch work collects on the test board: test cards, question cards, and one run summary when nothing is left to build.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Away switch uses the board | closed | With the away switch on and artifacts available, Stop 2 handoffs go to a test board even without an orchestrator (run `away-<date>`) | owner | Verdicts stay Pass / Change / Drop, consistent with chat and the orchestrator board |
+| D2 | Parked questions | closed | A question that parks a lap under the away switch becomes a question card with the question tool's options; the pick counts as a chat answer | owner | — |
+| D3 | End of an away stretch or run | closed | One run summary on the board (built, to test, questions, merged without a test with watch lines) and one chat line with the link; no-owner-test merges put their watch line on the board's Done list | owner | Replaces "question tool for the first parked item" where artifacts exist |
+
 ## ci-wait — claude/epic-babbage-2wjwwf
 
 Model B threads wait on the first finished CI run that contains their commit instead of chasing cancelled runs.
