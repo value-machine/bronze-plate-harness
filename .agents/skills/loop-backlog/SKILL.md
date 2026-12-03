@@ -38,7 +38,7 @@ First half of **Stop 1**. When this skill is done, `app-tasks.json` is accurate 
 
    An open PR whose preview the owner hasn't tested is **waiting on the owner**, not landed.
 4. **Rank** (order = priority, skill-loop D16):
-   1. **Blockers and prerequisites**: untested previews (Stop 2 waiting, skill-loop D45), seeded onboarding tasks a fork still needs (skill-loop D41), and anything that blocks another task.
+   1. **Blockers and prerequisites**: untested previews (Stop 2 waiting, skill-loop D45), seeded onboarding tasks a fork still needs (skill-loop D41), and anything that blocks another task, including an open earlier slice of the same outcome ([`loop-refine/references/outcome-slices.md`](../loop-refine/references/outcome-slices.md) § Order).
    2. Then **value per size**: vision fit and the owner's past feedback, divided by a rough size (XS / S / M). With the adapter on, add impact × frequency.
    3. Feedback tasks from Stop 2 (skill-loop D17) and follow-up laps (skill-loop D44) rank like any other task.
    4. A `Foundation:` task that has waited through 3 or more landed laps (count archive entries added since the commit that created it) ranks right after the blockers; a younger one ranks by value per size. Debt is otherwise only paid when a lap passes through its area ([`loop-plan/references/debt-signals.md`](../loop-plan/references/debt-signals.md), debt-triggers D2).

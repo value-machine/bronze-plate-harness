@@ -6,4 +6,4 @@ Format: [`meta-write-skill/references/port-map-format.md`](../../meta-write-skil
 |---|---|---|---|
 | `finish` | ## App task backlog — archive before git (when applicable) | kept | `loop-ship` SKILL.md § Steps 3 (archive in the ship commit, so a merge is a complete Pass; merge-is-pass D1) |
 | `finish` | ## User test handoff (mandatory before closure) | kept | SKILL.md § Output (handoff card, now before production — skill-loop D11) |
-| `finish` | ### Lesson check (before handoff card) | kept | SKILL.md § Steps 4.1 + 5.3 (any non-Pass verdict triggers lessons, skill-loop D50) |
+| `finish` | ### Lesson check (before handoff card) | kept | SKILL.md § Steps 4.1 + 5.4 (any non-Pass verdict triggers lessons, skill-loop D50) |
