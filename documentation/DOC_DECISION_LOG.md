@@ -7,6 +7,17 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## refine-alternatives-check — claude/modest-wozniak-izp499
+
+Last Compound Engineering piece (show alternatives), adopted without a new asking reason: the ready check fails a product or scope lock in `DECISIONS.md` with no named alternative, and the fork checklist counts choices the owner would see in the app as owner-owned. Brief claim check: 6 confirmed, 1 refuted and corrected.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | How to adopt "show alternatives" | closed | Enforce the existing rule: the ready check reads `DECISIONS.md` and fails a product, scope or visible-choice lock with no rejected alternative; the fork checklist names visible choices as owner-owned; no new asking reason | owner | Owner replied "Your recommendation. go." (2026-12-03 15:45) to the orchestrator's explainer, verified in its transcript. Rejected: always show visible choices (a new asking reason; parks under the away switch); show alternatives for every choice (the CE default) |
+| D2 | Where the check lives | closed | In `ready-check.md` (step 9), as a fifth check | loop-refine | clear-winner: the ready check is the last gate before planning and already owns "fix in place or ask a gap"; a new step would renumber. Rejected: loop-check (too late, the build is done); a separate reference (a second whole-brief gate) |
+| D3 | What a failing row needs | closed | Owner-owned first: a choice the owner owns is a tie for step 6; otherwise enumerate, and a dominant option is logged clear-winner with the rejected ones named | loop-refine | clear-winner: testing dominance first would let the D1 → D12 case pass again (the agent believed the static file dominated). Rejected: dominance first; always ask the owner on a failing row (asks about mechanism choices too); only log a warning (catches nothing) |
+| D4 | Review fixes | closed | Ownership tested before dominance; owner-answered, no-product-forks, considered-not-built and mechanism rows pass; Tie clause grounded in "can't be derived" so it adds no asking reason; step 9 and the heading name the fifth check | loop-check | Independent review: 0 blockers, 8 warnings, all fixed. Rejected: leave step 9 listing four checks (stale)  |
+
 ## refine-intake-check — claude/modest-wozniak-izp499
 
 Compound Engineering pressure test, adopted as the owner-shaped intake check: `loop-refine` step 2 judges the request's state and silently answers who has it, today's workaround, the smallest version and (outside signals) the evidence (`references/intake-check.md`). Brief claim check: 7 confirmed.
