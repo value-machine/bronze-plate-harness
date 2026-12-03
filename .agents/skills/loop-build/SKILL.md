@@ -18,7 +18,7 @@ When this skill is done, every planned phase is executed and gated, the acceptan
 
 | Field | Value |
 |---|---|
-| In | Plan (`BRIEF.md` § Plan or `DEVELOPMENT_PLAN.md`), acceptance test, lap `DECISIONS.md`, rules ([`loop-plan/references/rules-registry.md`](../loop-plan/references/rules-registry.md)) |
+| In | Plan (`DECISIONS.md` § Plan at XS, `BRIEF.md` § Plan, or `DEVELOPMENT_PLAN.md`), acceptance test, lap `DECISIONS.md`, rules ([`loop-plan/references/rules-registry.md`](../loop-plan/references/rules-registry.md)) |
 | Out | Code and tests; plan phase status, **Notes during development**, **Decisions made**; updated feature READMEs / vision / rules carrying the lap's decisions |
 | Calls | if a test or runtime fails unexpectedly → [`spec-debug-runtime`](../spec-debug-runtime/SKILL.md) · if a new package seems needed → [`spec-reuse-package`](../spec-reuse-package/SKILL.md), then owner stop (new dependency) · if the diff starts to look like a workaround (`architecture` rule § Layer consistency) → [`spec-check-layer`](../spec-check-layer/SKILL.md) · if a phase removes a feature → [`loop-plan/references/remove-feature.md`](../loop-plan/references/remove-feature.md) § Phase 4 · when all phases pass → [`loop-check`](../loop-check/SKILL.md) |
 | Called by | [`router`](../router/SKILL.md), [`loop-plan`](../loop-plan/SKILL.md), [`loop-check`](../loop-check/SKILL.md) |

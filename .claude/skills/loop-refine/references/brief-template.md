@@ -1,6 +1,6 @@
 # `BRIEF.md` template
 
-Path: `documentation/jobs/temp_job_<slug>/BRIEF.md` (on the lap's branch). Written by `loop-refine` and read by every later stage. The owner does not read it (skill-loop D19), so write it for an agent: dense, concrete, no pedagogy.
+Path: `documentation/jobs/temp_job_<slug>/BRIEF.md` (on the lap's branch). Written by `loop-refine` and read by every later stage. Not written at size XS: the brief is the `brief` row in `DECISIONS.md` ([`decisions-template.md`](decisions-template.md) § XS brief row). The owner does not read it (skill-loop D19), so write it for an agent: dense, concrete, no pedagogy.
 
 ```markdown
 # Brief — <task title>
