@@ -7,6 +7,18 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## refine-intake-check — claude/modest-wozniak-izp499
+
+Compound Engineering pressure test, adopted as the owner-shaped intake check: `loop-refine` step 2 judges the request's state and silently answers who has it, today's workaround, the smallest version and (outside signals) the evidence (`references/intake-check.md`). Brief claim check: 7 confirmed.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Design and consent | closed | Intake check in loop-refine (`references/intake-check.md`, linked from step 2): three request states judged from wording and context, silent answers for states 2–3, unknowns written as `unknown`, results in the brief, no new owner questions, asking rule unchanged; loop-refine edits approved | owner | Owner answered "Yes, build it (Recommended)" in the orchestrator's session (2026-12-03 14:07), verified in its transcript; design relayed by the orchestrator. Rejected: show it on the explainer page first; not now |
+| D2 | Where in step 2 | closed | After reading, alongside the one-piece check, before drafting | loop-refine | clear-winner: the answers shape Problem and In scope, which step 4 drafts; CE runs its pressure test in Phase 1.2 before approaches for the same reason |
+| D3 | Gaps from states 2–3 | closed | An answer that would choose product behavior or scope that nothing settles is a gap, handled as step 6 handles gaps (stop list, asking.md) | loop-refine | owner design; keeps one asking rule |
+| D4 | Brief shape | closed | One `Evidence / Workaround:` line under § Problem, only for states 2–3; state 1 briefs unchanged | loop-refine | owner design; keeps decided-change briefs as lean as today |
+| D5 | Review fixes | closed | Eval fixture uses a problem the app really has (no search or filter on the task list); the template line is marked deletable for decided changes and ready-check accepts its absence; a named screen or behavior counts as decided and a named solution is never shrunk; Evidence only for outside signals; Calls row runs the check for every request | loop-check | Independent review: 1 blocker (eval fixture described a problem the app doesn't have), 5 warnings; all fixed. Archive in the ship commit stays: the orchestrator asked for it |
+
 ## refine-progress-retitle — claude/modest-wozniak-izp499
 
 Compound Engineering piece plus a follow-up, kept together by the owner: `loop-refine` progress list (`references/progress-list.md`) and the orchestrator retitle after a split. Brief claim check: 7 confirmed.

@@ -5,11 +5,6 @@
     "status": "to-do"
   },
   {
-    "title": "loop-refine: silent pressure test (from Compound Engineering)",
-    "description": "Agent applies CE's product pressure test (evidence, who exactly, today's workaround, smallest version) to the draft brief itself and raises a question only when it changes scope. Asking these out loud would conflict with agent-behavior § When to ask: owner decision. One ce-brainstorm piece per lap (compound-engineering-adoption D3); why, what and consequences: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § ce-brainstorm pieces for loop-refine. Protected files: owner consent.",
-    "status": "to-do"
-  },
-  {
     "title": "loop-refine: show alternatives for visible choices (from Compound Engineering)",
     "description": "Show the owner the plausible directions for choices they would see in the app before a clear winner is picked (CE ce-brainstorm approaches). Evidence: harness-overview-page D1 was reversed at Stop 2. Changes the always-on asking rule: owner decision. One ce-brainstorm piece per lap (compound-engineering-adoption D3); why, what and consequences: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § ce-brainstorm pieces for loop-refine. Protected files: owner consent.",
     "status": "to-do"

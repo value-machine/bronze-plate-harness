@@ -103,5 +103,10 @@
     "title": "loop-refine: visible progress list (from Compound Engineering)",
     "description": "Show the owner the refine steps as a task list while Stop 1 runs (CE ce-brainstorm workflow spine). Agent-only cost; useful only if the owner finds it helpful. One ce-brainstorm piece per lap (compound-engineering-adoption D3); why, what and consequences: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § ce-brainstorm pieces for loop-refine. Protected files: owner consent. Result: lap refine-progress-retitle.",
     "status": "done"
+  },
+  {
+    "title": "loop-refine: silent pressure test (from Compound Engineering)",
+    "description": "Agent applies CE's product pressure test (evidence, who exactly, today's workaround, smallest version) to the draft brief itself and raises a question only when it changes scope. Asking these out loud would conflict with agent-behavior § When to ask: owner decision. One ce-brainstorm piece per lap (compound-engineering-adoption D3); why, what and consequences: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § ce-brainstorm pieces for loop-refine. Protected files: owner consent. Result: adopted as the intake check (loop-refine/references/intake-check.md), lap refine-intake-check.",
+    "status": "done"
   }
 ]
