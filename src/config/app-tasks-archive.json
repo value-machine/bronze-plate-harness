@@ -88,5 +88,10 @@
     "title": "loop-refine: ready-for-planning check (from Compound Engineering)",
     "description": "Before the restatement, check the brief is complete (no placeholders), consistent (no section contradicts another), focused (one work unit) and usable by loop-plan without inventing behavior (CE ce-brainstorm Ready for Planning Check). Agent-only. One ce-brainstorm piece per lap (compound-engineering-adoption D3); why, what and consequences: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § ce-brainstorm pieces for loop-refine. Protected files: owner consent.",
     "status": "done"
+  },
+  {
+    "title": "Lesson refresh pass and sizing test (from Compound Engineering)",
+    "description": "The cheapest-form order landed in lap lesson-home-ladder (meta-learn-lessons home ladder). Remaining: a refresh pass that audits saved lessons (feature README lines, path-scoped rules, debug patterns) against the current code (CE ce-compound refresh), and CE's sizing test (build an unrequested safeguard only when a contract needs it, harm lands unnoticed, or adding it later is expensive) in loop-plan. Source: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § Candidates to borrow. Follow-up lap of compound-engineering-adoption (D1). Protected files: owner consent. Result: meta-learn-lessons refresh job (references/refresh.md) and loop-plan fork-checklist § Sizing test, lap lesson-refresh-sizing.",
+    "status": "done"
   }
 ]

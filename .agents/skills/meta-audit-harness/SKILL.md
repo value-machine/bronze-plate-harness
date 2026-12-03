@@ -29,7 +29,7 @@ When this skill is done, the harness is one coherent system that costs no more c
 
 ## Steps
 
-1. **Pick the lenses:** coherence for drift, conflicts or after an intake; context cost for "too long" or a full context; both for a health check. `--quick` runs the scan plus the conflict, handoff and catalog lenses.
+1. **Pick the lenses:** coherence for drift, conflicts or after an intake; context cost for "too long" or a full context; both for a health check, which also runs the [`meta-learn-lessons`](../meta-learn-lessons/SKILL.md) refresh job (saved lessons against the code). `--quick` runs the scan plus the conflict, handoff and catalog lenses.
 2. **Scan facts:** `node .agents/skills/meta-audit-harness/scripts/harness_scan.cjs` (always-on bytes, missing refs, orphans, frontmatter). Budget findings are advisory, never blocking.
 3. **Run the lenses read-only**, in parallel subagents per [`references/subagent-briefs.md`](references/subagent-briefs.md). The coherence lens also checks every port map against `router/references/baseline-sections.md` (skill-loop D55). The context-cost lens maps load tiers and tests each instruction (inferable, stated elsewhere, enforced, enforceable, procedure, verbose) and protects scar tissue and consent gates.
 4. **Synthesize one table:** `# | tier | domain | where | issue | why | resolution | SSOT owner`, plus the savings table for cost findings. Blocking = broken spine or contradiction; advisory = budget, wording.

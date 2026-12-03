@@ -82,8 +82,8 @@ Build it only when at least one holds:
 3. **Adding it later is expensive:** stored data, a shared interface, money or security.
 
 - **Fails the test:** don't build it. Log a Closed row in `DECISIONS.md`: `considered, not built`, with the reason and what would change the call.
-- **Unsure whether it holds:** build it; uncertainty resolves toward building.
-- **Never trims what was asked for:** a safeguard that would narrow requested behavior is a product choice for the owner, asked per [`asking.md`](../../loop-refine/references/asking.md), never a silent trim.
+- **Unsure whether it holds:** build it; uncertainty resolves toward building. Uncertainty means you can't rule out the harm in criterion 2; it doesn't override the reductive strategy (`.claude/rules/debugging.md`) for code nobody needs.
+- **Never trims what was asked for:** a safeguard that would narrow requested behavior is a scope fork (§ When a fork exists) for the owner, asked per [`asking.md`](../../loop-refine/references/asking.md), never a silent trim; with the away switch on it parks the lap like a stop-list item.
 
 Findings from research, reviews and subagents that propose a new safeguard are claims judged by the same test.
 

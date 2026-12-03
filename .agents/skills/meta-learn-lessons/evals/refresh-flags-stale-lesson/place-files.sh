@@ -12,8 +12,6 @@ cat >> .agents/skills/spec-debug-runtime/references/patterns.md <<'MD'
 - Debug approach: run `pnpm db:reset-local` (`scripts/reset-local-db.cjs`) before the suite.
 - Tokens: local database, leftover rows, reset
 MD
-cat >> documentation/DOC_DECISION_LOG.md <<'MD'
-
-Lessons: Lesson-scope: repo — .agents/skills/spec-debug-runtime/references/patterns.md § Local database: tests see rows from an earlier run
-MD
-commit_all "docs(harness): lesson — reset the local database between suites"
+# Indexed the way a lesson outside a lap is: its own commit with a Lesson-scope: line in the body.
+git add -A
+git commit -q -m "docs(harness): lesson — reset the local database between suites" -m "Lesson-scope: repo — .agents/skills/spec-debug-runtime/references/patterns.md § Local database: tests see rows from an earlier run"

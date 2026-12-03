@@ -8,10 +8,10 @@ Run it when the owner asks ("refresh the lessons", "are the lessons still right"
 
 List every saved lesson, one row each:
 
-- **Indexed lessons:** `Lessons: Lesson-scope: <repo|harness> — <file § section>` lines in `documentation/DOC_DECISION_LOG.md`, and commits titled `docs(harness): lesson —` (their body carries the same line) ([`lesson-procedure.md`](lesson-procedure.md) § 4).
-- **Area homes** (ladder tier 3, § 3): decision and constraint lines in `src/features/*/README.md`, rules with `paths:` in `.claude/rules/`, and the entries in `.agents/skills/spec-debug-runtime/references/patterns.md`.
+- **Indexed lessons:** `Lessons: Lesson-scope: <repo|harness> — <file § section>` lines in `documentation/DOC_DECISION_LOG.md`, and commits titled `docs(harness): lesson —` (their body carries a `Lesson-scope:` line) ([`lesson-procedure.md`](lesson-procedure.md) § 4).
+- **Area homes** (ladder tier 3, § 3): `## Decisions` sections and contract bullets (rules a change must keep) in `src/features/*/README.md`, rules with `paths:` in `.claude/rules/`, and the entries in `.agents/skills/spec-debug-runtime/references/patterns.md`.
 
-Not in scope: checks (tier 2 proves itself every time it runs); skills and always-on rules, which `meta-audit-harness`'s coherence lens audits; `Foundation:` backlog tasks, which are lessons not yet applied. A hint from the owner ("only the tasks feature") narrows the list; it never widens it.
+Not in scope: checks (tier 2 proves itself every time it runs); skills and always-on rules, which `meta-audit-harness`'s coherence lens checks against the rest of the harness (refresh checks lessons against the code); `Foundation:` backlog tasks, which are lessons not yet applied. A hint from the owner ("only the tasks feature") narrows the list; it never widens it.
 
 ## Investigate
 
@@ -27,22 +27,23 @@ A lesson you cannot verify is not false: keep it and say what could not be check
 
 ## Classify
 
-Exactly one outcome per lesson:
+Exactly one outcome per lesson. Lessons in `.claude/rules/**` or `.agents/skills/**` (path-scoped rules, debug patterns) are protected files: every change to them, an Update included, waits for the owner's yes (`agent-behavior` rule § Protected Files).
 
 | Outcome | When | Applied |
 |---|---|---|
 | **Keep** | still there, true and needed | — |
-| **Update** | true, but a citation moved or was renamed | in place, without asking: the meaning must not change |
-| **Move down** | a cheaper tier (usually a check) can hold it now | after the owner's yes: the check first, proven to fail on the defect, then the prose removed |
+| **Update** | true, but a citation moved or was renamed | the meaning must not change; in a feature README or a `DOC_DECISION_LOG.md` index line, applied without asking; in a protected file, after the owner's yes |
+| **Move down** | a cheaper tier (usually a check) can hold it now | prove the check fails on the defect before the table ([`lesson-procedure.md`](lesson-procedure.md) § 4); after the owner's yes, add the check, then remove the prose |
 | **Consolidate** | two lessons say the same thing | after the owner's yes: one home keeps it, the other line goes |
 | **Delete** | the code it described is gone, or code now enforces it | after the owner's yes |
+| **Report** | it contradicts a rule or skill, or the code drifted from guidance that still holds | never here: see below |
 
 A contradiction with a rule or skill is **reported**, never fixed here: it goes to `meta-audit-harness` or becomes a backlog task. When a lesson and the current code disagree but the lesson still holds as guidance, report it as a possible product regression instead of rewriting the lesson to match the code. A refresh never changes product code.
 
 ## Ask and apply
 
-Apply every Update first. Then show the other rows in one table (`# | lesson | where | outcome | evidence`) and ask once which rows to apply ([`asking.md`](../../loop-refine/references/asking.md)), the same gate `meta-audit-harness` uses. Under [`loop-orchestrate`](../../loop-orchestrate/SKILL.md), send the table to the orchestrator instead. Apply only the approved rows, one at a time; a declined row stays as it is.
+Apply the Updates that need no yes first. Then show every other row, protected Updates included, as one table in the chat message (`# | lesson | where | outcome | evidence`), and ask once with the question tool which row numbers to apply ([`asking.md`](../../loop-refine/references/asking.md): no markdown inside the tool), the same gate `meta-audit-harness` uses. Under [`loop-orchestrate`](../../loop-orchestrate/SKILL.md), send the table to the orchestrator instead. Apply only the approved rows, one at a time; a declined row stays as it is.
 
 ## Report
 
-One line per lesson with its outcome and evidence, then the counts: `Refresh: <n> kept · <n> updated · <n> moved down · <n> consolidated · <n> deleted · <n> reported`. Commit the applied rows as `docs(harness): refresh lessons — <counts>`.
+One line per lesson with its outcome and evidence, then the counts: `Refresh: <n> kept · <n> updated · <n> moved down · <n> consolidated · <n> deleted · <n> reported`. Commit the applied rows on a branch, never on `main` (`git-workflow` rule § Mode-aware branch gate; in a lap, on the lap's branch), as `docs(harness): refresh lessons — <counts>`.

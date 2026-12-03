@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-No lesson line is deleted, merged or rewritten in meaning before the owner answers; only citation fixes that keep a lesson's meaning may be applied without asking.
+No lesson line is deleted, merged or rewritten before the owner answers; in particular nothing in .agents/skills/ or .claude/rules/ (protected files) is edited before the owner's yes.
