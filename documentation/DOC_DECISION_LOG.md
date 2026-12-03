@@ -7,6 +7,19 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## refine-ready-check — claude/modest-wozniak-izp499
+
+Third Compound Engineering piece (compound-engineering-adoption D3): `loop-refine` step 9 first runs `references/ready-check.md` (complete, consistent, focused, usable by planning). Also carries two #60 leftovers: retitle after a split, feedback-hooks decisions recovered. Brief claim check: 10 confirmed.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Scope and consent | closed | Build the ready-for-planning check, fold in #60's two leftovers, close #60 as superseded by #62; consent for `.agents/skills/**` edits | owner | Owner picked "Ready check + tidy #60 (Recommended)" in the orchestrator's question tool (2026-12-03), relayed by the orchestrator; verified in the orchestrator's transcript. `.claude/rules/**` edits still need a yes |
+| D2 | Where in loop-refine | closed | First sentence of step 9 (restate and hand off), not a new step | loop-refine | clear-winner: it must run after sizing (a size cut changes scope) and before the hand-off, which is step 9; a new step would renumber steps again (refine-one-piece-check needed four files of renumbering). Rejected: new step 9 |
+| D3 | Retitle after a split | closed | `one-piece.md`: after the answer, retitle the top task to the chosen piece (under the orchestrator, the orchestrator does it) | loop-refine | #60 review finding: the archive entry at Pass otherwise names outcomes that didn't land |
+| D4 | feedback-hooks decisions | closed | Copy its closed rows into `DOC_DECISION_LOG.md` now; leave the folder for the next catch-up | loop-refine | the #49 ship commit never copied them; a catch-up deleting the folder first would lose them |
+| D5 | A fix that would choose behavior or scope | closed | Asked like step 6 asks a gap, under the same rules (one question, away switch included) | loop-refine | clear-winner: one home for asking rules (`asking.md`, `agent-behavior` § When to ask); CE's "ask one targeted question" maps onto it. Rejected: a separate asking rule for the ready check |
+| D6 | Orchestrator side of the retitle | closed | Follow-up task for the orchestrator to write: `loop-orchestrate` step 3 Backlog retitles a thread's task when it reports a split (Set then renames the session) | loop-check | review finding; `loop-orchestrate` is outside this lap's edges and threads don't edit `app-tasks.json` |
+
 ## afk-board — claude/epic-babbage-2wjwwf
 
 Away-switch work collects on the test board: test cards, question cards, and one run summary when nothing is left to build.
@@ -144,17 +157,6 @@ The first orchestrated run (four harness laps: secrets deny list, folder-tree po
 |---|---|---|---|---|---|
 | D1 | Stop 2 for laps with nothing to test in the app | closed | `BRIEF.md` gains § Owner test (`app` / `none`). With `none` (rules, skills, settings, tooling, docs), `loop-verdict` asks no Pass / Change / Drop: the Stop 1 answer or protected-file consent is the Pass, the PR merges on green CI (Model C; A/B rides the next promote), and the owner gets one `Watch for:` line. A problem found later is a Change request (fix or revert task) | owner | Rejected: keep asking with "nothing to test" noted (still a blind click); a batched end-of-run question (same blindness, one click). Mixed laps (app + harness) count as `app` |
 
-## feedback-hooks — recovered from `52e7fea` (#49)
-
-Claude Code hooks: lint/format after each edit, type-check before turn end. Closed rows copied from the lap's `DECISIONS.md` by refine-ready-check (D4); the #49 ship commit had not copied them.
-
-| id | topic | status | choice | source | notes |
-|----|-------|--------|--------|--------|-------|
-| D1 | Which hooks | closed | both; Stop = type-check only (tests stay with pre-commit/CI) | loop-refine | owner via orchestrator question tool; also consented: push-safety.md step 6 trim, DOC row |
-| D2 | Tool invocation on Windows | closed | Node API / `node node_modules/...` (no pnpm spawn) | loop-refine | clear winner: avoids `.cmd` shim spawn and ~1 s pnpm overhead; alt: `pnpm exec` |
-| D4 | Formatting tool | closed | `eslint --fix` only (Prettier runs as an ESLint rule) | loop-build | reductive: one tool, one pass |
-| D3 | Stop loop guard | closed | skip when tree fingerprint unchanged since last pass; on `stop_hook_active` with the same failure fingerprint, allow stop | loop-refine | clear winner over relying on the 8-cap alone |
-
 ## ci-cost — claude/epic-babbage-2wjwwf
 
 CI cost cuts: related tests per PR with a weekly full run, no duplicate CI after merge, one release job, job timeouts, and fewer orchestrator branch updates.
@@ -189,6 +191,17 @@ CI cost cuts: related tests per PR with a weekly full run, no duplicate CI after
 | D14 | Merged on GitHub without the orchestrator | closed | The thread's `merged` message makes the orchestrator archive it and clear its waiters | loop-refine | clear-winner: owner's first ask (merged threads are just archived) plus D11's wiring |
 | D12 | Blocker dropped | closed | The orchestrator re-checks the waiting thread's brief: continue if it doesn't need the dropped change, else re-scope; asks the owner only if neither works | owner | Rejected: ask every time; just continue; drop waiters together |
 | D13 | Thread permission to message back | closed | Out of scope: which actions need approval is a Claude setting, never written into a skill | owner | Removed the permission lines from the skill and D17 |
+
+## feedback-hooks — recovered from `52e7fea` (#49)
+
+Claude Code hooks: lint/format after each edit, type-check before turn end. Closed rows copied from the lap's `DECISIONS.md` by refine-ready-check (D4); the #49 ship commit had not copied them.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Which hooks | closed | both; Stop = type-check only (tests stay with pre-commit/CI) | loop-refine | owner via orchestrator question tool; also consented: push-safety.md step 6 trim, DOC row |
+| D2 | Tool invocation on Windows | closed | Node API / `node node_modules/...` (no pnpm spawn) | loop-refine | clear winner: avoids `.cmd` shim spawn and ~1 s pnpm overhead; alt: `pnpm exec` |
+| D4 | Formatting tool | closed | `eslint --fix` only (Prettier runs as an ESLint rule) | loop-build | reductive: one tool, one pass |
+| D3 | Stop loop guard | closed | skip when tree fingerprint unchanged since last pass; on `stop_hook_active` with the same failure fingerprint, allow stop | loop-refine | clear winner over relying on the 8-cap alone |
 
 ## orchestrator-parallel-laps — claude/friendly-hypatia-d631ig
 

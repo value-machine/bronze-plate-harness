@@ -6,14 +6,14 @@ Run it after sizing, because a size cut changes the scope.
 
 ## The four checks
 
-1. **Complete:** no placeholder is left: no `<…>` from the template, no `TBD`, no half-written section, no `Claim check: pending`. Every Open row in the lap's `DECISIONS.md` is either answered or is the reason the lap is parked.
-2. **Consistent:** no section contradicts another. The success check tests what § In scope builds, nothing in § Out of scope; § Edges names every feature area § In scope touches; § Size matches the edges. A rule is stated once; other sections cite it.
+1. **Complete:** no placeholder is left: no `<…>` from the template, no half-written section, no `Claim check:` line without counts or `none to check`, and no `TBD` except a § Edges hook point where no loop exists ([`grounding.md`](grounding.md)). Every Open row in the lap's `DECISIONS.md` blocked at `refine` is answered; rows blocked at `plan` or `build` may stay open. If a row parks the lap, stop here: no restatement and no `loop-plan`.
+2. **Consistent:** no section contradicts another. The success check tests what § In scope builds, nothing in § Out of scope; § Edges names every feature area § In scope touches; § Size matches the edges. Each scope item or constraint appears in one section; others refer to it.
 3. **Focused:** the brief covers one outcome. Anything else appears only under § Out of scope or as a follow-up task, never in the problem, success check or in-scope list ([`one-piece.md`](one-piece.md)).
 4. **Usable by planning:** `loop-plan` can decide how to build it without inventing product behavior, scope, users or a success criterion. Implementation choices may stay open; product choices may not.
 
 ## When a check fails
 
-- **The fix keeps what was settled** (a leftover placeholder, a missing edge row, a duplicated rule, a size that no longer matches): fix it in the brief, then rerun the failed checks.
-- **The fix would choose product behavior or scope:** it is a gap. Ask it as step 6 asks a gap, under the same rules, away switch included ([`asking.md`](asking.md)). Update the brief after the answer and rerun the failed checks.
+- **The fix keeps what was settled** (a leftover placeholder, a missing edge row, a duplicated item, a size that no longer matches): fix it in the brief, then rerun the failed checks. A fix that adds or changes a checkable claim re-runs the claim check on those claims only ([`claim-check.md`](claim-check.md)) and updates the `Claim check:` line; a size above M is cut as step 8 cuts it.
+- **The fix would choose product behavior or scope:** if the vision, recorded decisions or code settle it, fix it and log it in `DECISIONS.md` as a clear winner. Otherwise it is a gap: treat it as step 6 does, with the stop list and away switch of [`agent-behavior` rule § When to ask](../../../../.claude/rules/agent-behavior.md) and the format of [`asking.md`](asking.md). Update the brief after the answer and rerun the failed checks.
 
 Don't write the checklist into the brief; the corrected brief is the result. Then post the restatement line.
