@@ -93,5 +93,15 @@
     "title": "Lesson refresh pass and sizing test (from Compound Engineering)",
     "description": "The cheapest-form order landed in lap lesson-home-ladder (meta-learn-lessons home ladder). Remaining: a refresh pass that audits saved lessons (feature README lines, path-scoped rules, debug patterns) against the current code (CE ce-compound refresh), and CE's sizing test (build an unrequested safeguard only when a contract needs it, harm lands unnoticed, or adding it later is expensive) in loop-plan. Source: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § Candidates to borrow. Follow-up lap of compound-engineering-adoption (D1). Protected files: owner consent. Result: meta-learn-lessons refresh job (references/refresh.md) and loop-plan fork-checklist § Sizing test, lap lesson-refresh-sizing.",
     "status": "done"
+  },
+  {
+    "title": "loop-orchestrate: retitle a thread's task when it reports a split",
+    "description": "When a thread's loop-refine reports a split (loop-refine/references/one-piece.md § After the answer), loop-orchestrate step 3 Backlog retitles that task in app-tasks.json to the chosen piece and writes the other pieces; Set then renames the session. Review warning 6 from refine-ready-check (D6). Protected files: owner consent. Result: lap refine-progress-retitle.",
+    "status": "done"
+  },
+  {
+    "title": "loop-refine: visible progress list (from Compound Engineering)",
+    "description": "Show the owner the refine steps as a task list while Stop 1 runs (CE ce-brainstorm workflow spine). Agent-only cost; useful only if the owner finds it helpful. One ce-brainstorm piece per lap (compound-engineering-adoption D3); why, what and consequences: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § ce-brainstorm pieces for loop-refine. Protected files: owner consent. Result: lap refine-progress-retitle.",
+    "status": "done"
   }
 ]
