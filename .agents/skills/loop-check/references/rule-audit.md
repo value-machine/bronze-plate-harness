@@ -4,13 +4,17 @@ How [`loop-check`](../SKILL.md) audits a built change, and how [`loop-plan/refer
 
 ## Modes
 
-| Mode | When | Rule subagents | Tooling | Plan-compliance |
-|---|---|---|---|---|
-| **plan-review** | Size-M plan before building | Every rule plausibly relevant to the plan, always `code-style` | no | no |
-| **impl** | A lap with a plan (`BRIEF.md` § Plan or `DEVELOPMENT_PLAN.md`) | Every rule plausibly relevant to the diff, always `code-style` | yes | yes |
-| **gate** | A diff with no governing plan (owner-direct check, skill-loop D57) | `architecture` (incl. feature granularity), `file-placement`, `code-style`; plus `security`, `database`, `testing` when touched | yes | no |
+| Mode | Size | When | Rule subagents | Tooling | Plan-compliance |
+|---|---|---|---|---|---|
+| **plan-review** | M | Size-M plan before building | Every rule plausibly relevant to the plan, always `code-style` | no | no |
+| **impl** | XS | A lap with a plan (`BRIEF.md` § Plan) | `code-style` only (naming sweep) | yes | parent, inline (no subagent) |
+| **impl** | S | A lap with a plan (`BRIEF.md` § Plan) | Rules the diff touches: path-scoped rules whose `paths:` match a changed file, always-on rules whose subject the diff changes; always `code-style` | yes | yes |
+| **impl** | M | A lap with `DEVELOPMENT_PLAN.md` | Every rule plausibly relevant to the diff, always `code-style`; plus the critique lenses (`loop-check` step 2) | yes | yes |
+| **gate** | any | A diff with no governing plan (owner-direct check, skill-loop D57) | `architecture` (incl. feature granularity), `file-placement`, `code-style`; plus `security`, `database`, `testing` when touched | yes | no |
 
-Err toward inclusion — `applicable: false` is cheap. Fan-out runs on every invocation. State the mode in the summary's first line.
+**Size** is the brief's size (`loop-refine` step 8, [`complexity-rubric.md`](../../loop-plan/references/complexity-rubric.md)). The depth follows it so a small round doesn't pay for the full fan-out. Two floors: a diff that touches auth, RLS, migrations or secrets runs at least the S row with `security` (and `database` for migrations); a diff that grew past its brief's size runs the row of the size it grew to. The tooling pass is the same at every size: it is deterministic shell whose cost is runtime, not tokens, and its failures are the cheapest findings to trust.
+
+In the S row and above, err toward inclusion — `applicable: false` is cheap. The audit runs on every invocation at its row's depth; a re-check after a fix round re-runs only the affected rules and the tooling pass. State the mode and size in the summary's first line.
 
 **Scope:** plan path (plan-review); the lap branch diff against its base (`git diff --name-only <base>...HEAD`) otherwise.
 
@@ -68,7 +72,7 @@ If the rule does not apply to the scope, return `{ "applicable": false, "finding
 
 **Standards diversion** — a deviation from repo conventions or framework best practices becomes a finding, **unless** it is already decided: confirmed in Conflict & compliance § Standards diversions, Closed in `DECISIONS.md`, waived in Pattern & precedent, or in Amendments. Already-decided diversions are not re-flagged. A finding gets `ambiguity: "user-question-needed"` only when resolving it hits the `agent-behavior` stop list. Industry precedent stays with `loop-plan/references/review-precedent.md`.
 
-**Applicability:** spawn a subagent for every rule plausibly relevant to the scope. Err toward inclusion — `applicable: false` is cheap and explicit. **Always spawn `code-style`** in every mode.
+**Applicability:** spawn a subagent for each rule the mode's row selects (§ Modes). Within that set, err toward inclusion — `applicable: false` is cheap and explicit. **Always spawn `code-style`** in every mode and size.
 
 ### Category naming (code-style subagent, every mode)
 
@@ -85,7 +89,7 @@ Severity: **Warning** when guidance will be copied later; **Blocker** when the p
 
 The parent runs these directly, in parallel with the subagent fan-out (deterministic shell, no value in delegating). Summarize failures only.
 
-**Contract gate list (SSOT — impl and gate run the same list; plan phase gates cite it):**
+**Contract gate list (SSOT — impl at every size and gate run the same list; plan phase gates cite it):**
 
 - `pnpm validate:structure`
 - `pnpm validate:feature-size`
@@ -105,7 +109,7 @@ Each failing command becomes one finding (`rule: "tooling"`, `rule_section: "<co
 
 ## Plan-compliance subagent (impl only)
 
-One additional read-only subagent compares the code against the **whole contract**: `DEVELOPMENT_PLAN.md` (including Review contract and Amendments), plan **Decisions made**, and sibling `DECISIONS.md`:
+At S and M, one additional read-only subagent compares the code against the **whole contract**: `DEVELOPMENT_PLAN.md` (including Review contract and Amendments), plan **Decisions made**, and sibling `DECISIONS.md`:
 
 - Closed product/scope decisions and accepted Amendments vs actual code.
 - Phases marked done vs actual code.
@@ -114,14 +118,14 @@ One additional read-only subagent compares the code against the **whole contract
 
 Same output schema, with `rule: "plan-compliance"`. It also checks that every Closed lap decision that governs future work was folded into its home (feature README, vision, rule — skill-loop D48).
 
-Excluded from `gate` (there is no plan to compare against).
+At XS the parent does the same comparison itself against the short plan in `BRIEF.md`, with the same output shape. Excluded from `gate` (there is no plan to compare against).
 
 ---
 
 
 ## Report format (check summary)
 
-Open the report with: **Mode**, contract pin (or `none — repo-current`), total findings, counts by severity **and basis**, and any rules listed as **not audited**. List `drift` and `advisory` findings in their own section after `contract` findings.
+Open the report with: **Mode** and size, contract pin (or `none — repo-current`), total findings, counts by severity **and basis**, and any rules listed as **not audited**. List `drift` and `advisory` findings in their own section after `contract` findings.
 
 Group findings by category (Architecture, File placement, Code style, … — plus Tooling, and Plan vs code in impl). For each finding:
 
