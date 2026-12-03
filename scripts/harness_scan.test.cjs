@@ -39,6 +39,18 @@ describe("harness_scan", () => {
     );
   });
 
+  test("should resolve a bare top-level dir ref against the repo root when it ends in a slash", () => {
+    const out = execFileSync("node", [SCANNER], {
+      cwd: ROOT,
+      encoding: "utf8",
+    });
+    const report = JSON.parse(out);
+    // documentation/DOC_TESTING.md cites `src/`; scanRefs strips the slash, which used to resolve
+    // "src" next to the doc (documentation/src) and report it missing.
+    const bareDirs = new Set(["src", "documentation", ".agents", ".claude", ".cursor"]);
+    assert.ok(!report.missingRefs.some((m) => bareDirs.has(m.ref.replace(/\/$/, ""))));
+  });
+
   test("loads manifest from entry-points.yaml", () => {
     const manifest = path.join(
       ROOT,

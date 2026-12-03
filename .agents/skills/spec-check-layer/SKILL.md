@@ -38,7 +38,7 @@ When this skill is done, the request's assumption about the system is verified o
 
 **Example 1**
 Input: "just add a 'premium' flag to this one button".
-Output: the trace shows entitlements already live in `features/billing`. Shape: special-case flag. Alert: ride billing's entitlement check (structural) vs hard-code the flag (workaround). One owner question.
+Output: the trace shows entitlements already live in `features/billing`. Shape: special-case flag. The structural fix (ride billing's entitlement check) fits the lap, so it goes into the brief without asking (debt-triggers D4); the hard-coded flag is logged as the rejected workaround.
 
 ## Output
 

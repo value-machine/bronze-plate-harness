@@ -48,7 +48,7 @@ Required fields per row (harness-skills D16): `origin | source | license | summa
 ### 5. Apply (confirmed only)
 
 - Prefer **housing in existing files** over new paths.
-- Protected files (`.cursor/**`, `projectStructure.config.cjs`, `.gitignore`) → STOP unless harness-skills D18 scope or explicit per-path OK.
+- Protected files (the list in `.claude/rules/agent-behavior.md` § Protected Files) → STOP unless harness-skills D18 scope or explicit per-path OK.
 - Clear inbox after successful apply.
 
 ### 6. Handoff

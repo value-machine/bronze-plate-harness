@@ -421,12 +421,13 @@ LEVEL 3 - EFFICIENCY:
 LEVEL 4 - COMPLEXITY:
 ├── Status: [Issue Found / OK]
 ├── Metrics:
-│   ├── Cyclomatic: [X] (threshold: 10)
-│   ├── Cognitive: [Y] (threshold: 15)
-│   ├── Nesting: [Z] (threshold: 4)
-│   ├── Lines: [W] (threshold: 100)
-│   ├── Statements: [S] (threshold: 20)
-│   └── Params: [N] (threshold: 5)
+│   ├── Cyclomatic: [X]
+│   ├── Cognitive: [Y]
+│   ├── Nesting: [Z]
+│   ├── Lines: [W]
+│   ├── Statements: [S]
+│   └── Params: [N]
+│   (thresholds: `code-style` rule § Complexity; SSOT `eslint.config.js`)
 ├── Proportionality Check:
 │   ├── Extract required by `code-style` § Naming? [Yes/No] ([Rule of Three](#rule-of-three-mandatory-for-extractions))
 │   │   └── Exception? [See Core Principles](#rule-of-three-mandatory-for-extractions)
@@ -606,7 +607,7 @@ Common indicators for each level:
 - Functions > 100 lines
 - Nesting > 4 levels
 - Switch statements with many cases
-- Functions with > 5 parameters
+- Functions with more parameters than `code-style` rule § Complexity allows
 
 ---
 

@@ -22,7 +22,7 @@ Quick reference guide to all rules and their relationships.
 - **Proactive design checks:** pattern risk (precedent review, `loop-plan`), don't reinvent the wheel, performance cost risk, layer consistency (workaround guard; naming via `code-style` § Naming)
 - **Code placement**, edge-case placement, import direction
 - **Folder structure** and **path aliases** (SSOT: `@/*` → `src/*` only)
-- **Feature granularity / bounded context** (budgets in `featureBudgets.config.cjs`, cross-feature imports)
+- **Feature granularity / bounded context** (budgets: SSOT `featureBudgets.config.cjs`, `pnpm validate:feature-size` / `validate:feature-size:staged`; cross-feature imports)
 - **TanStack Query optimistic + canonical merge** (summary; playbook SSOT `documentation/DOC_TANSTACK_QUERY.md`)
 - Changing architecture rules/configs; architecture docs
 
@@ -44,10 +44,9 @@ Quick reference guide to all rules and their relationships.
 ---
 
 ### Security (`.claude/rules/security.md`)
-- Authentication & authorization
-- Input validation
-- Data protection
-- Vulnerability prevention
+- Database verification (verify tables and schema before writing queries or migrations)
+- Authorization (server-side enforcement, RLS on new user-facing tables)
+- Secrets (`VITE_*` publishable only; where server secrets live)
 
 **Related to:** architecture, code-style
 
@@ -55,7 +54,7 @@ Quick reference guide to all rules and their relationships.
 
 ### Git workflow (`.claude/rules/git-workflow.md`)
 - **Branch and release strategy** (SSOT: § Mode behavior table — Model C default, A/B selectable; config: `src/config/git-workflow.json`)
-- Branch protection, PR standards (Model A), merge diagnostics
+- Branch protection (rulesets), PR standards (all modes), merge diagnostics
 - Stop 2 surface + production per mode (owner's Pass → C: merge the PR; A/B: **Promote to production**)
 - Commit/push/PR flow pointers (`loop-ship` for semver/changelog SSOT)
 
@@ -126,9 +125,7 @@ Quick reference guide to all rules and their relationships.
 ---
 
 ### Project-Specific (`.claude/rules/project-specific.md`)
-- Rate limiting patterns for Edge Functions
-- Project-specific security implementations
-- Implementation examples and checklists
+- Edge Function rate limiting (Postgres `rate_limits`)
 
 **Related to:** security, cloud-functions, database
 
@@ -140,7 +137,6 @@ Quick reference guide to all rules and their relationships.
 - Architecture compliance verification
 - Guidance for correct file/folder locations
 - **Feature-local README (Option 1):** SSOT `documentation/DOC_FEATURE_LOCAL_README.md`; `pnpm validate:feature-docs` / `validate:feature-docs:strict` / `validate:feature-docs:staged`
-- **Feature size / granularity:** SSOT `featureBudgets.config.cjs`; `pnpm validate:feature-size` / `validate:feature-size:staged`; see `.claude/rules/architecture.md` § Feature granularity
 
 **Related to:** architecture
 

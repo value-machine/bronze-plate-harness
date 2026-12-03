@@ -24,7 +24,7 @@ Evaluate a **development plan** or **implementation proposal** against **industr
 2. **Pick precedents** — Name 1–3 familiar products, frameworks, or patterns users would recognize (*not* this repo’s history).
 3. **Select relevant dimensions** — From the pool below, include only what applies; add others if the plan demands it.
 4. **Compare** — For each chosen dimension: this design vs common practice vs cost of diverging.
-5. **Verdict** — See labels below; if non-standard, offer options and stop for owner choice before new structural coupling in `src/`.
+5. **Verdict** — See labels below; if non-standard, offer options and pick one per [`review-precedent.md`](review-precedent.md) step 6 (an owner question only when the pick hits the stop list) before new structural coupling in `src/`.
 
 ### Dimension pool (use what applies — not a mandatory list)
 

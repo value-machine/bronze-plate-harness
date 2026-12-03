@@ -118,7 +118,7 @@ Before forming hypotheses:
 
 If a pattern matches, promote it into the hypothesis set with a falsifier. If no pattern matches, record the searched tokens.
 
-When a fixing session yields a **new reusable** pattern, add it to `patterns.md` per `.agents/skills/loop-ship/SKILL.md` (quality gate applies).
+When a fixing session yields a **new reusable** pattern, add it to `patterns.md` through `meta-learn-lessons` (the owner's yes first; shape and quality gate at the top of `patterns.md`).
 
 ---
 

@@ -23,7 +23,7 @@ First half of **Stop 1**. When this skill is done, `app-tasks.json` is accurate 
 | Calls | if the app has user-signal tables → [`references/signal-adapter.md`](references/signal-adapter.md) · if the top task is a seeded onboarding task → [`references/onboarding.md`](references/onboarding.md) · when the top task is set → [`loop-refine`](../loop-refine/SKILL.md) · if the owner accepts a parallel run → [`loop-orchestrate`](../loop-orchestrate/SKILL.md) |
 | Called by | [`router`](../router/SKILL.md), [`loop-verdict`](../loop-verdict/SKILL.md), [`loop-orchestrate`](../loop-orchestrate/SKILL.md) |
 | Next | [`loop-refine`](../loop-refine/SKILL.md) |
-| Owner stops | Confirm the top item when the proposed order changes it (skipped when the owner named the task) |
+| Owner stops | Confirm the proposed order and top item (step 5; skipped when the owner named the task) |
 
 ## Steps
 

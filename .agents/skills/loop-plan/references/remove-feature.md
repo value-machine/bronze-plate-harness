@@ -51,7 +51,7 @@ Three specific traps to watch for while classifying, all easy to miss:
 
 ## Phase 3 — Write the removal plan
 
-Write the removal into the lap's plan, grouped by asset type (source files, tests, routes, types, flags/env, CI, docs, dependencies), each entry marked remove/keep/uncertain with a one-line reason. No owner review of the whole plan (skill-loop D2): the owner sees the result at Stop 2. Items still **uncertain** after the Phase 2 investigation are the only ones that go to the owner — and only if they are on the stop list (data / irreversible, a conflict with a recorded decision); otherwise keep them (the safe side) and list them as follow-ups. Removing data (tables, migrations, stored rows) is always a stop-list item.
+Write the removal into the lap's plan, grouped by asset type (source files, tests, routes, types, flags/env, CI, docs, dependencies), each entry marked remove/keep/uncertain with a one-line reason. No owner review of the whole plan (skill-loop D2): the owner sees the result at Stop 2. Items still **uncertain** after the Phase 2 investigation are the only ones that go to the owner — and only if they are on the stop list (`agent-behavior` rule § When to ask); otherwise keep them (the safe side) and list them as follow-ups. Removing data (tables, migrations, stored rows) is always a stop-list item.
 
 ## Phase 4 — Execute (in `loop-build`)
 

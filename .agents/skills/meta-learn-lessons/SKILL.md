@@ -26,7 +26,7 @@ When this skill is done, the mistake cannot silently repeat: the guidance that c
 | Calls | always → [`references/lesson-procedure.md`](references/lesson-procedure.md) · if the job is a refresh of saved lessons → [`references/refresh.md`](references/refresh.md) · if the lesson is a reusable procedure (a skill) → [`meta-write-skill`](../meta-write-skill/SKILL.md) · if it is a harness-wide structural conflict → [`meta-audit-harness`](../meta-audit-harness/SKILL.md) · if a rule's wording needs tightening → [`meta-grade-rule`](../meta-grade-rule/SKILL.md) |
 | Called by | [`loop-verdict`](../loop-verdict/SKILL.md) (Change or Drop) · [`loop-orchestrate`](../loop-orchestrate/SKILL.md) (a mistake repeated across threads) · owner · [`meta-audit-harness`](../meta-audit-harness/SKILL.md) (refresh) |
 | Next | Back to `loop-verdict` (Change → feedback on top of the backlog); owner-direct → report and stop; refresh → back to the caller (`meta-audit-harness` or the owner) |
-| Owner stops | Deleting or substantially rewriting existing rule text (show the line and the proposal first); large rewrites; refresh: the row table |
+| Owner stops | Every protected-file edit (one yes/no in chat, [`agent-behavior` rule § Protected Files](../../../.claude/rules/agent-behavior.md), merge-is-pass D3); removals, narrowing and substantial rewrites shown first (the line and the proposal); refresh: the row table |
 
 ## Steps
 

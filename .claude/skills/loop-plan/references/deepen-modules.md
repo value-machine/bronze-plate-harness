@@ -39,7 +39,7 @@ Record per finding: what, where (in-focus / out-of-focus), type, frequency (all 
 - **Divergence:** copies that will need to evolve differently stay separate.
 - **Coupling cost:** don't make independent features depend on each other. Extract to a lower shared layer instead.
 - **Lowest-cost form that works:** accept → standardize the convention → extract a utility → parameterized hook or component. A configurable factory is a last resort, and five or more parameters is a smell.
-- **Existing shared code first:** extend what `src/shared/`, `src/components/common/` or `src/lib/` already has before creating new.
+- **Existing shared code first:** extend what `src/shared/` or `src/components/common/` already has before creating new.
 - **Speculative extracts stay out**, along with ports with one adapter ("one adapter = hypothetical seam; two adapters = real seam").
 
 ## 5. Plan the cleanup
@@ -60,7 +60,7 @@ When the change adds a `src/features/` folder or a new UI or data vendor:
 
 1. `pnpm arch:check` runs the stack-port ratchet (`stack-port-radix`, `stack-port-supabase`). Existing leaks are baselined.
 2. `pnpm modularity:report` prints Score A (features) and Score B (stack file counts). Definitions: [`modularity-scores.md`](modularity-scores.md). Report both tables and never blend them.
-3. A new npm UI or data client with no port rule: plan a `forbidden` row in `.dependency-cruiser.cjs`. It's a protected file, so it needs the owner (stop list: protected-file consent).
+3. A new npm UI or data client with no port rule: plan a `forbidden` row in `.dependency-cruiser.cjs`. It's a protected file, so it needs the owner (protected-file consent, `agent-behavior` rule § Protected Files).
 4. Don't unwrap `radix-ui`, swap Vite, or rewrite baselines (`pnpm arch:baseline`, `--write-baseline`) unless the lap is about that.
 
 ## 7. Anti-patterns

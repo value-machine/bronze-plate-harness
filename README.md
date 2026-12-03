@@ -345,7 +345,7 @@ Run tests:
 ```bash
 pnpm test
 pnpm test:classify   # classifier + executor unit tests
-pnpm test:run        # full Vitest suite (CI merge gate)
+pnpm test:run        # full Vitest suite (CI runs related tests per PR, the full suite weekly)
 pnpm test:staged     # dry-run — preview pre-commit test mode + paths
 pnpm test:staged:live # run the same tests as pre-commit without committing
 ```

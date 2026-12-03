@@ -30,7 +30,7 @@ When this skill is done, the owner has a justified score per criterion, or a rew
 1. **Pick the mode** by intent: grade, improve, or both (grade first, then offer to fix the weakest criteria).
 2. **Grade:** score each criterion with evidence from the file, weight it, and give the letter ([`references/rubric-and-standards.md`](references/rubric-and-standards.md) § Mode A).
 3. **Improve:** rewrite to the quality standards (§ Mode B); keep every behavior, and list anything dropped and why.
-4. **Keep the two copies in step:** a rule description changes in the YAML first, then the `AGENTS.md` catalog.
+4. **One home for the description:** a rule file carries no `description` frontmatter; its "what for" line lives only in the `AGENTS.md` catalog row (`AGENTS.md` § Rules), so change it there.
 
 ## Examples
 

@@ -34,7 +34,7 @@ When this skill is done, the harness is one coherent system that costs no more c
 3. **Run the lenses read-only**, in parallel subagents per [`references/subagent-briefs.md`](references/subagent-briefs.md). The coherence lens also checks every port map against `router/references/baseline-sections.md` (skill-loop D55). The context-cost lens maps load tiers and tests each instruction (inferable, stated elsewhere, enforced, enforceable, procedure, verbose) and protects scar tissue and consent gates.
 4. **Synthesize one table:** `# | tier | domain | where | issue | why | resolution | SSOT owner`, plus the savings table for cost findings. Blocking = broken spine or contradiction; advisory = budget, wording.
 5. **Gate:** show the table and ask which rows to apply ([`loop-refine/references/asking.md`](../loop-refine/references/asking.md)). Many files or a structural move → a backlog task for the loop instead of ad-hoc edits.
-6. **Apply approved rows** one at a time; supersede, don't silently delete. Rule descriptions: YAML first, then the `AGENTS.md` catalog.
+6. **Apply approved rows** one at a time; supersede, don't silently delete. Rule descriptions live only in the `AGENTS.md` catalog row (`AGENTS.md` § Rules).
 7. **No-information-loss pass:** every removed or moved instruction has a ledger row (`MISSING` = 0). Reconcile the router, catalog and `loop-map.md`, then run `pnpm validate:skills`, `pnpm validate:docs`, `pnpm test:classify`.
 
 ## Examples
