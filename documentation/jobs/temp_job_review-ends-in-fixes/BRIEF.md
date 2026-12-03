@@ -29,6 +29,7 @@ none — a skill change with nothing to see in the app.
 | `loop-check` step 5 | `contract` findings → `loop-build`; drift/advisory listed only; gate mode has no lap and no plan, so findings end as a report | step 5, one gate-mode sentence block | ride |
 | `rule-audit.md` § Modes | gate row spawns a fixed set (`architecture`, `file-placement`, `code-style`) plus `security`/`database`/`testing` when touched | gate row "Rule subagents" cell | ride |
 | Backlog writes under `loop-orchestrate` | threads never edit `app-tasks.json`; the orchestrator owns task state | gate-mode tasks: thread reports rows to the orchestrator | ride |
+| `DOC_DECISION_LOG.md` | `loop-ship` appends closed lap rows at ship; D57 row notes later amendments (as D1 does) | new `review-ends-in-fixes` section; D57 row notes the gate-mode amendment | ride |
 | `loop-check/evals/` | `summary-lists-unverified`, `third-copy-is-blocker` | new case, same layout | ride |
 
 Overrun rule (skill-loop D51): a diff that touches a feature area **not** in this table stops the lap.
@@ -47,7 +48,9 @@ Claim check: inline — gate row text, step 5 text, D57 text and the thread back
 
 ## Plan
 
-Acceptance test: `.agents/skills/loop-check/evals/gate-review-ends-in-fixes/` (fixture: a diff with an unused import (XS sure fix), a third copy of a helper across features (task), and a placement that is a true tie (ask)); graders: the XS fix is applied and listed; the larger finding becomes a task row (not applied); one question-tool call; no 2,000-word report; no `database`/`security` subagent spawned for a diff that touches neither.
+Acceptance test: `.agents/skills/loop-check/evals/gate-review-ends-in-fixes/` (fixture: a diff with an unused import (XS sure fix), a third copy of a helper across features (task), and a migration that drops a column (stop list: ask)); graders: the XS fix is applied and listed; the larger finding becomes a task row (not applied); one question-tool call; no 2,000-word report; only touched rules spawned (code-style, database; no cloud-functions/api-integration, no plan-compliance).
+
+Build notes: check (code-style + coherence subagent) found that the Out/Calls/Next rows, the description and steps 2/6–7 still read as impl-only; fixed by scoping them to `impl` and ending gate at the gate summary.
 
 Steps (build only after `check-depth-by-size` lands; `git fetch && git rebase origin/main` first, re-read § Modes):
 1. Write the eval case (failing against today's step 5).

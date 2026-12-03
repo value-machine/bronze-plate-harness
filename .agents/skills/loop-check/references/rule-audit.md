@@ -10,7 +10,7 @@ How [`loop-check`](../SKILL.md) audits a built change, and how [`loop-plan/refer
 | **impl** | XS | A lap with a plan (`BRIEF.md` § Plan) | `code-style` only (naming sweep) | yes | parent, inline (no subagent) |
 | **impl** | S | A lap with a plan (`BRIEF.md` § Plan) | Rules the diff touches: path-scoped rules whose `paths:` match a changed file, always-on rules whose subject the diff changes; always `code-style` | yes | yes |
 | **impl** | M | A lap with `DEVELOPMENT_PLAN.md` | Every rule plausibly relevant to the diff, always `code-style`; plus the critique lenses (`loop-check` step 2) | yes | yes |
-| **gate** | any | A diff with no governing plan (owner-direct check, skill-loop D57) | `architecture` (incl. feature granularity), `file-placement`, `code-style`; plus `security`, `database`, `testing` when touched | yes | no |
+| **gate** | any | A diff with no governing plan (owner-direct check, skill-loop D57); ends in fixes, tasks and questions, not a report (`loop-check` step 5, review-ends-in-fixes D1) | Rules the diff touches (as in the S row); always `code-style` | yes | no |
 
 **Size** is the brief's size (`loop-refine` step 8, [`complexity-rubric.md`](../../loop-plan/references/complexity-rubric.md)). The depth follows it so a small round doesn't pay for the full fan-out. Two floors: a diff that touches auth, RLS, migrations or secrets runs at least the S row with `security` (and `database` for migrations); a diff that grew past its brief's size runs the row of the size it grew to. The tooling pass is the same at every size: it is deterministic shell whose cost is runtime, not tokens, and its failures are the cheapest findings to trust.
 
