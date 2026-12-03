@@ -2,7 +2,7 @@
 
 How [`loop-refine`](../SKILL.md) step 9 checks the written `BRIEF.md` and the lap's `DECISIONS.md` as a whole before they go to [`loop-plan`](../../loop-plan/SKILL.md). The claim check (step 7) tests single facts about the repo; this tests whether the brief, read once from top to bottom, can be planned without anyone inventing anything. Adopted from Compound Engineering `ce-brainstorm` Ready for Planning Check (v3.38.2) (refine-ready-check D2, D5).
 
-Run it after sizing, because a size cut changes the scope.
+Run it after sizing, because a size cut changes the scope. At XS it reads the `brief` row in `DECISIONS.md` instead of `BRIEF.md` (§ XS lane in [`../SKILL.md`](../SKILL.md)): the same checks, where a missing success check, owner test or edge in the row fails check 1.
 
 ## The checks
 

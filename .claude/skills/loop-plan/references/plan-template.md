@@ -1,6 +1,6 @@
 # `DEVELOPMENT_PLAN.md` template
 
-Used by [`loop-plan`](../SKILL.md) at size **M**. XS / S plans live in `BRIEF.md` § Plan instead (same fields, shorter). Output path:
+Used by [`loop-plan`](../SKILL.md) at size **M**. S plans live in `BRIEF.md` § Plan instead, XS plans in `DECISIONS.md` § Plan (same fields, shorter; [`loop-refine`](../../loop-refine/SKILL.md) § XS lane). Output path:
 
 `documentation/jobs/temp_job_<name>/DEVELOPMENT_PLAN.md`
 

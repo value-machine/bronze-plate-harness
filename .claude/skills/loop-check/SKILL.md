@@ -28,7 +28,7 @@ When this skill is done, the change has passed every check the repo can run, and
 
 ## Steps
 
-1. **Scope.** Diff of the lap branch against its base, plus the plan and its Review contract. Pick the mode: `impl` with a plan, `gate` without one (an owner-direct check, skill-loop D57). In `impl`, read the size from the brief and apply the floors in [`references/rule-audit.md`](references/rule-audit.md) § Modes; that row sets the depth of step 2.
+1. **Scope.** Diff of the lap branch against its base, plus the plan and its Review contract. Pick the mode: `impl` with a plan, `gate` without one (an owner-direct check, skill-loop D57). In `impl`, read the size from the brief (XS: the `brief` row in `DECISIONS.md`, which also holds § Plan) and apply the floors in [`references/rule-audit.md`](references/rule-audit.md) § Modes; that row sets the depth of step 2.
 2. **Run in one turn, at the row's depth** ([`references/rule-audit.md`](references/rule-audit.md) § Modes):
    - every size: the tooling pass (contract gate list, including the acceptance test) and the `code-style` subagent with its naming sweep;
    - XS: nothing else is spawned; the parent checks the short plan against the code and that lap decisions were folded, and runs the component lens § Quick Checklist itself on a changed UI component;

@@ -16,6 +16,16 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 | D3 | Where gate-mode tasks go | closed | `src/config/app-tasks.json`; in an orchestrator thread, rows reported to the orchestrator | loop-refine | clear-winner: matches loop-orchestrate thread rule. Alternative: list in the report only (rejected: the stale-advice problem). |
 | D4 | Gate-mode subagent set | closed | Only the rules the diff touches, always `code-style` | loop-refine | Owner task text. Alternative: today's fixed trio (rejected: spends subagents on untouched rules). |
 
+## xs-fast-lane — claude/xs-fast-lane
+
+XS laps get a fast lane in `loop-refine`: no `BRIEF.md` and no claim-check subagent. The brief is the restatement line plus a `brief` row in `DECISIONS.md`, and the XS plan is `DECISIONS.md` § Plan. The one-piece, intake and ready checks still run. Source: a fork tester spent two days with no code output because XS changes ran the full lap. Brief claim check: 7 confirmed, 1 refuted and corrected (plan-template.md also names the XS plan home).
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | XS brief shape and consent | closed | At XS the brief is the restatement line plus one `brief` row in `DECISIONS.md`; no `BRIEF.md`, no claim-check subagent; `.agents/skills/**` edits approved | owner | Owner picked "XS fast lane" in the orchestrator's chat, relayed in the thread brief. Rejected: keep the full lane at every size; a shorter BRIEF.md at XS (still a file and a subagent) |
+| D2 | Where the XS plan lives | closed | A `## Plan` section in the same `DECISIONS.md` | loop-refine | clear-winner: one file per XS lap, and the plan sits next to the brief row it builds. Rejected: `BRIEF.md` § Plan (recreates the file D1 removes); no written plan (loop-build and loop-check gate on plan phases) |
+| D3 | When the size is called | closed | A first size call at the end of step 2 picks the lane; step 8 confirms it, and an XS lap that grows past XS writes `BRIEF.md` from the row and runs the full lane | loop-refine | clear-winner: the lane must be known before step 4 drafts. Rejected: draft a full brief first and drop it at XS (spends the effort the lane saves) |
+
 ## refine-alternatives-check — claude/modest-wozniak-izp499
 
 Last Compound Engineering piece (show alternatives), adopted without a new asking reason: the ready check fails a product or scope lock in `DECISIONS.md` with no named alternative, and the fork checklist counts choices the owner would see in the app as owner-owned. Brief claim check: 6 confirmed, 1 refuted and corrected.
