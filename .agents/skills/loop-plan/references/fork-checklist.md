@@ -71,6 +71,22 @@ Before treating an approach as decided in `loop-refine` or `loop-plan`, run this
 
 **Scale:** at size **M**, before building: `DECISIONS.md` lists every product/scope lock from the plan as a Closed row (asked or clear-winner), **or** one Closed row stating `no product forks — <reason>`.
 
+## Sizing test (mechanisms nobody asked for)
+
+Apply it to every mechanism the plan would add that the request did not ask for: a guard, a retry, a recovery path, a mode, a fallback, an extra state. The "no speculative platforms" default above covers seams and abstractions; this covers safeguards. Adopted from Compound Engineering's sizing test (v3.38.2) (lesson-refresh-sizing D5, D6).
+
+Build it only when at least one holds:
+
+1. **A contract requires it:** a recorded decision, a rule, an API or a test the code must keep.
+2. **Harm lands before anyone catches it:** start from how the result is used and who finds out when it fails. A note asking a person to avoid the failure does not count as catching it.
+3. **Adding it later is expensive:** stored data, a shared interface, money or security.
+
+- **Fails the test:** don't build it. Log a Closed row in `DECISIONS.md`: `considered, not built`, with the reason and what would change the call.
+- **Unsure whether it holds:** build it; uncertainty resolves toward building. Uncertainty means you can't rule out the harm in criterion 2; it doesn't override the reductive strategy (`.claude/rules/debugging.md`) for code nobody needs.
+- **Never trims what was asked for:** a safeguard that would narrow requested behavior is a scope fork (§ When a fork exists) for the owner, asked per [`asking.md`](../../loop-refine/references/asking.md), never a silent trim; with the away switch on it parks the lap like a stop-list item.
+
+Findings from research, reviews and subagents that propose a new safeguard are claims judged by the same test.
+
 ## Ask vs log
 
 | Situation | Action |
