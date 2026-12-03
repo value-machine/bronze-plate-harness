@@ -61,7 +61,7 @@ Before treating an approach as decided in `loop-refine` or `loop-plan`, run this
 1. **Name the topic** in one line (what is being chosen).
 2. **Enumerate ≥2 viable options** *or* state why only one option exists after a real search (repo neighbors + obvious alternatives).
 3. **Classify:**
-   - **Tie** (tradeoff options with distinct `[Wins: …]` axes, **or** a choice the owner owns — placement, preference, what counts as in) → **ask** one question ([`loop-refine/references/asking.md`](../../loop-refine/references/asking.md)) → then Closed. With the away switch on: agent-pick per § Tie resolution, log, continue.
+   - **Tie** (tradeoff options with distinct `[Wins: …]` axes, **or** a choice the owner owns — placement, preference, what counts as in). Owner-owned includes a choice the owner would see in the app (look, format), even when it sounds technical: their preference can't be derived from the code, so no option dominates unless the vision or a recorded decision settles it. Example: a static file vs an app route for a page (harness-overview-page D1 → D12; refine-alternatives-check D1). → **ask** one question ([`loop-refine/references/asking.md`](../../loop-refine/references/asking.md)) → then Closed. With the away switch on: agent-pick per § Tie resolution, log, continue.
    - **Clear winner** (one option dominates after enumeration) → **log** Closed as `clear-winner` — **no** ask. Do **not** skip the enumeration step.
    - **Precedent-only** → [`review-precedent.md`](review-precedent.md).
 4. **Anti-dup:** if the topic is already Closed/Open in `DECISIONS.md` or recorded in a README / vision / rule → skip (a contradiction with a recorded decision is a conflict, not a fork — stop list).
