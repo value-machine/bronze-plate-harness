@@ -34,7 +34,7 @@ Domain lenses: [`references/domain-*.md`]().
 | [`meta-write-skill`](../../meta-write-skill/SKILL.md) | Authoring **one** new skill |
 | [`meta-grade-rule`](../../meta-grade-rule/SKILL.md) | Grading **one** rule/command file |
 | The context-cost lens ([`context-cost.md`](context-cost.md)) | Cutting harness **context cost** (prune, merge, relocate) without behavior change |
-| [`meta-learn-lessons`](../../meta-learn-lessons/SKILL.md) | Capturing a **lesson** from a session |
+| [`meta-learn-lessons`](../../meta-learn-lessons/SKILL.md) | Capturing a **lesson** from a session; **refreshing** saved lessons against the code ([`refresh.md`](../../meta-learn-lessons/references/refresh.md)) |
 | [`spec-simplify-flow`](../../spec-simplify-flow/SKILL.md) | Product vs repo standards decision |
 | [`loop-plan → deepen-modules`](../../loop-plan/references/deepen-modules.md) | `src/` application code duplication |
 | [`loop-check`](../../loop-check/SKILL.md) | Plan/impl **compliance** audit |
@@ -125,7 +125,7 @@ Router lists each harness skill once; registry updated; `loop-map.md` if stale.
 ## Related
 
 - [`meta-intake-harness`](../../meta-intake-harness/SKILL.md) — external intake
-- [`meta-learn-lessons`](../../meta-learn-lessons/SKILL.md) — session lessons; structural conflicts → here
+- [`meta-learn-lessons`](../../meta-learn-lessons/SKILL.md) — session lessons and their refresh against the code; structural conflicts → here
 - [`router`](../../router/SKILL.md) — routing SSOT
 - [`DOC_AGENT_WORKFLOW_LAYERS.md`](../../../../documentation/DOC_AGENT_WORKFLOW_LAYERS.md)
 - [`references/subagent-briefs.md`](subagent-briefs.md)
