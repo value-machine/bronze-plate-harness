@@ -83,5 +83,10 @@
     "title": "Stronger skill evals (from Compound Engineering)",
     "description": "Nine loop skills already have behavioral eval cases (.agents/skills/*/evals/, run by hand with meta-write-skill/scripts/run-evals.sh). Extend them with CE tests/skill-eval-cell/ lessons: grade the artifacts a run leaves, check reproducibility, cover the other 13 skills, and decide whether any eval runs in CI. Each run uses paid model calls: cost decision for the owner. Source: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § Candidates to borrow. Follow-up lap of compound-engineering-adoption (D1). Protected files: owner consent. dropped: covered by existing skills (owner, 2026-11-24). Contract tests would freeze intentional skill changes that already need owner consent; testing a skill change is meta-write-skill step 5, and stale copies are found by the meta-audit-harness coherence lens.",
     "status": "done"
+  },
+  {
+    "title": "loop-refine: ready-for-planning check (from Compound Engineering)",
+    "description": "Before the restatement, check the brief is complete (no placeholders), consistent (no section contradicts another), focused (one work unit) and usable by loop-plan without inventing behavior (CE ce-brainstorm Ready for Planning Check). Agent-only. One ce-brainstorm piece per lap (compound-engineering-adoption D3); why, what and consequences: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § ce-brainstorm pieces for loop-refine. Protected files: owner consent.",
+    "status": "done"
   }
 ]

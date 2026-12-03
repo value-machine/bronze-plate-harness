@@ -1,7 +1,7 @@
 [
   {
-    "title": "loop-refine: ready-for-planning check (from Compound Engineering)",
-    "description": "Before the restatement, check the brief is complete (no placeholders), consistent (no section contradicts another), focused (one work unit) and usable by loop-plan without inventing behavior (CE ce-brainstorm Ready for Planning Check). Agent-only. One ce-brainstorm piece per lap (compound-engineering-adoption D3); why, what and consequences: documentation/jobs/harness/2026-11-20-COMPOUND_ENGINEERING_COMPARISON.md § ce-brainstorm pieces for loop-refine. Protected files: owner consent.",
+    "title": "loop-orchestrate: retitle a thread's task when it reports a split",
+    "description": "When a thread's loop-refine reports a split (loop-refine/references/one-piece.md § After the answer), loop-orchestrate step 3 Backlog retitles that task in app-tasks.json to the chosen piece and writes the other pieces; Set then renames the session. Review warning 6 from refine-ready-check (D6). Protected files: owner consent.",
     "status": "to-do"
   },
   {
