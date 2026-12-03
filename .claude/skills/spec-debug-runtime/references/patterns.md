@@ -4,7 +4,7 @@ Searchable reference for `.agents/skills/spec-debug-runtime/SKILL.md`.
 
 Use this file as a **lookup table**, not prose to skim. Search for exact symptom strings, Postgres error codes (`42501`, `42703`, `42P10`, `08P01`), HTTP/CORS tokens, subsystem names (`RLS`, `JWT`, `Edge Function`, `storage`), framework messages (`Maximum update depth`), and names from recent migrations or refactors.
 
-Add new patterns at the bottom as they prove reusable across incidents.
+Add new patterns at the bottom as they prove reusable across incidents. Each entry has the shape symptom class → likely causes → discriminator question (Key question) → first diagnostic move (Debug approach), plus search tokens. Quality gate: it names a bug class, not one incident, and its key question tells it apart from the neighbouring patterns. This file is protected: an entry is written through [`meta-learn-lessons`](../../meta-learn-lessons/SKILL.md) after the owner's yes.
 
 ---
 

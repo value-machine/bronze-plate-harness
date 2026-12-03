@@ -9,7 +9,7 @@ Read in [`loop-plan`](../SKILL.md) whenever a plan or proposal introduces materi
 3. **Classify** the capability; **pick precedents**; **select dimensions** that matter for this change (agent judgment — not a fixed checklist).
 4. If review is **not needed** (trivial / no new behavioral contract) → one short paragraph and stop.
 5. If **aligned** or **acceptable product-specific** with documented tradeoffs → short summary; proceed under normal gates.
-6. If **non-standard** → write the alert ([`precedent-alert.md`](precedent-alert.md)) into the plan, **pick** the option per [`fork-checklist.md`](fork-checklist.md) § Tie resolution, and log it. Not an owner stop by itself (skill-loop D2); it becomes one only when the pick hits the stop list (data / irreversible, cost, new dependency, a conflict with a recorded decision).
+6. If **non-standard** → write the alert ([`precedent-alert.md`](precedent-alert.md)) into the plan, **pick** the option per [`fork-checklist.md`](fork-checklist.md) § Tie resolution, and log it. Not an owner stop by itself (skill-loop D2); it becomes one only when the pick hits the stop list (`agent-behavior` rule § When to ask).
 7. For `plan-section`, record it in the plan § **Pattern & precedent** ([`plan-template.md`](plan-template.md)).
 
 ---
