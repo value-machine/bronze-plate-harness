@@ -9,7 +9,8 @@ description: >-
   Change or Drop, when the owner runs /learn or asks for a retrospective or to sharpen rules, or
   after a multi-turn struggle is resolved. A manual /learn runs in the same turn, before any
   commit, even beside red CI. Not for active debugging (use spec-debug-runtime) or a
-  harness-wide audit (use meta-audit-harness).
+  harness-wide audit (use meta-audit-harness). Its refresh job re-checks saved lessons against the
+  code when the owner asks to refresh or audit the lessons, or meta-audit-harness calls it.
 ---
 
 # meta-learn-lessons
@@ -21,13 +22,15 @@ When this skill is done, the mistake cannot silently repeat: the guidance that c
 | Field | Value |
 |---|---|
 | In | Plan § Notes mistake signals, the diff and `git log`, CI output, owner corrections, `documentation/DOC_RULES_INDEX.md`, the rules and skills in the lesson's domain |
-| Out | One home per lesson on the lap's branch: a tightened existing check, an area home (feature `README.md`, path-scoped rule, `spec-debug-runtime/references/patterns.md`), a skill or reference, last an always-on rule — or a `Foundation:` task; the scope line; the lesson report |
-| Calls | always → [`references/lesson-procedure.md`](references/lesson-procedure.md) · if the lesson is a reusable procedure (a skill) → [`meta-write-skill`](../meta-write-skill/SKILL.md) · if it is a harness-wide structural conflict → [`meta-audit-harness`](../meta-audit-harness/SKILL.md) · if a rule's wording needs tightening → [`meta-grade-rule`](../meta-grade-rule/SKILL.md) |
-| Called by | [`loop-verdict`](../loop-verdict/SKILL.md) (Change or Drop) · [`loop-orchestrate`](../loop-orchestrate/SKILL.md) (a mistake repeated across threads) · owner |
+| Out | One home per lesson on the lap's branch: a tightened existing check, an area home (feature `README.md`, path-scoped rule, `spec-debug-runtime/references/patterns.md`), a skill or reference, last an always-on rule — or a `Foundation:` task; the scope line; the lesson report. Refresh job: the per-lesson table, the applied rows, the `Refresh:` counts line |
+| Calls | always → [`references/lesson-procedure.md`](references/lesson-procedure.md) · if the job is a refresh of saved lessons → [`references/refresh.md`](references/refresh.md) · if the lesson is a reusable procedure (a skill) → [`meta-write-skill`](../meta-write-skill/SKILL.md) · if it is a harness-wide structural conflict → [`meta-audit-harness`](../meta-audit-harness/SKILL.md) · if a rule's wording needs tightening → [`meta-grade-rule`](../meta-grade-rule/SKILL.md) |
+| Called by | [`loop-verdict`](../loop-verdict/SKILL.md) (Change or Drop) · [`loop-orchestrate`](../loop-orchestrate/SKILL.md) (a mistake repeated across threads) · owner · [`meta-audit-harness`](../meta-audit-harness/SKILL.md) (refresh) |
 | Next | Back to `loop-verdict` (Change → feedback on top of the backlog); owner-direct → report and stop |
 | Owner stops | Deleting or substantially rewriting existing rule text (show the line and the proposal first); large rewrites |
 
 ## Steps
+
+**Refresh instead?** When the owner asks to refresh or audit the saved lessons, or [`meta-audit-harness`](../meta-audit-harness/SKILL.md) calls for it, follow [`references/refresh.md`](references/refresh.md) instead of steps 1–7: list every saved lesson, check it against the current code, apply citation fixes, and bring every removal, merge or move to the owner as one table (lesson-refresh-sizing D2–D4). Saved lessons that nobody re-reads go stale while still steering later laps.
 
 1. **Run now when invoked by hand:** a manual `/learn` finishes in this turn and persists before any commit; proactive runs wait until the struggle is resolved.
 2. **Inspect** what happened (diff, log, CI, corrections) as 3–7 bullets: symptom → root cause → fix.
