@@ -1,15 +1,15 @@
 # Asking the owner — shared protocol
 
-**When** to ask is [`.claude/rules/agent-behavior.md` § When to ask](../../../../.claude/rules/agent-behavior.md) (choice definition + stop list). This file is **how** to ask, shared by every loop skill — link here, never copy it. Ported from `grill-me` § Question style (v0.42.0).
+**When** to ask is [`.claude/rules/agent-behavior.md` § When to ask](../../../../.claude/rules/agent-behavior.md) (choice definition + stop list). The general format (question tool, one question at a time, at most 4 options, recommended option first and labeled, plain text in the tool, the optional UX-impact option) is [`agent-behavior` rule § How to ask](../../../../.claude/rules/agent-behavior.md), loaded in every session. This file adds only what the loop needs on top: the DECISIONS.md log, question shapes, the challenge option and the boundary-question template. Link here for those, never copy them. Ported from `grill-me` § Question style (v0.42.0).
 
 Every answer, and every clear-winner after enumerating the alternatives, is logged in the lap's `DECISIONS.md` ([`decisions-template.md`](decisions-template.md)) so no later stage re-asks it.
 
 ### Turn contract (mandatory — no exceptions)
 
-- **One question per turn.** One question-tool call (`AskQuestion` in Cursor, `AskUserQuestion` in Claude Code), one entry in its `questions` array. Never queue a second question, preview upcoming questions, or merge two boundary questions into one form "for efficiency" — even when both are already known.
+- **One question per turn** (`agent-behavior` § How to ask): one entry in the tool's `questions` array. Never queue a second question, preview upcoming questions, or merge two boundary questions into one form "for efficiency" — even when both are already known.
 - **Stop and think before the next ask.** After the user answers: update the lap's `DECISIONS.md` ([`decisions-template.md`](decisions-template.md)), re-check the answer against the hook map / perimeter / non-goals, and only then decide the next single question. An earlier answer can change which question is next, or make one unnecessary — decide that in this thinking step, not by asking anyway.
 - A turn is grounding prose in the **chat message** (evidence, cost sketch, and any owner jobs per `agent-behavior` § Turn ending) **plus one** question-tool call — never plus a second question.
-- **Plain text inside the tool.** The question tool's `prompt` and option `label`s do not render markdown. Never put a table, heading, or other markdown in those fields. A pipe table there shows as raw `|` text.
+- **Plain text inside the tool** (`agent-behavior` § How to ask): a pipe table in the `prompt` or a label shows as raw `|` text.
 
 Use a question tool call when available; prefer multiple-choice when branches are clear.
 
@@ -57,7 +57,7 @@ Same content every time. Split across two channels — any cost-sketch table sta
 3. **Question tool `prompt`.** One plain-text question sentence. No table. No markdown.
 4. **`options` labels** — 2–3 choices in the format for the question's shape (see § Question shape), each one plain line, no markdown.
 5. **Challenge option** — one `[Challenge: …]` line (see § Challenge option).
-6. **Total cap** — at most **4** options including the challenge (question-tool limit; the tool adds its own free-text "Other").
+6. **Total cap** — the option limit of `agent-behavior` § How to ask counts the challenge (the tool adds its own free-text "Other"); put the recommended option first.
 
 **Example tradeoff line:** `[Wins: performance] Shader-only fake glow — no extra passes; pays with less convincing scatter.`
 
@@ -65,7 +65,7 @@ Same content every time. Split across two channels — any cost-sketch table sta
 
 Optional escape hatches — add one only when it fits under the cap and the answer is genuinely unclear:
 
-- **"Explain the UX impact first"** — research the flow, explain what each branch means for users, re-ask.
+- **"Explain the UX impact first"** — the UX-impact option of `agent-behavior` § How to ask.
 - **"Dig deeper in the codebase"** — widen exploration, update the hook map, re-ask.
 
 ### Anti-patterns (do not ship questions like these)

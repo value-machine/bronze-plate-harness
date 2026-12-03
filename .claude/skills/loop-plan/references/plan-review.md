@@ -30,7 +30,7 @@ Already decided is not a finding: a Closed row in `DECISIONS.md`, a recorded dec
 1. Synthesize: agreements, `contract` must-fixes, `advisory` items, and anything flagged by two or more lenses. Every naming finding is listed, even when only that lens raised it.
 2. Apply every `contract` must-fix to the affected plan section, with one **Amendments** row each (`source: plan-review`).
 3. Don't promote `advisory` or `drift` items. List them under **Notes during development** so they stay visible.
-4. A must-fix that would change the brief's scope or hit the stop list (new dependency, data / irreversible, cost) goes to the owner per `agent-behavior` § When to ask. It's not applied silently.
+4. A must-fix that would change the brief's scope or hit the stop list goes to the owner per `agent-behavior` § When to ask. It's not applied silently.
 5. Set Summary **Plan review** to `Done <date>`.
 
 ## Output (chat, one block)

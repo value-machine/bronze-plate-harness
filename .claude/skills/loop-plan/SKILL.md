@@ -29,7 +29,7 @@ First autonomous stage. When this skill is done, a failing test encodes the brie
 
 1. **Load the lap.** Read `BRIEF.md` and `DECISIONS.md`. The brief's size sets the depth: XS / S → short plan in `BRIEF.md`; M → full plan + review ([`references/complexity-rubric.md`](references/complexity-rubric.md)).
 2. **Investigate** what exists before designing:
-   - Reuse: existing features, `src/shared/`, `src/components/common/`, `src/lib/`.
+   - Reuse: existing features, `src/shared/`, `src/components/common/`.
    - Feature decomposition: list the domain concepts; more than one, or over the `featureBudgets.config.cjs` budgets → split features in the plan (`architecture` rule § Feature granularity).
    - Foundation: route the brief's Foundation signals and any you meet now per [`references/debt-signals.md`](references/debt-signals.md), and apply [`references/deepen-modules.md`](references/deepen-modules.md) to the modules on the change's path. Accepted cleanup becomes plan steps and counts toward the size; the rest becomes `Foundation:` tasks at ship. No owner decision.
    - Then follow every `Calls` condition that applies (reuse, API research, precedent, removal, flow, performance).

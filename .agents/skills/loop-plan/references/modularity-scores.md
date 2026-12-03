@@ -26,8 +26,8 @@ Grandfather means: today’s violating files stay until someone unwraps them. A 
 
 ## Worked examples (Phase 1 gate)
 
-1. **New** `src/features/foo/components/X.tsx` with `import Button from "@mui/material/Button"` → **gate fail** (`stack-port-mui`). Report still counts the file as MUI leakage.
-2. `src/shared/theme/defaultTheme.ts` importing `@mui/material/styles` → **allowed** (adapter). Report still counts it as a file that knows MUI.
+1. **New** `src/features/foo/components/X.tsx` with `import { Dialog } from "radix-ui"` → **gate fail** (`stack-port-radix`: only the UI kit in `src/components/common/` may import Radix). Report still counts the file as Radix leakage.
+2. `src/shared/services/supabaseService.ts` importing `@supabase/supabase-js` → **allowed** (the nominated adapter, `stack-port-supabase`). Report still counts it as a file that knows Supabase.
 
 ## Score A — features
 
@@ -35,15 +35,14 @@ Discover keys with `discoverFeatureRoots` (nested folders that contain a layer d
 
 - **Inbound:** modules *outside* the feature that depend on a module *inside* it, excluding `*.test.*`.
 - **Wiring:** inbound whose source is under `src/pages/`, `src/layouts/`, or `src/routes/` — listed separately; expected mount points.
-- **Outbound:** modules *inside* the feature that depend on another feature or a stack package (`@mui/`, `@supabase/`, `airtable`).
+- **Outbound:** modules *inside* the feature that depend on another feature or a stack package (`radix-ui`, `@supabase/`).
 
 ## Score B — stack
 
 Count unique `src/` modules (not tests) whose dependencies resolve to:
 
-- MUI: `node_modules/@mui/` or specifier `@mui/`
+- Radix: package `radix-ui`
 - Supabase: `@supabase/`
-- Airtable: package `airtable`
 - Vite: not inferred from the graph; report footer only
 
 Busywork bands (file counts): **low** 1–3, **medium** 4–15, **high** 16+.

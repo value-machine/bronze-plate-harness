@@ -22,7 +22,7 @@ Use when pattern review finds **material** divergence from common industry pract
 - **B** — Alternative mainstream approach: …
 - **C** — Proceed as proposed because …
 
-**Needs from you:** pick A/B/C or waive with one-line reason.
+**Pick:** <A/B/C> — <one-line reason> (agent pick per [`fork-checklist.md`](fork-checklist.md) § Tie resolution; an owner question only when the pick hits the stop list, [`review-precedent.md`](review-precedent.md) step 6).
 ```
 
-Do **not** add new structural coupling in application code until the owner decides (plan **Decisions made** or explicit chat waiver).
+Log the pick in the lap's `DECISIONS.md` before adding new structural coupling in application code; when the pick hits the stop list, wait for the owner's answer first.

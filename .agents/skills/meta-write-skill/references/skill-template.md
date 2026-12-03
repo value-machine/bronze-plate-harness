@@ -80,5 +80,5 @@ Output: <what the skill produces>
 - **Keep terms consistent** across the skill and its references.
 - **Keep it lean.** Body ≤ ~250 lines. Move detail to `references/`, say in the step when to read each file, and give references over 300 lines a table of contents.
 - **Bundle repeated work.** If every run writes the same helper, put it in `scripts/`.
-- **No relative time words** ("today", "current") for harness state. Cite the harness version or a commit (skill-loop D28).
+- **No relative time words** for harness state: `.claude/rules/file-placement.md` § Documentation placement (skill-loop D28).
 - **Specialists** (`spec-*`) need at least two loop callers. A single-caller helper is a reference inside its caller (skill-loop D53).

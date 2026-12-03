@@ -23,7 +23,7 @@ description: >-
 | Calls | if the verdict is Pass → [greenfield sweep](../loop-check/references/greenfield-sweep.md), then [`loop-ship`](../loop-ship/SKILL.md) (merge / promote) · if the verdict is Change or Drop (any non-Pass counts as trouble, skill-loop D50) → [`meta-learn-lessons`](../meta-learn-lessons/SKILL.md) · if the lap is a slice of an outcome (its task has `outcome`) → [`loop-refine/references/outcome-slices.md`](../loop-refine/references/outcome-slices.md) · after any verdict → [`loop-backlog`](../loop-backlog/SKILL.md) |
 | Called by | [`router`](../router/SKILL.md), [`loop-ship`](../loop-ship/SKILL.md), [`loop-orchestrate`](../loop-orchestrate/SKILL.md) |
 | Next | [`loop-backlog`](../loop-backlog/SKILL.md) |
-| Owner stops | Stop 2 itself — one question, Pass / Change / Drop ([`loop-refine/references/asking.md`](../loop-refine/references/asking.md)); none when the brief has no owner test (step 0); on the test board under `loop-orchestrate` (step 2) |
+| Owner stops | Stop 2 itself — one question, Pass / Change / Drop ([`agent-behavior` rule § How to ask](../../../.claude/rules/agent-behavior.md)); none when the brief has no owner test (step 0); on the test board under `loop-orchestrate` (step 2) |
 
 ## Steps
 

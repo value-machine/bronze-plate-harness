@@ -33,7 +33,7 @@ Use a transition table (state · trigger · next state · on error) in the brief
 | **Business logic** | Concrete input → output examples, edge cases |
 | **Auth / authorization** | Affected roles, per-role visibility and actions, existing auth patterns |
 
-**Completeness gate:** you can describe the expected behavior with concrete examples. Otherwise the gap goes to the owner (gap = stop-list "can't be derived").
+**Completeness gate:** you can describe the expected behavior with concrete examples. Otherwise the gap can't be derived from the vision, recorded decisions or code; ask it only when it is on the stop list (`agent-behavior` rule § When to ask), and decide and log it otherwise.
 
 ## Existing functionality first
 

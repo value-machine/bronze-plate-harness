@@ -4,8 +4,7 @@ description: >-
   Builds the lap's plan phase by phase until the acceptance test passes: runs each phase's
   gate, updates plan progress and notes, folds the lap's decisions into the feature READMEs,
   vision or rules they govern, and executes planned cleanups and removals. Stops for the owner
-  only on the stop list (new dependency, a structural fix too big for the lap, data or
-  irreversible change, cost) or when the diff touches a feature area outside the brief's edges.
+  only on the agent-behavior stop list or when the diff touches a feature area outside the brief's edges.
   Use when loop-plan has finished, when a Change verdict needs a fix round, or whenever a written plan
   should be executed — "build it", "implement the plan", "continue the job".
   Not for planning (use loop-plan) or the final audit (use loop-check).
@@ -28,7 +27,7 @@ When this skill is done, every planned phase is executed and gated, the acceptan
 
 ## Steps
 
-1. **Load.** Read the plan and the lap ledger. Open rows: resolve per the stop list, or note them if they can't block. Confirm the branch is the lap branch (`git-workflow` rule § Mode-aware branch gate). Protected files in the plan (`.claude/rules/**`, `.agents/skills/**`, `.husky/**`, configs) need owner consent unless it's a naming-rename update (§ Protected Files exception) or listed rule changes the owner will see at Stop 2 (skill-loop D50).
+1. **Load.** Read the plan and the lap ledger. Open rows: resolve per the stop list, or note them if they can't block. Confirm the branch is the lap branch (`git-workflow` rule § Mode-aware branch gate). Protected files in the plan (`.claude/rules/**`, `.agents/skills/**`, `.husky/**`, configs) need owner consent per [`agent-behavior` rule § Protected Files](../../../.claude/rules/agent-behavior.md) (one yes/no in chat; a Pass or a merge never approves one, merge-is-pass D3), except a naming-rename update (§ Protected Files exception).
 2. **Per phase, in order:**
    1. Execute the steps in the layer and folder the plan names (`architecture` rule). New or copied identifiers follow `.claude/rules/code-style.md` § Naming.
    2. Run the phase gate: the tooling gate list items the gate cites ([`loop-check/references/rule-audit.md`](../loop-check/references/rule-audit.md) § Tooling pass), plus the browser check for UI phases (browser MCP when available), migrations or RLS checks, or Edge Function invocations, as the plan says. Fix until green.

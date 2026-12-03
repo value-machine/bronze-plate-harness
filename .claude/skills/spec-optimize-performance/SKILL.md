@@ -12,7 +12,7 @@ description: >-
 
 # spec-optimize-performance
 
-When this skill is done, the hot path has a fix at the cheapest level that solves it — often deleting or replacing rather than polishing. The trade-off is recorded, and nothing is extracted speculatively. The owner is asked only when the fix hits the stop list (paid usage, a data change, a new dependency).
+When this skill is done, the hot path has a fix at the cheapest level that solves it — often deleting or replacing rather than polishing. The trade-off is recorded, and nothing is extracted speculatively. The owner is asked only when the fix hits the stop list ([`agent-behavior` rule § When to ask](../../../.claude/rules/agent-behavior.md)).
 
 ## Edges
 

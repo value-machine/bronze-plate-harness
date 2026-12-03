@@ -25,7 +25,7 @@ STOP 1  loop-backlog → loop-refine          (owner: pick / confirm the top tas
 STOP 2  loop-verdict on the preview          (owner: Pass / Change / Drop; none with no owner test)
 ```
 
-Between the stops the agent asks only per `.claude/rules/agent-behavior.md` § When to ask: a conflict with a recorded decision, a true tie, a new dependency, a structural fix too big for the lap, a data or irreversible change, or cost / an external service. Full map, sizes and how a lap is located: [`loop-map.md`](../.agents/skills/router/references/loop-map.md).
+Between the stops the agent asks only per `.claude/rules/agent-behavior.md` § When to ask (the stop list). Full map, sizes and how a lap is located: [`loop-map.md`](../.agents/skills/router/references/loop-map.md).
 
 ## Proactive guards (rule-triggered)
 
@@ -108,7 +108,7 @@ See `.claude/rules/git-workflow.md` § Mode-aware branch gate (`src/config/git-w
 ## Release and versioning
 
 - Mode-aware changesets: `documentation/DOC_CHANGESETS.md` + conventional commits ([`loop-ship/references/commit-standards.md`](../.agents/skills/loop-ship/references/commit-standards.md)).
-- Version source per table → **version source**: Model A/B bump with each landing on `develop` in `loop-ship`, and production is **Promote to production** after the owner's Pass; Model C has no per-PR bump — release-please opens a release PR on `main`, and the owner's Pass merges the lap's PR.
+- Version source and production per model: `.claude/rules/git-workflow.md` § Mode behavior table → **version source**, **production**.
 
 ## When you change something
 
