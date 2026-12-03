@@ -36,7 +36,7 @@ Overrun rule (skill-loop D51): a diff that touches a feature area **not** in thi
 
 ## Size
 <XS | S | M> — <edges touched + cleanup a clean implementation needs>.
-Cut into laps: <none | follow-up task titles added to the backlog>
+Cut into laps: <none | outcome <id>: follow-up task titles added to the backlog ([`outcome-slices.md`](outcome-slices.md))>
 
 ## Requirements
 <only when size M and the work spans roles or journeys: stories, acceptance, transition table — references/requirements.md>

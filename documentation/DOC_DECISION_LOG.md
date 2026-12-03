@@ -7,6 +7,19 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## outcome-record — claude/dreamy-wozniak-qaq05c
+
+A size cut keeps one outcome across its laps: an optional `outcome` id on backlog tasks, the outcome line on each open slice, slices in order, a re-check of the remaining slices after a Change or Drop, and a done check when the last slice lands (`loop-refine/references/outcome-slices.md`). Origin: the Compound Engineering comparison. Brief claim check: 13 confirmed. Plan review: A1–A9.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Scope and consent | closed | Build the outcome record for size cuts; consent for `.agents/skills/**` and the task-format change | owner | Owner's go in the orchestrator's question tool (relayed 2026-12-03), confirmed directly in this session's question tool. `.claude/rules/**` still needs a yes |
+| D2 | Which cuts make an outcome | closed | Size cuts only (`loop-refine` step 8, `loop-plan` step 7); one-piece splits stay separate | loop-refine | clear-winner: split pieces are outcomes the owner judges apart. Rejected: tag every split |
+| D3 | Where the outcome's goal lives | closed | `Outcome: <goal> · Done when: <check>.` at the top of each open slice's description, id in `outcome` | loop-refine | clear-winner: slices ride the cutting PR, so the line reaches `main` with them and leaves with the last one. Rejected: decision-log row (a record, never acted on), new outcomes file (protected whitelist), structured object, parent "Outcome:" row (needs a new task kind; plan review A9) |
+| D4 | Outcome id | closed | The cutting lap's slug, also on that lap's own task | loop-refine | clear-winner: already unique and kebab-case |
+| D5 | Re-check after Change or Drop | closed | Keep or re-scope each remaining slice; ask only when neither keeps the goal (a conflict with the outcome line); away switch parks | loop-refine | same rule as orchestrator-parallel-laps D12. Rejected: ask every time; drop all remaining |
+| D6 | Show the outcome on `/tasks` | closed | Not in this lap: parsed and kept, not rendered | loop-refine | reductive; owner test none. Deferred |
+
 ## refine-ready-check — claude/modest-wozniak-izp499
 
 Third Compound Engineering piece (compound-engineering-adoption D3): `loop-refine` step 9 first runs `references/ready-check.md` (complete, consistent, focused, usable by planning). Also carries two #60 leftovers: retitle after a split, feedback-hooks decisions recovered. Brief claim check: 10 confirmed.
