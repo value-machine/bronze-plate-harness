@@ -6,7 +6,7 @@ Run it after sizing, because a size cut changes the scope.
 
 ## The four checks
 
-1. **Complete:** no placeholder is left: no `<…>` from the template, no half-written section, no `Claim check:` line without counts or `none to check`, and no `TBD` except a § Edges hook point where no loop exists ([`grounding.md`](grounding.md)). Every Open row in the lap's `DECISIONS.md` blocked at `refine` is answered; rows blocked at `plan` or `build` may stay open. If a row parks the lap, stop here: no restatement and no `loop-plan`.
+1. **Complete:** no placeholder is left: no `<…>` from the template, no half-written section, no `Claim check:` line without counts or `none to check` (an Evidence / Workaround line deleted for a decided change is not a missing item), and no `TBD` except a § Edges hook point where no loop exists ([`grounding.md`](grounding.md)). Every Open row in the lap's `DECISIONS.md` blocked at `refine` is answered; rows blocked at `plan` or `build` may stay open. If a row parks the lap, stop here: no restatement and no `loop-plan`.
 2. **Consistent:** no section contradicts another. The success check tests what § In scope builds, nothing in § Out of scope; § Edges names every feature area § In scope touches; § Size matches the edges. Each scope item or constraint appears in one section; others refer to it.
 3. **Focused:** the brief covers one outcome. Anything else appears only under § Out of scope or as a follow-up task, never in the problem, success check or in-scope list ([`one-piece.md`](one-piece.md)).
 4. **Usable by planning:** `loop-plan` can decide how to build it without inventing product behavior, scope, users or a success criterion. Implementation choices may stay open; product choices may not.
