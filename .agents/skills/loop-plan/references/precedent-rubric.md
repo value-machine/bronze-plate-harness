@@ -1,6 +1,6 @@
 # Pattern review rubric (reference)
 
-Bundled reference for [`review-precedent.md`](review-precedent.md). Entry point: [`documentation/DOC_AGENT_WORKFLOW_LAYERS.md`](../../../../documentation/DOC_AGENT_WORKFLOW_LAYERS.md) § Pattern / industry-standard review.
+Bundled reference for [`review-precedent.md`](review-precedent.md). The trigger is the `architecture` rule § Pattern risk.
 
 Do not duplicate this file elsewhere — link here.
 
