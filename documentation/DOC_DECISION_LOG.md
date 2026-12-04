@@ -7,6 +7,14 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## src-scoped-rule — claude/src-scoped-rule
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Consent for protected files | closed | Owner approved laps 0–4 with the question tool in the thread's chat | owner | |
+| D2 | Rule name and glob | closed | `.claude/rules/app-code.md`, `paths: ["src/**"]` | loop-plan | clear-winner: named for its role, one glob on a directory. Rejected: `src-rules.md`; one rule per topic |
+| D3 | What stays always-on from the moved sections | closed | Import direction and "one feature = one bounded domain concept", in one paragraph that names the rule and says to read it before planning new `src/` files | loop-plan | clear-winner: a plan for new files may be written before any `src/` file is opened. Rejected: nothing; the full decision order |
+
 ## git-mode-split — claude/git-mode-split
 
 | id | topic | status | choice | source | notes |
