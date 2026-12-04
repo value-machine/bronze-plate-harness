@@ -19,13 +19,9 @@ Before the first line of custom code for a generic subsystem (auth, webhooks, pa
 
 ### Performance cost risk (heavy DB / UI operations)
 
-When a step matches a heavy-operation trigger — N+1 / per-row queries, unbounded `SELECT`, missing index on a filtered/joined column, full scans or aggregates, round-trips in a loop, large lists without virtualization, unmemoized derived data over big arrays, main-thread blocking, oversized bundles:
+When a step is a heavy operation (per-row or unbounded queries, round-trips in a loop, large lists, heavy renders, main-thread blocking, oversized bundles): estimate the cost, design the cheaper option first (prefer the reductive one, `.claude/rules/debugging.md` § Reductive Strategy), implement it, and record the trade-off in the plan or PR summary. Do not ship the expensive path silently. Ask only when the choice falls on `.claude/rules/agent-behavior.md` § When to ask (for example, paid usage or a data or irreversible change).
 
-1. Estimate the cost (rows, round-trips, render work).
-2. Design a cheaper option first (narrower query + index, pagination, server-side aggregation, caching via query keys, batching, virtualization, memoization, `startTransition`); prefer the reductive option (`.claude/rules/debugging.md` § Reductive Strategy).
-3. Implement the cheaper option and record the trade-off in the plan or PR summary. Do not ship the expensive path silently. Ask only when the choice falls on `.claude/rules/agent-behavior.md` § When to ask (for example, paid usage or a data or irreversible change).
-
-Tools: CWV symptoms → `web-perf` plugin skill; structural fix → `.agents/skills/spec-optimize-performance/SKILL.md`; stack-native fixes → `.agents/skills/spec-optimize-performance/SKILL.md`; indexes → `.claude/rules/database.md`.
+Tools: CWV symptoms → `web-perf` plugin skill; structural and stack-native fixes → `.agents/skills/spec-optimize-performance/SKILL.md`; indexes → `.claude/rules/database.md`.
 
 ### Layer consistency (workaround guard)
 
@@ -93,12 +89,10 @@ Default for mutations that must feel instant: optimistic `onMutate` with rollbac
 
 ## Changing architecture rules and configs
 
-Violations mean the code is wrong, not the rule. Report the violation, explain what the rule protects, and fix the code. Do not edit rules, `projectStructure.config.cjs`, `.dependency-cruiser.cjs`, or baselines to absorb a violation. If the user asks for a rule change, warn that it weakens consistency and enforcement across the app, proceed only once they confirm, and record why (protected-file consent: `.claude/rules/agent-behavior.md`).
+Violations mean the code is wrong, not the rule: fix the code. Never edit rules, `projectStructure.config.cjs`, `.dependency-cruiser.cjs`, or baselines to absorb a violation. If the user asks for a rule change, warn that it weakens consistency and enforcement across the app, proceed only once they confirm, and record why (protected-file consent: `.claude/rules/agent-behavior.md`).
 
 Legitimate cross-layer exception (rare): regenerate the dependency-cruiser baseline (`pnpm arch:baseline` — protected, ask first) and justify it in the PR. Existing violations are ratcheted: baselines ignore known ones; new ones must be fixed.
 
 ## Architecture docs
 
-- `ARCHITECTURE.md` and `CHANGELOG.md` live in the repo root.
-- Update `ARCHITECTURE.md` after structural changes; feature docs live in `src/features/*/README.md` (pre-commit requires staging it with feature changes — `documentation/DOC_FEATURE_LOCAL_README.md`).
-- `src/features/*/docs/*.md` only with explicit user approval; temporary plans go in `documentation/jobs/` or `documentation/temp/`.
+`ARCHITECTURE.md` and `CHANGELOG.md` live in the repo root; update `ARCHITECTURE.md` after structural changes. Feature READMEs, deep docs and job folders: `.claude/rules/file-placement.md` § Documentation placement.

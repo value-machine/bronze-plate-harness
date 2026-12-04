@@ -76,7 +76,7 @@ If the rule does not apply to the scope, return `{ "applicable": false, "finding
 
 ### Category naming (code-style subagent, every mode)
 
-The parent prompt for `.claude/rules/code-style.md` must require a naming sweep of the scope. The subagent reads `.claude/rules/code-style.md` § Naming and reports a finding for each violation. Do not apply a stricter test than that rule section. Do not return `applicable: false` just because quotes and imports look fine.
+The parent prompt for `.claude/rules/code-style.md` must require a naming sweep of the scope. The subagent reads `.claude/rules/code-style.md` § Naming and, when the scope extracts, renames or writes placement guidance, [`naming-extraction.md`](naming-extraction.md) (F3–F6), and reports a finding for each violation. Do not apply a stricter test than that rule section. Do not return `applicable: false` just because quotes and imports look fine.
 
 Do not flag test titles (`should … when …`), an example explicitly marked as the wrong name, or a path labeled as one shipped instance rather than the template.
 

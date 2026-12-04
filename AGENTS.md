@@ -6,7 +6,7 @@ Project memory for coding agents (Cursor, Claude Code, Codex, and other AGENTS.m
 
 **plate-harness** — Vite + React 19 + TypeScript + Tailwind/shadcn-ui + Supabase + TanStack Query harness (boilerplate + agent harness) with strict, enforced architecture.
 
-- **Stack:** Vite 8, React 19, TypeScript 6 (strict), Tailwind CSS 4 + shadcn/ui (Radix, lucide-react), TanStack Query 5, Supabase 2, React Router 7, Vitest 4, ESLint 10 + GTS + Prettier, Husky + lint-staged, dependency-cruiser. Pin versions in `package.json`.
+- **Stack and versions:** `package.json` (pinned).
 - **Package manager:** `pnpm@9.15.4` (enforced via `packageManager` field — do **not** use npm or yarn).
 
 ## Workflow — agent skills
@@ -47,7 +47,7 @@ The pre-commit hook rebuilds both mirrors from staged sources (`agent-sync.confi
 | Path | Description |
 |------|-------------|
 | `.claude/rules/architecture.md` | Architectural patterns and structural organization standards |
-| `.claude/rules/file-placement.md` | CRITICAL: Before creating any new file or folder, validate placement against projectStructure.config.cjs and architecture rules. Check structure whitelist, verify allowed file patterns, and suggest correct locations if invalid. Applies when user requests file/folder creation or assistant needs to create files. |
+| `.claude/rules/file-placement.md` | Before creating a file or folder: placement against the `projectStructure.config.cjs` whitelist, documentation placement, moves and renames |
 | `.claude/rules/code-style.md` | Global code style and formatting standards for all projects |
 | `.claude/rules/agent-behavior.md` | When to ask the owner (choice definition + stop list), success reporting, and protected-file consent |
 | `.claude/rules/testing.md` | Testing standards, patterns, and quality requirements |
@@ -87,9 +87,8 @@ Deploy functions yourself when a change requires it, and verify the deploy succe
 
 ## Defaults
 
-- **Always read before edit.** Run `pnpm validate:structure` if creating new files in unfamiliar locations.
 - **Git workflow mode:** Read `src/config/git-workflow.json`, then apply `.claude/rules/git-workflow.md` § Mode-aware branch gate. What each mode does: § Mode behavior table (Model C default; A/B selectable).
 - **Name the mechanism before code.** Before adding or copying a function, hook, component, type, file, or feature folder — including a one-line edit — read `.claude/rules/code-style.md` § Naming and follow it.
-- **Layer consistency before code.** Every request to change existing behavior carries an assumption about how the system works — verify it before acting (user can't see the impl). Cues: `.agents/skills/spec-check-layer/references/workaround-shapes.md` § Request-side cues → run `.agents/skills/spec-check-layer/SKILL.md` before writing code; it takes the structural fix and stops for the owner only when that fix would push the lap above size M (`.claude/rules/architecture.md` § Layer consistency).
+- **Layer consistency before code.** A request to change existing behavior carries an assumption about how the system works: verify it before writing code (`.claude/rules/architecture.md` § Layer consistency → `.agents/skills/spec-check-layer/SKILL.md`).
 - **Work through the loop.** Any repo change runs as a lap: `router` → `loop-backlog` → `loop-refine` → `loop-plan` → `loop-build` → `loop-check` → `loop-ship` → `loop-verdict` (`.agents/skills/router/references/loop-map.md`). The size estimate sets how much plan a lap needs.
 - **Lean output.** Don't restate skill content — point to the file and follow it.

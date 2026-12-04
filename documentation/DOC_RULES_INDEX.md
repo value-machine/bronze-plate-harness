@@ -160,7 +160,7 @@ When modifying a rule, check these related rules and skills (SSOT — always-on 
 | `api-integration` | security, database, cloud-functions, project-specific |
 | `debugging` | testing, architecture, agent-behavior, spec-debug-runtime skill |
 | `project-specific` | security, cloud-functions, database |
-| `file-placement` | architecture |
+| `file-placement` | architecture, `projectStructure.config.cjs`, `scripts/project-structure-validator.js`, `documentation/PROJECT-STRUCTURE-VALIDATION.md` |
 
 ## Adding a New Rule
 
