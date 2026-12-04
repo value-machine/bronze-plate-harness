@@ -35,9 +35,9 @@ The core path is the nine steps. A file in § Conditions is opened only when its
 4. **Draft the brief silently** (XS: the `brief` row, § XS lane): problem, success check, owner test (`app` when the owner can try the change in the preview; `none` for rules, skills, settings, tooling or docs with nothing to see in the app), in scope, out of scope (will NOT do / will NOT touch), the edges table, and generality (clear winner unless a second consumer is named).
 5. **Find the open questions.** Check each choice in the draft against the stop list. A conflict with a recorded decision is the most important one to catch: flag it with proposed resolutions (skill-loop D3). Log clear winners in `DECISIONS.md` after naming the alternatives ([`loop-plan/references/fork-checklist.md`](../loop-plan/references/fork-checklist.md)).
 6. **Ask, one at a time,** only what can't be derived and is on the stop list ([`agent-behavior` rule § When to ask](../../../.claude/rules/agent-behavior.md)), per [`references/asking.md`](references/asking.md). Update the brief and the ledger after each answer.
-7. **Check the claims** the brief makes about the repo (§ Conditions). XS: self-check, § XS lane.
+7. **Check the claims.** XS: self-check, § XS lane. S / M: send every checkable claim the brief makes about the repo (§ Edges `Loop today`, absence claims, named paths, Foundation signals) to a read-only subagent that never saw the conversation; correct refuted claims and label unverifiable ones as assumptions ([`references/claim-check.md`](references/claim-check.md)). The drafting agent's own check is anchored on its reading; a fresh one is not (compound-engineering-adoption D4–D6). Reading the files yourself does not replace it. Skip only when the brief makes no checkable claim.
 8. **Size it:** XS / S / M from the edges touched plus the refactor a clean implementation needs (skill-loop D12). An XS call from step 2 that no longer holds writes `BRIEF.md` from the `brief` row and runs steps 4–7 in full. Larger than M is cut into laps (§ Conditions).
-9. **Ready check, restate, hand off.** Read the written brief and the lap's decisions once as a whole ([`references/ready-check.md`](references/ready-check.md)); fix in place what keeps settled intent, and ask only when a fix would choose behavior or scope. Post the restatement line (no wait). If the owner corrects it, update the brief, rerun the failed checks and restate. Then run [`loop-plan`](../loop-plan/SKILL.md).
+9. **Ready check, restate, hand off.** Read the written brief and the lap's decisions once as a whole: complete, consistent, focused, usable by planning, alternatives named, reference parity ([`references/ready-check.md`](references/ready-check.md)). Fix in place what keeps settled intent, and ask only when a fix would choose behavior or scope. Post the restatement line (no wait). If the owner corrects it, update the brief, rerun the failed checks and restate. Then run [`loop-plan`](../loop-plan/SKILL.md).
 
 ## Conditions
 
@@ -53,7 +53,6 @@ The core path is the nine steps. A file in § Conditions is opened only when its
 | 2 | The user flow itself is in question | [`spec-simplify-flow`](../spec-simplify-flow/SKILL.md) |
 | 3 | The task is a bug | [`spec-debug-runtime`](../spec-debug-runtime/SKILL.md), to reproduce only |
 | 4 | Size ≥ M and the work spans roles or journeys | [`references/requirements.md`](references/requirements.md) |
-| 7 | Size S or M and the brief makes checkable claims about the repo | [`references/claim-check.md`](references/claim-check.md): a read-only subagent that never saw the conversation (compound-engineering-adoption D4–D6) |
 | 8 | The work is larger than M | [`references/outcome-slices.md`](references/outcome-slices.md): this lap takes the first slice, the rest become backlog tasks right after the top task (skill-loop D44) |
 
 ## XS lane
