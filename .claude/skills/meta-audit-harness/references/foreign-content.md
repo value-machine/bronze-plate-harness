@@ -1,6 +1,6 @@
 # Foreign content detection
 
-Raised by **Lens 7 (foreign / orphan)**. Hand off intake to [`meta-intake-harness`](../../meta-intake-harness/SKILL.md).
+Raised by the orphans lens ([`subagent-briefs.md`](subagent-briefs.md)). Hand off intake to [`meta-intake-harness`](../../meta-intake-harness/SKILL.md).
 
 ## Definition
 

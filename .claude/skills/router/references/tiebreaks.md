@@ -14,7 +14,7 @@ On-demand companion to [`../SKILL.md`](../SKILL.md). Read when two or more skill
 
 ### `meta-grade-rule` vs `meta-learn-lessons`
 
-- **`meta-grade-rule`:** Score (Mode A) or rewrite (Mode B) **provided rule/command text**.
+- **`meta-grade-rule`:** Critique or rewrite **provided rule/command text**.
 - **`meta-learn-lessons`:** Decide **where** lessons live (rules vs skills vs debug appendix) from incident context.
 
 ### `meta-audit-harness` vs `meta-intake-harness` vs `meta-learn-lessons`
