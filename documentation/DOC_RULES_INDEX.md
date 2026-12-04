@@ -10,20 +10,26 @@ Quick reference guide to all rules and their relationships.
 - Documentation requirements
 - Code organization
 - **What tooling enforces** (Prettier, `eslint.config.js`, tsc, dependency-cruiser) — run the command
-- **Styling scope** (agent picks the scope, global tokens by default, and reports it)
-- **Complexity thresholds** (SSOT `eslint.config.js`)
-- Reuse and extraction checks
+- TypeScript, reuse, styling scope and complexity: see App code below
 
 **Related to:** All other rules
 
 ---
 
-### Architecture (`.claude/rules/architecture.md`)
-- **Proactive design checks:** pattern risk (precedent review, `loop-plan`), don't reinvent the wheel, performance cost risk, layer consistency (workaround guard; naming via `code-style` § Naming)
-- **Code placement**, edge-case placement, import direction
-- **Folder structure** and **path aliases** (SSOT: `@/*` → `src/*` only)
+### App code (`.claude/rules/app-code.md`, `paths: ["src/**"]`)
+- **Code placement**, edge-case placement
 - **Feature granularity / bounded context** (budgets: SSOT `featureBudgets.config.cjs`, `pnpm validate:feature-size` / `validate:feature-size:staged`; cross-feature imports)
 - **TanStack Query optimistic + canonical merge** (summary; playbook SSOT `documentation/DOC_TANSTACK_QUERY.md`)
+- TypeScript, reuse and extraction checks, **styling scope**, **complexity thresholds** (SSOT `eslint.config.js`), API troubleshooting
+
+**Related to:** architecture, code-style, debugging
+
+---
+
+### Architecture (`.claude/rules/architecture.md`)
+- **Proactive design checks:** pattern risk (precedent review, `loop-plan`), don't reinvent the wheel, performance cost risk, layer consistency (workaround guard; naming via `code-style` § Naming)
+- Import direction; pointer to App code for placement
+- **Folder structure** and **path aliases** (SSOT: `@/*` → `src/*` only)
 - Changing architecture rules/configs; architecture docs
 
 **Related to:** code-style, testing, security
@@ -149,7 +155,8 @@ When modifying a rule, check these related rules and skills (SSOT — always-on 
 | Rule | Check These Rules |
 |------|-------------------|
 | `code-style` | architecture, testing, spec-optimize-performance + spec-check-layer skills |
-| `architecture` | code-style, testing, security, cloud-functions, database, spec-optimize-performance skill (refactors respect placements) |
+| `app-code` | architecture, code-style, debugging, file-placement, `featureBudgets.config.cjs`, `documentation/DOC_TANSTACK_QUERY.md`, spec-optimize-performance skill |
+| `architecture` | app-code, code-style, testing, security, cloud-functions, database, spec-optimize-performance skill (refactors respect placements) |
 | `testing` | code-style, architecture, debugging, cloud-functions (Edge Function testing) |
 | `security` | architecture, code-style, cloud-functions, database, project-specific, api-integration (MCP-first principle) |
 | `git-workflow` | agent-behavior, platform, cloud-functions, testing |

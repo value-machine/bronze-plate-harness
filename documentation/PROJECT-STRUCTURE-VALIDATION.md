@@ -45,7 +45,7 @@ Humans: pre-commit runs `validate:structure:staged` on relevant staged files; ru
 
 ### Feature size budget exceeded
 
-- Split the feature into smaller bounded contexts, or add a justified waiver in `featureBudgets.config.cjs` (see architecture rule § Feature granularity).
+- Split the feature into smaller bounded contexts, or add a justified waiver in `featureBudgets.config.cjs` (see `app-code` rule § Feature granularity).
 
 ### Missing feature `README.md`
 
