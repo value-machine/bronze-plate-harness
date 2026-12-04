@@ -20,7 +20,7 @@ When this skill is done, the change has passed every check the repo can run, and
 | Field | Value |
 |---|---|
 | In | Lap branch diff against its base, plan + Review contract + Amendments, lap `DECISIONS.md`, rules |
-| Out | `impl`: fixes (via `loop-build`) and the check summary for Stop 2 ([`references/rule-audit.md`](references/rule-audit.md) § Report format); `gate`: applied XS fixes, backlog tasks, questions and the gate summary (step 5, § Output) |
+| Out | `impl`: fixes (via `loop-build`) and the check summary for Stop 2 (§ Output); `gate`: applied XS fixes, backlog tasks, questions and the gate summary (step 5, § Output) |
 | Calls | always → [`references/rule-audit.md`](references/rule-audit.md) (mode `impl`, or `gate` when there's no plan) · always → [`references/greenfield-sweep.md`](references/greenfield-sweep.md) · if UI components were added or changed → [`references/component-lens.md`](references/component-lens.md) · if a heavy operation is involved (`architecture` rule § Performance cost risk) → [`spec-optimize-performance`](../spec-optimize-performance/SKILL.md) · `impl` with blocking findings → [`loop-build`](../loop-build/SKILL.md) · `impl` clean → [`loop-ship`](../loop-ship/SKILL.md) · `gate` → none (ends at the gate summary) |
 | Called by | [`router`](../router/SKILL.md), [`loop-build`](../loop-build/SKILL.md) |
 | Next | [`loop-ship`](../loop-ship/SKILL.md) (`impl`); none (`gate`) |
@@ -30,8 +30,8 @@ When this skill is done, the change has passed every check the repo can run, and
 
 1. **Scope.** Diff of the lap branch against its base, plus the plan and its Review contract. Pick the mode: `impl` with a plan, `gate` without one (an owner-direct check, skill-loop D57). In `impl`, read the size from the brief (XS: the `brief` row in `DECISIONS.md`, which also holds § Plan) and apply the floors in [`references/rule-audit.md`](references/rule-audit.md) § Modes; that row sets the depth of step 2.
 2. **Run in one turn, at the row's depth** ([`references/rule-audit.md`](references/rule-audit.md) § Modes):
-   - every size: the tooling pass (contract gate list, including the acceptance test) and the `code-style` subagent with its naming sweep;
-   - XS: nothing else is spawned; the parent checks the short plan against the code and that lap decisions were folded, and runs the component lens § Quick Checklist itself on a changed UI component;
+   - every size: the tooling pass (contract gate list, including the acceptance test) and the `code-style` reviewer with its naming sweep. Every reviewer gets its one rule and the diff, and returns short findings ([`references/rule-audit.md`](references/rule-audit.md) § Subagent contract);
+   - XS: nothing else is spawned; the parent checks the short plan against the code and that lap decisions were folded, and runs the component lens itself on a changed UI component;
    - S: plus one read-only subagent per rule the diff touches, the plan-compliance subagent (phases against code, lap decisions folded into their homes), and the component lens on each UI component added or changed;
    - M: plus every rule plausibly relevant, and the parallel critique lenses on the implementation, reusing [`loop-plan/references/plan-review.md`](../loop-plan/references/plan-review.md) § Fan-out with the diff in place of the plan;
    - `gate`: as S, without the plan-compliance subagent (there is no plan).
@@ -56,7 +56,7 @@ When this skill is done, the change has passed every check the repo can run, and
 
 **Example 1 — clean**
 Input: XS lap, one component and its test changed.
-Output: mode `impl`, size XS. One subagent (`code-style`), clean; tooling all green; acceptance test passing; plan and component quick checklist checked inline. Summary `Check (impl, XS): 0 blockers · 0 warnings · verified: lint, types, tests, structure, arch, naming · not verified: in-app look on mobile`.
+Output: mode `impl`, size XS. One subagent (`code-style`), clean; tooling all green; acceptance test passing; plan and component lens checked inline. Summary `Check (impl, XS): 0 blockers · 0 warnings · verified: lint, types, tests, structure, arch, naming · not verified: in-app look on mobile`.
 
 **Example 2 — small lap touching a migration**
 Input: brief says XS, but the diff adds a migration.
@@ -71,7 +71,7 @@ Output: `code-style` § Naming F2 finding, Blocker, `contract` basis. Back to lo
 The check summary (it goes to Stop 2):
 
 ```text
-Check (<mode>, <size>): <n> blockers fixed · <n> warnings fixed · advisory <n> (listed) · verified: <checks> · not verified: <what the owner should test>
+Check (<mode>, <size>): <n> blockers fixed · <n> warnings fixed · drift / advisory <n> (listed) · not audited <rules | none> · verified: <checks> · not verified: <what the owner should test>
 ```
 
 In gate mode, list each applied fix and each new task in one line, then:

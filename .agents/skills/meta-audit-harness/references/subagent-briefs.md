@@ -6,7 +6,7 @@ Lens subagents don't see the chat, so each prompt is self-contained: the questio
 
 | Lens | Question | Reads |
 |---|---|---|
-| Overlap | Which skills could correctly fire on the same request, and does `router/references/tiebreaks.md` settle each pair? Which skill bundles two primary outcomes or lacks a "not for"? | Skill descriptions and § Not for, the router |
+| Overlap | Which skills could correctly fire on the same request, and does each pair's § Not for (or an ordering rule in `router/references/tiebreaks.md`) settle it? Which skill bundles two primary outcomes or lacks a "not for"? | Skill descriptions and § Not for, the router |
 | One home | Which concept, table or checklist is stated in more than one file, and which file should own it? Which link points at a copy or at nothing? | The files the scan or the change points to |
 | Conflicts | Does any instruction contradict another on a sensitive action (commit, push, protected files, when to ask)? Does the router map one situation to two stages, or leave a skill unlisted? | Rules, the loop skills' Edges and Steps |
 | Handoffs | Does each skill's output match what the next one says it takes in? Is any skill unreachable from the router, or silent about what comes next? Does `loop-map.md` still match the edges? | Edges tables, `loop-map.md` |

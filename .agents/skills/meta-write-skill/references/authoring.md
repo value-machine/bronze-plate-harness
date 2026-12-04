@@ -56,6 +56,6 @@ Re-run the tests after each revision; stop when the user is happy, the feedback 
 
 - `.agents/skills/**` is protected: get explicit user approval before writing (`.claude/rules/agent-behavior.md` § Protected Files).
 - Add or update the skill's row in [`router/references/catalog.md`](../../router/references/catalog.md) and run `pnpm validate:skills` (admission check).
-- If it competes with another skill outside the loop, add a row to `router/references/tiebreaks.md`; if it is a loop stage, update `router/references/loop-map.md`. Update `documentation/DOC_AGENT_WORKFLOW_LAYERS.md` if it changes a workflow layer.
+- If it competes with another skill outside the loop, name the neighbor in both skills' § Not for, and add an ordering rule to `router/references/tiebreaks.md` only when both can apply in sequence; if it is a loop stage, update `router/references/loop-map.md`. Update `documentation/DOC_AGENT_WORKFLOW_LAYERS.md` if it changes a workflow layer.
 - A **proactive guard** skill also gets a thin always-on pointer in the matching `.claude/rules/<name>.md` (see precedent review (`loop-plan`) / `spec-reuse-package` in `.claude/rules/architecture.md`).
 - Run `pnpm validate:docs` and `pnpm validate:structure`.
