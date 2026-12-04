@@ -28,25 +28,8 @@ Every file and folder must be allowed by the whitelist in `projectStructure.conf
 
 ## File moves and renames
 
-The agent does the move itself — don't hand it to the user just because an IDE can update imports (unless they ask to).
-
-1. Find every reference to the old path and symbol: imports in and of the file, barrels, lazy imports, registries, tests, config, docs.
-2. Confirm the destination is allowed; move it (`git mv` keeps history; keep LF endings).
-3. Update all references, then search for stale ones.
-4. Verify proportionally: type-check plus the relevant lint, tests, structure, and architecture checks.
-
-Never leave a compatibility husk or stale filename to avoid a verified rename.
+The agent does the move itself — don't hand it to the user just because an IDE can update imports (unless they ask to). Confirm the destination is allowed, move with `git mv` (keeps history; keep LF endings), update every reference (imports, barrels, lazy imports, registries, tests, config, docs), search for stale ones, and run the checks the move touches. Never leave a compatibility husk or stale filename to avoid a verified rename.
 
 ## Tooling artifacts (build / deploy CLIs)
 
-When tooling writes local state (e.g. Wrangler → `.wrangler/`, Claude Code → `.claude/worktrees/`):
-
-1. Add the path to the tracked **`.gitignore`** (protected — ask). The validator skips untracked paths ignored by tracked `.gitignore` files; personal excludes (`.git/info/exclude`, global) don't count, so results match on every machine. Tracked files are always validated.
-2. Optional fallback for runs without git: add it to `DEFAULT_IGNORE_PATTERNS` in `scripts/project-structure-validator.js`.
-3. Whitelist any new root config file (e.g. `wrangler.jsonc`) in `projectStructure.config.cjs`.
-
-Otherwise `pnpm validate:structure` fails after the first local build. See `documentation/DOC_CLOUDFLARE_WORKERS.md`.
-
-## Related
-
-When changing this rule, check `.claude/rules/architecture.md`, `projectStructure.config.cjs`, `scripts/project-structure-validator.js`, and `documentation/PROJECT-STRUCTURE-VALIDATION.md`.
+When tooling writes local state (e.g. Wrangler → `.wrangler/`), `pnpm validate:structure` fails after the first local build until the path is in the tracked `.gitignore` (protected — ask) and any new root config file is whitelisted in `projectStructure.config.cjs`. Steps: `documentation/PROJECT-STRUCTURE-VALIDATION.md` § Tooling artifacts.

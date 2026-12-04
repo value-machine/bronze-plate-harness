@@ -3,30 +3,12 @@
 ## Logs
 
 - Do not remove debugging logs until the user confirms they are no longer needed.
-- Logs must pass lint.
-- For production builds, prefer:
-  - A small logger or condition like:
-    - `if (import.meta.env.VITE_DEBUG_API) { console.log(...) }`
-  - So logs can be disabled in production.
+- Logs must pass lint, and can be switched off in production (for example `if (import.meta.env.VITE_DEBUG_API) { console.log(...) }`).
 
 ## API Troubleshooting
 
-- For request errors:
-  - Log the request configuration before sending:
-    - Method
-    - URL
-    - Query params
-    - Headers (excluding auth)
-    - Body (redacted when needed)
-- For data processing issues:
-  - Log the full raw response object, with tokens and obvious PII redacted.
-- Ask the user to provide these logs during debugging.
-
-## Filtering and Pagination
-
-- If API responses always contain a round number of records (25, 50, 100, …) regardless of filters:
-  - Suspect pagination limits first.
-  - Only then dig into filter logic.
+- Request errors: log the request (method, URL, params, headers without auth, body) before sending. Data issues: log the raw response. Redact tokens and PII, and ask the user for these logs.
+- A response that always holds a round number of records (25, 50, 100, …) whatever the filter: suspect a pagination limit before the filter logic.
 
 ## Debugging Strategy
 
@@ -45,8 +27,4 @@ When asking the user to test something, give the next step for **both** outcomes
 
 ## Scientific method debugging
 
-**Procedure SSOT:** `.agents/skills/spec-debug-runtime/SKILL.md` — event chains, hypotheses (incl. pre-registered hypothesis mode), unified steps, iterative narrowing, scope reduction and test planning. **Say what was verified and what was not; the owner confirms the fix.**
-
-**Pattern library SSOT:** `.agents/skills/spec-debug-runtime/references/patterns.md` — updated from `loop-ship` (cleanup step) or `meta-learn-lessons` when a reusable bug class is proved.
-
-Do not duplicate the debugging procedure in this rule. This file owns **logging**, **API troubleshooting**, **filtering / pagination**, the **reductive strategy** (an always-on correction, also for features) and **user test instructions** above.
+Procedure: `.agents/skills/spec-debug-runtime/SKILL.md`. Bug-class library: `.agents/skills/spec-debug-runtime/references/patterns.md` (new entries go through `meta-learn-lessons`). This rule holds only the always-on parts above.
