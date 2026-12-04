@@ -19,15 +19,6 @@ Shell trigger and local environment configuration for this repo.
 
 **Server-side secrets:** Edge Function secrets: Supabase Dashboard → Project Settings → Edge Functions → Secrets.
 
-**Hidden Files:**
-- Some files are not visible to the AI (for example `.env`)
-- When an issue involves hidden files, the AI should:
-  - Ask the user to confirm relevant values (without exposing full secrets), or
-  - Ask the user to paste safe snippets (keys, not secrets)
+**Hidden files:** some files (for example `.env`) are not visible to the agent. When an issue involves one, ask the user to confirm the relevant values or paste safe snippets (keys, not secrets).
 
-**Server Restarts:**
-- Explicitly mention when a restart is required, especially after:
-  - Environment variable changes
-  - Dependency or tooling changes
-  - Vite config, tsconfig, or path alias changes
-  - Backend or server configuration changes
+**Restarts:** say when a restart is required (after env, dependency, Vite config, tsconfig or server configuration changes).

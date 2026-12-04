@@ -57,10 +57,7 @@ When only the owner can do something (enter a variable, change a setting, grant 
 
 ## Success Validation
 
-Report outcomes faithfully:
-- State what was verified (commands run, checks passed, behavior observed) and what was not verified.
-- The user decides whether product behavior is right; when they still need to test something in the app, say exactly what and where.
-- When something is done and verified, say so plainly; when it is not verified, say that instead of implying it works.
+Say what was verified (commands run, behavior observed) and what was not; never imply an unverified change works. The user decides whether product behavior is right: when they still need to test something in the app, say exactly what and where.
 
 ## Protected Files
 
@@ -93,19 +90,11 @@ When `.claude/rules/code-style.md` § Naming requires a rename or extraction, up
 
 **Required Behavior:**
 
-1. **When a violation or issue requires modifying a protected file:**
-   - STOP immediately
-   - Ask with the question tool (§ How to ask): "This requires modifying [file]", with the options (e.g., "Add X to .gitignore?" or "Update config to allow this file?")
-   - WAIT for explicit user response
-   - Only proceed after user explicitly approves the specific change
-   - After receiving explicit user approval, proceed to make the change yourself
+1. **When a violation or issue would need a protected file changed:** stop, and ask with the question tool (§ How to ask): "This requires modifying [file]", with the options. Wait for the owner's explicit approval of that specific change, then make the change yourself.
 
 2. **Consent is asked in chat:** a rule or skill change a lap wants to carry (for example lessons from `meta-learn-lessons`) is asked as one yes/no in chat, with a one-line why, before it is committed. A Pass or a merge never approves a protected-file change; a declined change becomes a backlog task (merge-is-pass D3).
 
-3. **Never assume consent:**
-   - Even if the fix seems obvious, always ask
-   - Even inside the autonomous loop stages, ask before modifying protected files
-   - "NEVER adjust rules without explicit user request" applies to ALL protected files
+3. **Never assume consent**, for any protected file: not when the fix seems obvious, and not inside the autonomous loop stages.
 
 4. **Examples:** a stray `temp-file.json` → ask "add to `.gitignore` or update `projectStructure.config.cjs`?"; lint or architecture check fails → ask "update `eslint.config.js` / the baseline, or fix the code?"
 
