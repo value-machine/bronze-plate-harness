@@ -22,7 +22,7 @@ Use the rubric in [`loop-plan/references/precedent-rubric.md`](../../loop-plan/r
 | Precedent strength | Niche, no clear norm | Strong mainstream shape |
 | Switch cost | Big rewrite, breaks contracts | Trim, rename, reframe the UX |
 
-Overall label: `Stay` (product-specific is fine; record why) · `Align-lite` (small UX or API moves) · `Align-hard` (reframe to the mainstream pattern) · `Mixed` (align some dimensions, waive others). Default bias: **align**, unless a hard constraint or a recorded product edge applies. `Stay` ends here with the reason recorded.
+Overall label: `Stay` (product-specific is fine; record why) · `Align-lite` (small UX or API moves) · `Align-hard` (reframe to the mainstream pattern) · `Mixed` (align some dimensions, waive others). Default bias: **align**, unless a hard constraint or a recorded product edge applies. `Stay` ends here; the reason goes to the lap's `DECISIONS.md` (owner-direct: chat), so a later waiver check can find it.
 
 ## How
 
