@@ -88,7 +88,7 @@ During the port each replacement skill carried `references/PORT_MAP.md`, a list 
 
 > **Illustrative only.** Reuse the pattern, not the names.
 
-A merge of two debugging skills into `spec-debug-runtime` kept both bodies word for word as references (`scientific-method.md`, `hypothesis-mode.md`), wrote a short template `SKILL.md` around them, removed the router tiebreak between the two old skills, and kept the always-on parts (logging, simplify first) in the debugging rule.
+A merge of two debugging skills into `spec-debug-runtime` moved both bodies into references (`scientific-method.md`, `hypothesis-mode.md`; later shortened to guardrails, spec-skills-one-procedure D2), wrote a short template `SKILL.md` around them, removed the router tiebreak between the two old skills, and kept the always-on parts (logging, simplify first) in the debugging rule.
 
 ## 6. Workflow (human and agent)
 
