@@ -235,7 +235,6 @@
     "router/references/tiebreaks.md",
     "spec-check-layer/SKILL.md",
     "spec-check-layer/references/alert-template.md",
-    "spec-check-layer/references/procedure.md",
     "spec-check-layer/references/workaround-shapes.md",
     "spec-debug-runtime/SKILL.md",
     "spec-debug-runtime/references/hypothesis-mode.md",
