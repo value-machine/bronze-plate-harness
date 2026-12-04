@@ -27,7 +27,7 @@ Layer model: `documentation/DOC_AGENT_WORKFLOW_LAYERS.md`.
 
 **Short "what for" (SSOT):** the Description column below — rule files carry no `description` frontmatter.
 
-**Topic map + consistency matrix** (open when editing a rule): `documentation/DOC_RULES_INDEX.md`.
+**Consistency matrix** (open when editing a rule): `documentation/DOC_RULES_INDEX.md`.
 
 ### Where to edit agent config
 
@@ -59,10 +59,9 @@ The pre-commit hook rebuilds both mirrors from staged sources (`agent-sync.confi
 | Path | Description |
 |------|-------------|
 | `.claude/rules/app-code.md` | Application source: placement, feature granularity, TypeScript, styling scope, complexity · `paths: ["src/**"]` |
-| `.claude/rules/database.md` | SQL migration best practices for the configured relational database (this fork: Supabase/PostgreSQL; not client queries or TanStack) · `paths: ["**/migrations/**/*.sql"]` |
-| `.claude/rules/cloud-functions.md` | When to use Edge Functions vs frontend, function organization, and architecture guidelines · `paths: ["**/supabase/functions/**", "cloud-functions/**"]` |
-| `.claude/rules/project-specific.md` | Supabase Edge Function rate limiting (Postgres rate_limits). Not a home for other hosts. · `paths: ["**/supabase/functions/**/*.ts"]` |
-| `.claude/rules/api-integration.md` | Principles for researching an external API, vendor, or backend before writing integration code (MCP-first, doc-freshness, POC-before-code) · `paths: ["**/services/**", "**/lib/**", "**/supabase/functions/**", "cloud-functions/**"]` |
+| `.claude/rules/database.md` | SQL migrations: environments, replay safety, new-table checklist, RLS policy performance (this fork: Supabase/PostgreSQL) · `paths: ["**/migrations/**/*.sql"]` |
+| `.claude/rules/cloud-functions.md` | Edge Functions: deploy model, when to use one instead of frontend logic, testing and release gate · `paths: ["**/supabase/functions/**", "cloud-functions/**"]` |
+| `.claude/rules/api-integration.md` | Before integrating an external API or vendor: MCP-first, verified shapes, POC before code · `paths: ["**/services/**", "**/lib/**", "**/supabase/functions/**", "cloud-functions/**"]` |
 
 ## Where things live
 

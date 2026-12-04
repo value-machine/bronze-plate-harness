@@ -10,8 +10,6 @@ A failing test proves only that code and test disagree. Decide which one is wron
 - **Red-flag loop detector:** swapping implementation approach twice for the same failing test → suspect the test.
 - **Expected values** in tests must derive from the shipped SSOT implementation or data, never from an independent re-derivation.
 
-Cross-link: `.agents/skills/spec-debug-runtime/references/patterns.md` § "Failing test loop".
-
 ## Local test authority (commit vs merge)
 
 Pre-commit and `pnpm test:staged(:live)` are fast feedback, **not** merge-safe; the CI `test` job (`test:classify` + `type-check` + the classifier's Vitest run on the branch's changed files) is the merge gate; when the full `test:run` runs instead is `documentation/DOC_AGENT_WORKFLOW_LAYERS.md` § CI test scope. Full local run: `pnpm test:classify && pnpm test:run` (more than CI runs on a PR); force full locally: `PRECOMMIT_TEST_FULL=1`. Tier table: `documentation/DOC_AGENT_WORKFLOW_LAYERS.md` § Local git (classifier `scripts/change-classify.cjs`, executor `scripts/test-staged.cjs`).
@@ -42,4 +40,4 @@ Cross-link: `.agents/skills/loop-plan/SKILL.md` § Steps 5 (acceptance test firs
 
 ## Edge Functions testing
 
-Edge Functions have no staging and no automated tests: prefer frontend logic, test functions manually before deploying, and re-test in-scope function behavior before production. Policy and release gate: `.claude/rules/cloud-functions.md` § Testing Strategy.
+Edge Functions have no staging and no automated tests: prefer frontend logic, test functions manually before deploying, and re-test in-scope function behavior before production. Policy and release gate: `.claude/rules/cloud-functions.md` § Testing and release.
