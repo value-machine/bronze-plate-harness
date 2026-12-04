@@ -45,11 +45,6 @@
     "status": "to-do"
   },
   {
-    "title": "Path-scope src-only guidance into its own rule",
-    "description": "Context-cost audit follow-up (R10): move src-only guidance (architecture code placement and edge-case placement, code-style TypeScript and styling, debugging API troubleshooting) out of always-on rules into a rule with paths: [\"src/**\"], saving about 1.7k tokens on non-src tasks. Keep the folder meanings in architecture.md § Folder structure. Protected files: owner consent per edit.",
-    "status": "to-do"
-  },
-  {
     "title": "Trim skill descriptions with trigger tests",
     "description": "Context-cost audit follow-up (R11): shorten the .agents/skills/*/SKILL.md descriptions that are listed in every session (about 3.5k tokens; target about -0.8k) and verify with meta-write-skill trigger tests that the right skill still triggers. Protected files: owner consent.",
     "status": "to-do"

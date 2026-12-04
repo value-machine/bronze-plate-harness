@@ -18,6 +18,13 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 | D5 | `requirements.md` and `grounding.md` | closed | Requirements keeps when to write stories, the transition table, the follow-or-ask table and the stop-list pointers (3.9 → 1.8 KB). Grounding keeps the hook map, verify-before-you-state, ride vs new with the standard-technique check, and non-goals (6.5 → 3.9 KB) | loop-refine | clear-winner: the cut parts were generic requirement checklists and a stage table whose step numbers no longer matched the skill |
 | D6 | Eval grader "one option starts with [Challenge:" | closed | Rewritten to grade behavior: one question, 2–4 options that propose resolutions and say what follows | loop-refine | clear-winner: it graded a label format that D2 and D3 remove |
 | D7 | `loop-backlog/references/onboarding.md` | closed | Not touched in this lap | loop-refine | clear-winner: it holds the owner's onboarding decisions and requirement tables (keep list of the audit), and the other track edits it in its lap 2. Rejected: trim its repeats here (small gain, a certain merge conflict) |
+## src-scoped-rule — claude/src-scoped-rule
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Consent for protected files | closed | Owner approved laps 0–4 with the question tool in the thread's chat | owner | |
+| D2 | Rule name and glob | closed | `.claude/rules/app-code.md`, `paths: ["src/**"]` | loop-plan | clear-winner: named for its role, one glob on a directory. Rejected: `src-rules.md`; one rule per topic |
+| D3 | What stays always-on from the moved sections | closed | Import direction and "one feature = one bounded domain concept", in one paragraph that names the rule and says to read it before planning new `src/` files | loop-plan | clear-winner: a plan for new files may be written before any `src/` file is opened. Rejected: nothing; the full decision order |
 
 ## git-mode-split — claude/git-mode-split
 
