@@ -121,7 +121,6 @@ See `.claude/rules/git-workflow.md` § Mode-aware branch gate (`src/config/git-w
 | A loop stage (add, rename, reorder) | `router/references/loop-map.md`, `router/references/catalog.md`, the neighbor stages' Edges (Calls ⇄ Called by — `pnpm validate:skills`) |
 | Any skill | `meta-write-skill/references/skill-template.md` structure + catalog row; `pnpm validate:skills` |
 | The stop list / when to ask | `.claude/rules/agent-behavior.md` § When to ask; `loop-refine/references/asking.md` for *how* |
-| Rules registry for skills | `.agents/skills/loop-plan/references/rules-registry.md`; callers link only |
 | A guard's trigger | the rule section in § Proactive guards above + the loop skills' `Calls` lines |
 | New cross-repo adoption guide | `meta-write-adoption-guide` skill; file under `documentation/handoffs/*_ADOPTION_GUIDE.md` |
 
