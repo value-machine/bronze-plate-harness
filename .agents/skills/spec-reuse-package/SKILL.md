@@ -32,7 +32,7 @@ When this skill is done, the plan holds a compact reuse recommendation — use a
 3. **Search broadly** (registries, maintained projects, framework docs) without anchoring on the first hit.
 4. **Shortlist 2–3 candidates** and skim them: maintenance, size, API fit, coupling, security history.
 5. **License fit** against this project.
-6. **Recommend, then stop:** one clear winner, or an honest trade-off. A new package becomes one owner question, per [`loop-refine/references/asking.md`](../loop-refine/references/asking.md). Details: [`references/reuse-search.md`](references/reuse-search.md).
+6. **Recommend, then stop:** one clear winner, or an honest trade-off. A new package becomes one owner question, per [`loop-refine/references/asking.md`](../loop-refine/references/asking.md). What each step rests on: [`references/reuse-search.md`](references/reuse-search.md).
 
 ## Examples
 
