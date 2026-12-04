@@ -18,6 +18,15 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 | D5 | Authoring guidance | closed | `authoring.md` gains one rule: a skill states outcomes, constraints, repo facts and owner decisions, and gives an exact format only where a tool or a later stage parses it | owner | The principle of this run ("bound, don't prescribe"), written where new skills are made so the cut text does not grow back |
 | D6 | Lesson procedure | closed | Kept verbatim: the home ladder, the fallback, the scope tag, where the scope line is recorded. Shortened around it: triggers and the manual turn contract, the reverse-audit classes, the blank-model test, the file lookup table (16.5 → 8.9 KB). Section numbers are unchanged | loop-refine | clear-winner: the blank-model argument was stated five times and the report section repeated `SKILL.md` § Output |
 | D7 | Adoption-guide procedure and voice file | closed | Folded into the template's "Rules for the writer"; the harness-lessons source step moves into `SKILL.md` step 1 | loop-refine | clear-winner: the template already carries the section titles and blockquotes the voice file described. The "copy this skill to another project" block and its config variables are gone (the paths are stated once) |
+## scoped-rules-to-facts — claude/scoped-rules-to-facts
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Consent for protected files | closed | Owner approved laps 0–4 with the question tool in the thread's chat | owner | |
+| D2 | Passages that conflict with judgment | closed | Removed outright, not softened | owner | Owner: "Everything that conflicts with judgment should just be scrapped." Applied to the CLI test procedure that contradicted the environments section and the read-then-write limiter steps |
+| D3 | RLS rules stay as prose and gain a check | closed | Three one-line rules plus "run the Supabase advisors after applying" | loop-plan | clear-winner: signals-backend D9 shows the prose alone was missed once and the advisor caught it. Rejected: cut the rules; keep the full section with samples |
+| D4 | `DOC_RULES_INDEX.md` § Rule Categories | closed | Removed; the file keeps the consistency matrix and the add-a-rule steps | loop-plan | clear-winner: the `AGENTS.md` catalog is the description SSOT and the section had drifted again. Rejected: regenerate it from rule headings |
+| D5 | Rate-limit rule | closed | `.claude/rules/project-specific.md` removed until a real limiter exists; a future lap designs it fresh | owner | Owner's pick, relayed by the orchestrator, within the lap-4 consent given in the thread's chat. The repo has no Edge Functions, no `rate_limits` table and no limiter code. Rejected: keep about 1 KB of design choices as the intended design (the agent's recommendation) |
 
 ## refine-core-path — chore/refine-core-path
 
