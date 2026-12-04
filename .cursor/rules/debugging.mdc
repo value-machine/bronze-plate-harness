@@ -8,11 +8,6 @@ alwaysApply: true
 - Do not remove debugging logs until the user confirms they are no longer needed.
 - Logs must pass lint, and can be switched off in production (for example `if (import.meta.env.VITE_DEBUG_API) { console.log(...) }`).
 
-## API Troubleshooting
-
-- Request errors: log the request (method, URL, params, headers without auth, body) before sending. Data issues: log the raw response. Redact tokens and PII, and ask the user for these logs.
-- A response that always holds a round number of records (25, 50, 100, …) whatever the filter: suspect a pagination limit before the filter logic.
-
 ## Debugging Strategy
 
 ### Reductive Strategy (Bugs and New Features)
