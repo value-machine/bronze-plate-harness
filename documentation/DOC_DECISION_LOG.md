@@ -7,6 +7,13 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## git-mode-split — claude/git-mode-split
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Consent for protected files | closed | Owner approved laps 0–4 with the question tool in the thread's chat | owner | |
+| D2 | Where Model A/B text lives | closed | One on-demand file, `loop-ship/references/modes-ab.md`, read when the mode is `model-a` or `model-b`; the `git-workflow` rule keeps the Model C column and the same row names | loop-plan | clear-winner: one home for everything A/B, and row pointers keep resolving. Rejected: generate the rule per mode from a template; delete A/B |
+| D3 | `commit-standards.md` | closed | Not split in this lap | loop-plan | clear-winner: its A/B and all-mode lines are interleaved; the skills track owns that file |
 ## lighter-plan-small-laps — chore/lighter-plan-small-laps
 
 | id | topic | status | choice | source | notes |
