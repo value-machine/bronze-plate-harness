@@ -1,6 +1,6 @@
 # Authoring — capture, draft, test, tune, integrate
 
-Read by [`meta-write-skill`](../SKILL.md) § Steps. Ported from `create-skill` (v0.42.0). Structure SSOT: [`skill-template.md`](skill-template.md).
+Read by [`meta-write-skill`](../SKILL.md) § Steps. Structure SSOT: [`skill-template.md`](skill-template.md).
 
 
 Loop: capture intent → draft → (optionally) test on realistic prompts → improve from feedback → tune the description → integrate into the repo. Figure out where the user already is (an idea, a workflow in this conversation, an existing draft) and start there. If they just want to "vibe" without evals, skip testing.
@@ -20,7 +20,7 @@ Then ask about edge cases, inputs/outputs, example files, success criteria, and 
 
 ## 2. Write the SKILL.md
 
-**New skills follow [`references/skill-template.md`](skill-template.md)**: the recurring structure, plus a port map in [`references/port-map-format.md`](port-map-format.md) when the skill replaces v0.42.0 skills. They also need a row in [`router/references/catalog.md`](../../router/references/catalog.md); `pnpm validate:skills` rejects a skill folder that has neither. The tree and bullets below still apply to edits of v0.42.0 skills until each one is replaced.
+**New skills follow [`references/skill-template.md`](skill-template.md)**: the recurring structure. They also need a row in [`router/references/catalog.md`](../../router/references/catalog.md); `pnpm validate:skills` rejects a skill folder without one. The tree and bullets below still apply to edits of v0.42.0 skills until each one is replaced.
 
 ```
 .agents/skills/<name>/

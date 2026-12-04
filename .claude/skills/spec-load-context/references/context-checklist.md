@@ -1,6 +1,6 @@
 # Context checklist
 
-Read by [`spec-load-context`](../SKILL.md). Ported from `prime` (v0.42.0).
+Read by [`spec-load-context`](../SKILL.md).
 
 
 Load project context at the start of a new session. Build an understanding of this harness’s structure, governance, and active state before tackling tasks.

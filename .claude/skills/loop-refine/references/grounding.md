@@ -1,6 +1,6 @@
 # Grounding the brief in the repo
 
-How `loop-refine` builds the perimeter, non-goals and neighbor map that go into `BRIEF.md`. Ported from `grill-me` (v0.42.0) § Codebase grounding, § Interrogation priority, § Ride vs new, § Non-goals, § Roles. The question format is [`asking.md`](asking.md).
+How `loop-refine` builds the perimeter, non-goals and neighbor map that go into `BRIEF.md`. The question format is [`asking.md`](asking.md).
 
 ## Codebase grounding (mandatory, scoped)
 

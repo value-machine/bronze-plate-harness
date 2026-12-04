@@ -1,6 +1,6 @@
 # Lesson procedure — audit, blank-model test, home, apply
 
-Read by [`meta-learn-lessons`](../SKILL.md) § Steps. Ported from `learn` (v0.42.0).
+Read by [`meta-learn-lessons`](../SKILL.md) § Steps.
 
 
 Extract lessons from **what just happened** (diffs, errors, retries) and persist them where the assistant will see them **before** the same mistake repeats — or **remove/narrow** guidance that caused context bloat or wrong behavior. Prefer **one primary home** per lesson; cross-link instead of duplicating. **Never persist** what a capable model, Cursor’s product knowledge, or common training data already contains — that is context bloat, not a lesson. Restating it in rules/skills can also **degrade** how the model applies that same knowledge: the prompt snippet is a lossy stand-in, and the model then follows the snippet instead of its richer prior.

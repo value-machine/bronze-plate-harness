@@ -1,6 +1,6 @@
 # Adoption guide procedure
 
-Read by [`meta-write-adoption-guide`](../SKILL.md) § Steps. Ported from `write-adoption-guide` (v0.42.0).
+Read by [`meta-write-adoption-guide`](../SKILL.md) § Steps.
 
 
 Produce an **adoption guide** — durable documentation for **replicating a capability in other repositories**. Not a session handoff (temporary context for the next agent). Not a bilateral contract between two apps unless that is the whole topic.

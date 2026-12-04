@@ -1,6 +1,6 @@
 # Score definitions — replaceability
 
-Used by [`deepen-modules.md`](deepen-modules.md) § 6 Replaceability. Ported from `modularity-review/references/score-definitions.md` (v0.42.0).
+Used by [`deepen-modules.md`](deepen-modules.md) § 6 Replaceability.
 
 Two scores, never blended. The **graph** is dependency-cruiser. The **gate** is cruiser forbidden rules + baseline grandfathering. The **report** is busywork counts (inform).
 

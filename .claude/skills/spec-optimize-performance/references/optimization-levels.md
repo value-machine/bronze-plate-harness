@@ -1,6 +1,6 @@
 # Optimization levels — design, approach, efficiency, complexity
 
-Read by [`spec-optimize-performance`](../SKILL.md). Ported from `optimize2` (v0.42.0). Design and approach levels also feed [`loop-plan/references/deepen-modules.md`](../../loop-plan/references/deepen-modules.md) during planning. Its owner gates give way to `SKILL.md` § Edges (Owner stops): inside the loop only the stop list stops the work.
+Read by [`spec-optimize-performance`](../SKILL.md). Design and approach levels also feed [`loop-plan/references/deepen-modules.md`](../../loop-plan/references/deepen-modules.md) during planning. Its owner gates give way to `SKILL.md` § Edges (Owner stops): inside the loop only the stop list stops the work.
 
 
 ## Purpose

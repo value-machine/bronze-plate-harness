@@ -1,6 +1,6 @@
 # Fork checklist
 
-Used by [`loop-refine`](../../loop-refine/SKILL.md) and [`loop-plan`](../SKILL.md) before any product, scope, or architecture-boundary choice is written into the brief or the plan. Ported from `plan-grill` (v0.42.0) § When a grill question is needed, § Generality, § Mandatory fork checklist, § Ask vs log, and `plan-grill-auto` § Tie resolution. **When** to ask is `agent-behavior` § When to ask; **how** is [`loop-refine/references/asking.md`](../../loop-refine/references/asking.md). Ledger: [`loop-refine/references/decisions-template.md`](../../loop-refine/references/decisions-template.md).
+Used by [`loop-refine`](../../loop-refine/SKILL.md) and [`loop-plan`](../SKILL.md) before any product, scope, or architecture-boundary choice is written into the brief or the plan. **When** to ask is `agent-behavior` § When to ask; **how** is [`loop-refine/references/asking.md`](../../loop-refine/references/asking.md). Ledger: [`loop-refine/references/decisions-template.md`](../../loop-refine/references/decisions-template.md).
 
 ## When a fork exists
 

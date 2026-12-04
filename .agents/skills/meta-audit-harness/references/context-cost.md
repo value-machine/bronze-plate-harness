@@ -1,6 +1,6 @@
 # Context cost — load tiers, instruction test, ledger
 
-Read by [`meta-audit-harness`](../SKILL.md) for the context-cost lens. Ported from `tighten-harness` (v0.42.0).
+Read by [`meta-audit-harness`](../SKILL.md) for the context-cost lens.
 
 
 The goal is a harness that costs fewer tokens **and** produces the same behavior. Shorter is only

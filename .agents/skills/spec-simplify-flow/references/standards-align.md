@@ -1,6 +1,6 @@
 # Standards align — should we, and how
 
-Read by [`spec-simplify-flow`](../SKILL.md) for the align-with-common-practice lens. Ported from `standards-align` (v0.42.0). Its owner gates give way to `SKILL.md` § Edges (Owner stops): inside the loop only the stop list stops the work.
+Read by [`spec-simplify-flow`](../SKILL.md) for the align-with-common-practice lens. Its owner gates give way to `SKILL.md` § Edges (Owner stops): inside the loop only the stop list stops the work.
 
 
 **Scope:** Answer two questions for a named unit of work:

@@ -7,6 +7,16 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## retire-port-maps — chore/retire-port-maps
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | brief | closed | Building: retire the 21 port maps, the v0.42.0 heading baseline, the port-map format file and the validator check that requires them (lap 5 of the simplification run). Not: any change to what a skill tells an agent to do (laps 6–10). Size: S. | loop-refine | 79,594 bytes leave `.agents/skills/` (and the same again in the mirror). Owner test: none |
+| D2 | Port maps after the port | closed | Retired. Reverses skill-loop D55: the maps guarded the port, which ended when the last v0.42.0 skill was deleted (skill-loop D64, D68) | owner | Rejected: keep them (never read during work, kept alive by one validator check, and "moved verbatim" stops being true as laps 6–10 shorten the references). The record stays in git: last commit with the maps is `4dac2b6` |
+| D3 | Consent for protected files | closed | Owner approved laps 5–10, including the D55, D22 and D9 reversals, with the question tool in the thread's own chat | owner | The orchestrator's relayed yes alone was not used |
+| D4 | Catalog provenance | closed | The catalog keeps its "Replaces (v0.42.0)" column and the retired table as the one provenance record; the validator no longer reads them | loop-refine | clear-winner: 2 KB, and it is the only place that says which old skill became which. Rejected: drop the column (loses the mapping the adoption guide points at) |
+| D5 | "Ported from" header lines | closed | The sentence naming a v0.42.0 source is removed from 35 reference headers; the two lines naming TMI-apps/MILA as an outside source stay | loop-refine | clear-winner: outside attribution is provenance git does not hold. The catalog column covers the v0.42.0 mapping |
+
 ## harness-fix-errors — claude/harness-fix-errors
 
 | id | topic | status | choice | source | notes |

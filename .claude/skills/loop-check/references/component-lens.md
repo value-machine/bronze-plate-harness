@@ -1,6 +1,6 @@
 # Component lens (UI quality rubric)
 
-Run by [`loop-check`](../SKILL.md) on each UI component the diff adds or substantially changes. Ported from `review` (v0.42.0) unchanged in substance. Scores below the threshold become findings: Warning, or Blocker when the plan's contract requires it. Use the § Quick Checklist for small changes and the full rubric for new components.
+Run by [`loop-check`](../SKILL.md) on each UI component the diff adds or substantially changes. Scores below the threshold become findings: Warning, or Blocker when the plan's contract requires it. Use the § Quick Checklist for small changes and the full rubric for new components.
 
 ## Scoring Guide
 

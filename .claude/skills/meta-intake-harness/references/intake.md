@@ -1,6 +1,6 @@
 # Intake — inventory, classify, report, apply
 
-Read by [`meta-intake-harness`](../SKILL.md) § Steps. Ported from `update-harness` (v0.42.0).
+Read by [`meta-intake-harness`](../SKILL.md) § Steps.
 
 
 ## Purpose
