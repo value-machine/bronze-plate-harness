@@ -7,6 +7,14 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## trim-always-on — claude/trim-always-on
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Consent for protected files | closed | Owner approved laps 0–4 with the question tool in the thread's chat | owner | Covers `.claude/rules/**` and the skill lines the lap touches |
+| D2 | Budget enforcement | closed | A ratchet: `always_on_budget_bytes` (rules) and `entry_files_budget_bytes` (`AGENTS.md` + `CLAUDE.md`) in `documentation/jobs/harness/entry-points.yaml`, asserted by `scripts/harness_scan.test.cjs` in `pnpm test:classify` | loop-plan | clear-winner: CI already runs `test:classify`. Rejected: gate at 32,768 now (fails every PR until later laps land); a new CI step. Amends the "advisory, never blocking" budget |
+| D3 | Naming F3–F6 | closed | Moved to `loop-check/references/naming-extraction.md`; F1–F2 and a one-line trigger naming each F stay always-on | owner | Keeps skill-loop D33 and D56. Rejected: full removal of § Naming from always-on; leaving it (1.5 KB that applies only at rename time) |
+| D4 | Where the tooling-artifacts steps live | closed | `documentation/PROJECT-STRUCTURE-VALIDATION.md` § Tooling artifacts | loop-plan | clear-winner. Rejected: `DOC_CLOUDFLARE_WORKERS.md` (not Cloudflare-specific) |
 ## spec-skills-one-procedure — chore/spec-skills-one-procedure-a
 
 | id | topic | status | choice | source | notes |
