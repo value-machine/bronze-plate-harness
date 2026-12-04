@@ -1,6 +1,6 @@
 # Challenge — simplify one flow
 
-Read by [`spec-simplify-flow`](../SKILL.md) for the simplify lens. Ported from `challenge` (v0.42.0). Its owner gates give way to `SKILL.md` § Edges (Owner stops): inside the loop only the stop list stops the work.
+Read by [`spec-simplify-flow`](../SKILL.md) for the simplify lens. Its owner gates give way to `SKILL.md` § Edges (Owner stops): inside the loop only the stop list stops the work.
 
 
 Challenge and simplify a specific feature to reduce steps, clicks, and cognitive load.

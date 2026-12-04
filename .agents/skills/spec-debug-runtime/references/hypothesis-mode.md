@@ -1,6 +1,6 @@
 # Hypothesis mode (pre-registered experiments)
 
-Read by [`spec-debug-runtime`](../SKILL.md) when a naive fix already failed or the owner asks for hypothesis mode. Ported from `hypothesis` (v0.42.0).
+Read by [`spec-debug-runtime`](../SKILL.md) when a naive fix already failed or the owner asks for hypothesis mode.
 
 
 The aim is not to fix the bug this turn. The aim is to shrink the set of possible causes every turn, so the bug has nowhere left to hide. A fix that lands is a bonus. A fix that fails is data — but only if you said in advance what its failure would mean.

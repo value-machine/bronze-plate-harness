@@ -1,6 +1,6 @@
 # Coherence audit — scan, lenses, gate, no-loss
 
-Read by [`meta-audit-harness`](../SKILL.md) for the coherence lens. Ported from `align-harness` (v0.42.0).
+Read by [`meta-audit-harness`](../SKILL.md) for the coherence lens.
 
 
 ## Config

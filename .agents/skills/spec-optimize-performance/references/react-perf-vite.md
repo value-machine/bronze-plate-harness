@@ -1,6 +1,6 @@
 # React performance patterns (Vite SPA)
 
-Read by [`spec-optimize-performance`](../SKILL.md) for stack-native fixes. Ported from `react-perf-vite` (v0.42.0). The rule files live in [`../rules/`](../rules/).
+Read by [`spec-optimize-performance`](../SKILL.md) for stack-native fixes. The rule files live in [`../rules/`](../rules/).
 
 
 ## Purpose

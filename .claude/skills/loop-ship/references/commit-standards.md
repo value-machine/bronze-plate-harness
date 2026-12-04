@@ -1,6 +1,6 @@
 # Commit standards — version, changelog, message, hooks
 
-Used by [`loop-ship`](../SKILL.md). Ported from `finish` (v0.42.0) § Version and changelog gate, § Semantic Versioning, § Commit Message Standards, § Faster commit. Which rows apply depends on `git-workflow` rule § Mode behavior table → **version source**.
+Used by [`loop-ship`](../SKILL.md). Which rows apply depends on `git-workflow` rule § Mode behavior table → **version source**.
 
 ## Version and changelog gate
 

@@ -1,6 +1,6 @@
 # Rule rubric and quality standards
 
-Read by [`meta-grade-rule`](../SKILL.md). Ported from `rule-quality` (v0.42.0).
+Read by [`meta-grade-rule`](../SKILL.md).
 
 
 Operates on an **attached rule or command file** (`.claude/rules/**/*.md`, `SKILL.md`, or command text).

@@ -1,6 +1,6 @@
 # Push safety, PR and production landing
 
-Used by [`loop-ship`](../SKILL.md). Ported from `push` (v0.42.0). Mode behavior: `git-workflow` rule § Mode behavior table.
+Used by [`loop-ship`](../SKILL.md). Mode behavior: `git-workflow` rule § Mode behavior table.
 
 ## Preconditions (Mandatory)
 

@@ -1,6 +1,6 @@
 # Rule audit — modes, subagent contract, tooling pass
 
-How [`loop-check`](../SKILL.md) audits a built change, and how [`loop-plan/references/plan-review.md`](../../loop-plan/references/plan-review.md) audits a plan. Ported from `validate` (v0.42.0). One read-only subagent per relevant rule in `.claude/rules/`, plus the tooling pass and a plan-compliance pass. Registry: [`loop-plan/references/rules-registry.md`](../../loop-plan/references/rules-registry.md).
+How [`loop-check`](../SKILL.md) audits a built change, and how [`loop-plan/references/plan-review.md`](../../loop-plan/references/plan-review.md) audits a plan. One read-only subagent per relevant rule in `.claude/rules/`, plus the tooling pass and a plan-compliance pass. Registry: [`loop-plan/references/rules-registry.md`](../../loop-plan/references/rules-registry.md).
 
 ## Modes
 

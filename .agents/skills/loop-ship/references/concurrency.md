@@ -1,6 +1,6 @@
 # Concurrency — other threads on the same checkout
 
-Used by [`loop-ship`](../SKILL.md). One lap normally lives on its own branch (worktree under Model C), so smoke here means something is wrong. Ported from `finish` § Concurrent work and `bundle-ship` (v0.42.0).
+Used by [`loop-ship`](../SKILL.md). One lap normally lives on its own branch (worktree under Model C), so smoke here means something is wrong.
 
 ## Concurrent work / other agent threads (same branch, same checkout)
 

@@ -1,6 +1,6 @@
 # Asking the owner — shared protocol
 
-**When** to ask is [`.claude/rules/agent-behavior.md` § When to ask](../../../../.claude/rules/agent-behavior.md) (choice definition + stop list). The general format (question tool, one question at a time, at most 4 options, recommended option first and labeled, plain text in the tool, the optional UX-impact option) is [`agent-behavior` rule § How to ask](../../../../.claude/rules/agent-behavior.md), loaded in every session. This file adds only what the loop needs on top: the DECISIONS.md log, question shapes, the challenge option and the boundary-question template. Link here for those, never copy them. Ported from `grill-me` § Question style (v0.42.0).
+**When** to ask is [`.claude/rules/agent-behavior.md` § When to ask](../../../../.claude/rules/agent-behavior.md) (choice definition + stop list). The general format (question tool, one question at a time, at most 4 options, recommended option first and labeled, plain text in the tool, the optional UX-impact option) is [`agent-behavior` rule § How to ask](../../../../.claude/rules/agent-behavior.md), loaded in every session. This file adds only what the loop needs on top: the DECISIONS.md log, question shapes, the challenge option and the boundary-question template. Link here for those, never copy them.
 
 Every answer, and every clear-winner after enumerating the alternatives, is logged in the lap's `DECISIONS.md` ([`decisions-template.md`](decisions-template.md)) so no later stage re-asks it.
 
