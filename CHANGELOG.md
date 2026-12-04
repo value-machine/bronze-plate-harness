@@ -5,6 +5,49 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.45.0](https://github.com/value-machine/bronze-plate-harness/compare/v0.44.0...v0.45.0) (2026-12-04)
+
+
+### Features
+
+* add loop-orchestrate skill for parallel laps ([#46](https://github.com/value-machine/bronze-plate-harness/issues/46)) ([0c43288](https://github.com/value-machine/bronze-plate-harness/commit/0c43288f11477e48c96b85f1877d6d88ff44a6f1))
+* ask which piece a lap owns when a request bundles outcomes ([#62](https://github.com/value-machine/bronze-plate-harness/issues/62)) ([2095bf0](https://github.com/value-machine/bronze-plate-harness/commit/2095bf0fc90205394b84d7a8f82c14b717c56bd5))
+* catch product choices logged without a named alternative ([#74](https://github.com/value-machine/bronze-plate-harness/issues/74)) ([6006e49](https://github.com/value-machine/bronze-plate-harness/commit/6006e495ea02c41a2c80f7da89997b71e5fa716d))
+* challenge inherited foundations before building on them ([#65](https://github.com/value-machine/bronze-plate-harness/issues/65)) ([90856c0](https://github.com/value-machine/bronze-plate-harness/commit/90856c04073036cedee0d2ff395252d0d67ec7c9))
+* check a refine brief as a whole before it goes to planning ([#68](https://github.com/value-machine/bronze-plate-harness/issues/68)) ([642841c](https://github.com/value-machine/bronze-plate-harness/commit/642841ca38998a1422385b6de68aeb3684739fe4))
+* check what kind of request refine has before drafting ([#73](https://github.com/value-machine/bronze-plate-harness/issues/73)) ([723797b](https://github.com/value-machine/bronze-plate-harness/commit/723797be8897bb1938c6d8105b06a6a0e103855a))
+* collect away-switch work on one test board with a run summary ([#67](https://github.com/value-machine/bronze-plate-harness/issues/67)) ([19a38b0](https://github.com/value-machine/bronze-plate-harness/commit/19a38b0551603bc88e385fafd97137cd294f6811))
+* end owner-direct reviews in fixes and tasks, not a report ([#78](https://github.com/value-machine/bronze-plate-harness/issues/78)) ([932caeb](https://github.com/value-machine/bronze-plate-harness/commit/932caeb625ecd113a67da6a5fec5e3eb82736878))
+* feedback hooks for lint after edit and type-check before turn end ([#49](https://github.com/value-machine/bronze-plate-harness/issues/49)) ([52e7fea](https://github.com/value-machine/bronze-plate-harness/commit/52e7fea27d987d62bd1a28d93ca74d6fb88de46e))
+* hold an owner-approved artifact as the build target ([#75](https://github.com/value-machine/bronze-plate-harness/issues/75)) ([7fe2af2](https://github.com/value-machine/bronze-plate-harness/commit/7fe2af238b8a2a4d1b7c5ba0b92644fb22175a6b))
+* keep one outcome's goal and order across its size-cut laps ([#69](https://github.com/value-machine/bronze-plate-harness/issues/69)) ([1d56d3a](https://github.com/value-machine/bronze-plate-harness/commit/1d56d3a8ed676f448586fd4438c3e564b3e9bc17))
+* keep orchestrator Stop 2 testing on a test board artifact ([#61](https://github.com/value-machine/bronze-plate-harness/issues/61)) ([81cfd11](https://github.com/value-machine/bronze-plate-harness/commit/81cfd11e864c406863a2df9e322ec5522e0657be))
+* **onboarding:** add app icons, theme color and share-preview setup to the interface step ([#42](https://github.com/value-machine/bronze-plate-harness/issues/42)) ([5805c29](https://github.com/value-machine/bronze-plate-harness/commit/5805c29c66028c2db0cd119b1d90dbca2dc2cd60))
+* order lesson homes cheapest-first so the harness compounds ([#59](https://github.com/value-machine/bronze-plate-harness/issues/59)) ([1e1446c](https://github.com/value-machine/bronze-plate-harness/commit/1e1446cbac3cd000c0ba71b77beecc8f2ed30337))
+* refresh saved lessons and size unrequested safeguards ([#70](https://github.com/value-machine/bronze-plate-harness/issues/70)) ([4ed76b6](https://github.com/value-machine/bronze-plate-harness/commit/4ed76b64008eed8647269fb17266795f342bf805))
+* scale loop-check depth with lap size ([#76](https://github.com/value-machine/bronze-plate-harness/issues/76)) ([4cbaadf](https://github.com/value-machine/bronze-plate-harness/commit/4cbaadf974e72c18eb89fd4829b8d6450bd809f5))
+* show refine progress and retitle a split thread's task ([#71](https://github.com/value-machine/bronze-plate-harness/issues/71)) ([50d031c](https://github.com/value-machine/bronze-plate-harness/commit/50d031c6750ebd564c644ba2183dd8a19f6ebbbf))
+* skip the Stop 2 question for laps with no owner test ([#51](https://github.com/value-machine/bronze-plate-harness/issues/51)) ([bcb117a](https://github.com/value-machine/bronze-plate-harness/commit/bcb117a41399467b61329adaeffa87a00fe17796))
+* sweep every dev lap to a greenfield end state ([#56](https://github.com/value-machine/bronze-plate-harness/issues/56)) ([4a78f67](https://github.com/value-machine/bronze-plate-harness/commit/4a78f67f9ebcf199bb36964010b923f4b4a04c30))
+* trigger refactoring toward deeper insight from ordinary laps ([#57](https://github.com/value-machine/bronze-plate-harness/issues/57)) ([27a5809](https://github.com/value-machine/bronze-plate-harness/commit/27a58094cf40a405115eec323f0b0c6f6dd7a992))
+* verify refine briefs with a fresh-eyes claim check ([#58](https://github.com/value-machine/bronze-plate-harness/issues/58)) ([941fe1d](https://github.com/value-machine/bronze-plate-harness/commit/941fe1d244d8ffe155df385705132c4e58a8673b))
+* wait on the first finished CI run that contains a commit ([#66](https://github.com/value-machine/bronze-plate-harness/issues/66)) ([0c5c92a](https://github.com/value-machine/bronze-plate-harness/commit/0c5c92afc0bb53fc843eafcbd439df4c59df4ff1))
+* XS fast lane in loop-refine ([#77](https://github.com/value-machine/bronze-plate-harness/issues/77)) ([5a0e82f](https://github.com/value-machine/bronze-plate-harness/commit/5a0e82fffb47c5340b4dec7ac33be6ff96129c56))
+
+
+### Bug Fixes
+
+* align rules and skills with the recent loop changes ([#63](https://github.com/value-machine/bronze-plate-harness/issues/63)) ([7632c8a](https://github.com/value-machine/bronze-plate-harness/commit/7632c8a4af5be178c0f0f9c77b5155dad471813d))
+* correct harness text that is wrong against the repo ([#79](https://github.com/value-machine/bronze-plate-harness/issues/79)) ([4dac2b6](https://github.com/value-machine/bronze-plate-harness/commit/4dac2b64d233be60b9d0d0bd259418aeded85f57))
+* deny reads of nested secrets files ([#47](https://github.com/value-machine/bronze-plate-harness/issues/47)) ([1e18c0c](https://github.com/value-machine/bronze-plate-harness/commit/1e18c0c6462ad00f560a4e88822e16c555cc2c28))
+* **harness:** the owner decides by merging or in chat, asked with the question tool ([#37](https://github.com/value-machine/bronze-plate-harness/issues/37)) ([3c398d9](https://github.com/value-machine/bronze-plate-harness/commit/3c398d96aadafedcc7cfe5427935dc7be8fdcda5))
+* lint-skip Edge Functions and isolate hook tests from the repo ([#45](https://github.com/value-machine/bronze-plate-harness/issues/45)) ([46909bc](https://github.com/value-machine/bronze-plate-harness/commit/46909bcade3c13d8b9508aa5c40e87f4c46cf33c))
+* resolve the coherence audit's contradictions, copies and stale refs ([#72](https://github.com/value-machine/bronze-plate-harness/issues/72)) ([d4607ee](https://github.com/value-machine/bronze-plate-harness/commit/d4607eed100a9930a4d131416ba6b26280f593a8))
+* run Terrazzo CLI through node in token test so it works on Windows ([#43](https://github.com/value-machine/bronze-plate-harness/issues/43)) ([2599392](https://github.com/value-machine/bronze-plate-harness/commit/259939203aa7ad9955794de2628b8568c188e590))
+* **skills:** close the lap before the merge and never force-push a merged branch ([#36](https://github.com/value-machine/bronze-plate-harness/issues/36)) ([c76357c](https://github.com/value-machine/bronze-plate-harness/commit/c76357cbcf98910ec435ffb1bc3a1226f4e78502))
+* **skills:** onboard forks before the first lap and clean up landed lap folders ([#34](https://github.com/value-machine/bronze-plate-harness/issues/34)) ([7d8ec84](https://github.com/value-machine/bronze-plate-harness/commit/7d8ec849da3d7c220450de094c47d561c15c304d))
+* start every approved orchestrator task in the owner's turn ([#64](https://github.com/value-machine/bronze-plate-harness/issues/64)) ([35ccd70](https://github.com/value-machine/bronze-plate-harness/commit/35ccd70b62da9e7dffd8381d254f7a6a62b7db87))
+
 ## [0.44.0](https://github.com/value-machine/bronze-plate-harness/compare/v0.43.0...v0.44.0) (2026-10-26)
 
 
