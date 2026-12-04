@@ -107,7 +107,7 @@ Merge lens + scan outputs. Format:
 
 ### Phase 4 — Execute (approved only)
 
-One row at a time. **Supersede** don't silently delete. Protected paths need harness-skills D18 scope or explicit OK.
+One row at a time. **Supersede** don't silently delete. Protected paths need the owner's yes per `.claude/rules/agent-behavior.md` § Protected Files; an earlier job's consent (such as harness-skills D18) never carries over.
 
 ### Phase 5 — No-information-loss pass
 

@@ -2,15 +2,13 @@
 
 Used by [`deepen-modules.md`](deepen-modules.md) § 6 Replaceability. Ported from `modularity-review/references/score-definitions.md` (v0.42.0).
 
-Job: `temp_job_codebase-modularity`
-
 Two scores, never blended. The **graph** is dependency-cruiser. The **gate** is cruiser forbidden rules + baseline grandfathering. The **report** is busywork counts (inform).
 
 ## Nominated adapters (where *new* vendor imports may land)
 
 | Slot | Adapter path(s) |
 |------|-----------------|
-| MUI | `src/components/common/**`, `src/shared/theme/**` |
+| Radix | `src/components/common/**` |
 | Supabase | `src/shared/services/supabaseService.ts` |
 | Vite | none — not gated (`import.meta.env` is app-wide) |
 
@@ -19,7 +17,7 @@ Two scores, never blended. The **graph** is dependency-cruiser. The **gate** is 
 | | Measure (report) | Gate (`pnpm arch:check`) |
 |--|------------------|--------------------------|
 | **Score A features** | Inbound / outbound / wiring file counts | Existing `no-cross-feature-internals` only |
-| **Score B stack** | Raw files that import the vendor | **New** edges from `src/features`, `src/pages`, `src/layouts` to MUI/Supabase/Airtable except adapters. Existing edges in `.dependency-cruiser-baseline.json` |
+| **Score B stack** | Raw files that import the vendor | **New** edges from `src/features`, `src/pages`, `src/layouts` to Radix/Supabase except adapters. Existing edges in `.dependency-cruiser-baseline.json` |
 | **Vite** | Qualitative note if visible | **Not gated** |
 
 Grandfather means: today’s violating files stay until someone unwraps them. A **new** file or a **new** import of the vendor from a gated layer fails.

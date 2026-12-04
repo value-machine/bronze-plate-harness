@@ -20,7 +20,7 @@ When this skill is done, the change has passed every check the repo can run, and
 | Field | Value |
 |---|---|
 | In | Lap branch diff against its base, plan + Review contract + Amendments, lap `DECISIONS.md`, rules |
-| Out | `impl`: fixes (via `loop-build`) and the check summary for Stop 2; `gate`: applied XS fixes, backlog tasks, questions and the gate summary (step 5) ([`references/rule-audit.md`](references/rule-audit.md) § Report format) |
+| Out | `impl`: fixes (via `loop-build`) and the check summary for Stop 2 ([`references/rule-audit.md`](references/rule-audit.md) § Report format); `gate`: applied XS fixes, backlog tasks, questions and the gate summary (step 5, § Output) |
 | Calls | always → [`references/rule-audit.md`](references/rule-audit.md) (mode `impl`, or `gate` when there's no plan) · always → [`references/greenfield-sweep.md`](references/greenfield-sweep.md) · if UI components were added or changed → [`references/component-lens.md`](references/component-lens.md) · if a heavy operation is involved (`architecture` rule § Performance cost risk) → [`spec-optimize-performance`](../spec-optimize-performance/SKILL.md) · `impl` with blocking findings → [`loop-build`](../loop-build/SKILL.md) · `impl` clean → [`loop-ship`](../loop-ship/SKILL.md) · `gate` → none (ends at the gate summary) |
 | Called by | [`router`](../router/SKILL.md), [`loop-build`](../loop-build/SKILL.md) |
 | Next | [`loop-ship`](../loop-ship/SKILL.md) (`impl`); none (`gate`) |
