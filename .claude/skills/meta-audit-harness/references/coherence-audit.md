@@ -25,7 +25,7 @@ A concept stated in two places drifts. The fix moves it to its owner and leaves 
 | Which stage runs when | `router/SKILL.md` and `router/references/loop-map.md`; tie-breaks in `router/references/tiebreaks.md` |
 | Skill registry | `router/references/catalog.md` |
 | A skill's procedure | That skill's `SKILL.md`; one primary outcome per skill |
-| Audit lens prompts | [`subagent-briefs.md`](subagent-briefs.md); a brief that edits files is a finding (lenses are read-only) |
+| A skill's subagent prompts | That skill's `references/subagent-briefs.md`, one per orchestrating skill; the audit's own are [`subagent-briefs.md`](subagent-briefs.md). A brief that edits files is a finding (lenses are read-only) |
 
 Usual findings: a catalog row whose path or section disagrees with the rule file; an `@` import of a `.claude/rules/` file in `AGENTS.md` or `CLAUDE.md` (Claude Code already loads it, so it loads twice); a rule index or layers-doc row pointing at a deleted path; a skill added, renamed or removed without its catalog row, router entry and layers-doc row; two skills that fire on the same request with no tie-break; a rubric or checklist copied into a second file. Orphans and outside content: [`foreign-content.md`](foreign-content.md).
 

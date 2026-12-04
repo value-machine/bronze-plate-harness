@@ -56,10 +56,10 @@ On-demand, outside the loop: should-we-align with industry practice → [`spec-s
 | Item | Path |
 |------|------|
 | How to write a guide | `.agents/skills/meta-write-adoption-guide/SKILL.md` |
-| Output folder (config in skill) | `documentation/handoffs/` |
+| Output folder | `documentation/handoffs/` |
 | Template + voice rules | `.agents/skills/meta-write-adoption-guide/references/adoption-guide-template.md` |
 
-Copy `meta-write-adoption-guide/` to other projects and adjust the skill **Configuration** block (output folder, repo display name).
+Copy `meta-write-adoption-guide/` to other projects and adjust the output folder and repo name in its template's writer rules.
 
 ## Local git: commit → push (`loop-ship`)
 
