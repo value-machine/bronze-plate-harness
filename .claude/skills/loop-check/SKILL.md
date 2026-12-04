@@ -71,7 +71,7 @@ Output: `code-style` § Naming F2 finding, Blocker, `contract` basis. Back to lo
 The check summary (it goes to Stop 2):
 
 ```text
-Check (<mode>, <size>): <n> blockers fixed · <n> warnings fixed · advisory <n> (listed) · verified: <checks> · not verified: <what the owner should test>
+Check (<mode>, <size>): <n> blockers fixed · <n> warnings fixed · drift / advisory <n> (listed) · not audited <rules | none> · verified: <checks> · not verified: <what the owner should test>
 ```
 
 In gate mode, list each applied fix and each new task in one line, then:

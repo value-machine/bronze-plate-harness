@@ -40,7 +40,7 @@ One focused, read-only reviewer per rule the mode's row selects (§ Modes); how 
 
 - **Its one rule file** and nothing else from `.claude/rules/`.
 - **The scope:** the diff (the plan, in `plan-review`). It does not read the wider repo; if a finding can't be judged from the rule and the diff, it says what it would need and the parent looks.
-- **The contract lines that concern it:** the mode, the pin SHA, whether this rule is pinned, and what is already decided (Closed rows in `DECISIONS.md`, Amendments, confirmed standards diversions, a Pattern & precedent waiver). Already decided is not a finding.
+- **The contract lines that concern it:** the mode, the pin SHA, whether this rule is pinned, and what is already decided (Closed rows in `DECISIONS.md`, Amendments, confirmed standards diversions, a Pattern & precedent waiver). Already decided is not a finding; an undeclared deviation from the rule, or from the framework's documented practice the rule relies on, is.
 
 It returns short findings only, a few lines each, no report:
 
@@ -53,6 +53,8 @@ or `not applicable`. A question is attached only when resolving the finding hits
 ### Category naming (code-style subagent, every mode)
 
 The parent prompt for `.claude/rules/code-style.md` must require a naming sweep of the scope. The subagent reads `.claude/rules/code-style.md` § Naming and, when the scope extracts, renames or writes placement guidance, [`naming-extraction.md`](naming-extraction.md) (F3–F6), and reports a finding for each violation. Do not apply a stricter test than that rule section. Do not return `not applicable` just because quotes and imports look fine.
+
+A reviewer sees only the diff, so the parent searches the repo for existing copies of each function, hook, component or type the diff adds, and passes the hits (paths and a few lines each) with the diff; without them a third copy can't be seen.
 
 Do not flag test titles (`should … when …`), an example explicitly marked as the wrong name, or a path labeled as one shipped instance rather than the template.
 
@@ -85,7 +87,7 @@ Each failing command becomes one finding, named by its command, with basis `cont
 
 ## Plan-compliance subagent (impl only)
 
-At S and M, one more read-only reviewer compares the diff against the **whole contract**: the plan (`BRIEF.md` § Plan or `DEVELOPMENT_PLAN.md` (including Review contract and Amendments), plan **Decisions made**, and sibling `DECISIONS.md`:
+At S and M, one more read-only reviewer compares the diff against the **whole contract**: the plan (`BRIEF.md` § Plan or `DEVELOPMENT_PLAN.md`, including Review contract and Amendments), plan **Decisions made**, and sibling `DECISIONS.md`:
 
 - Closed product/scope decisions and accepted Amendments vs actual code.
 - Phases marked done vs actual code.

@@ -4,7 +4,7 @@ One merged review before building (skill-loop D23): the critique lenses from `re
 
 ## Fan-out (one turn, all read-only subagents)
 
-Each prompt is self-contained (subagents don't see the chat). It includes the plan path, `BRIEF.md`, the plan's **Review contract**, and the lap `DECISIONS.md`. Each subagent orients on `ARCHITECTURE.md`, `documentation/DOC_APP_VISION.md` and the rules the plan touches.
+Each prompt is self-contained (subagents don't see the chat). It includes the plan path, `BRIEF.md`, the plan's **Review contract**, and the lap `DECISIONS.md`. The critique lenses orient on `ARCHITECTURE.md`, `documentation/DOC_APP_VISION.md` and the rules the plan touches; a rule-compliance reviewer gets only its one rule and the plan.
 
 | # | Lens | Brief |
 |---|---|---|
