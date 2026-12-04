@@ -14,7 +14,7 @@ On-demand companion to [`../SKILL.md`](../SKILL.md). Read when two or more skill
 
 ### `meta-grade-rule` vs `meta-learn-lessons`
 
-- **`meta-grade-rule`:** Score (Mode A) or rewrite (Mode B) **provided rule/command text**.
+- **`meta-grade-rule`:** Critique or rewrite **provided rule/command text**.
 - **`meta-learn-lessons`:** Decide **where** lessons live (rules vs skills vs debug appendix) from incident context.
 
 ### `meta-audit-harness` vs `meta-intake-harness` vs `meta-learn-lessons`
@@ -26,11 +26,11 @@ On-demand companion to [`../SKILL.md`](../SKILL.md). Read when two or more skill
 ### `meta-audit-harness` vs `meta-grade-rule`
 
 - **`meta-audit-harness`:** **Harness-wide** audit — separation of concerns, SSOT, conflicts, handoffs — via parallel lens subagents and a no-information-loss gate. Edits harness corpus + router/layers spine.
-- **`meta-grade-rule`:** One **rule/command file's** grade or prose. Duplication in **`src/` application code** is `loop-plan/references/deepen-modules.md`, not a harness audit.
+- **`meta-grade-rule`:** One **rule/command file's** critique or rewrite. Duplication in **`src/` application code** is `loop-plan/references/deepen-modules.md`, not a harness audit.
 
 ### `meta-grade-rule` vs the component lens
 
-- **`meta-grade-rule`:** Grade or improve **rules/commands** (rubric + quality standards).
+- **`meta-grade-rule`:** Critique or improve **rules/commands** (critique + quality standards).
 - **Component lens** (`loop-check/references/component-lens.md`): score **React/shadcn-ui components** with the component rubric.
 
 
@@ -99,7 +99,7 @@ On-demand companion to [`../SKILL.md`](../SKILL.md). Read when two or more skill
 
 - **`meta-write-skill`:** One new/refined `.agents/skills/<name>/SKILL.md` (this repo).
 - **`meta-audit-harness`:** Whole-corpus coherence audit.
-- **`meta-grade-rule`:** Grade/rewrite one **rule/command** file (not skill authoring).
+- **`meta-grade-rule`:** Critique or rewrite one **rule/command** file (not skill authoring).
 
 ### `spec-simplify-flow` vs precedent review
 

@@ -17,7 +17,7 @@ The one structure every new skill follows. [`scripts/validate-skills.cjs`](../..
         └── graders/01-<few-words>.md
 ```
 
-`evals/` follows the `claude plugin eval` layout, so the same cases run from the CLI. During the port, the baseline for each case is the v0.42.0 skill(s) the new skill replaces (skill-loop D59).
+`evals/` follows the `claude plugin eval` layout, so the same cases run from the CLI. The baseline for a case is the skill's previous version (`scripts/run-evals.sh <ref>` runs the cases against any git ref).
 
 ## `SKILL.md`
 
