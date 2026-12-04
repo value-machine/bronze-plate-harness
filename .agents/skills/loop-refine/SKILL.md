@@ -44,11 +44,11 @@ The core path is the nine steps. A file in § Conditions is opened only when its
 | Step | When | Open |
 |---|---|---|
 | 2 | Repo context is missing | [`spec-load-context`](../spec-load-context/SKILL.md) |
-| 2 | The task names neighbors: other features, flows or data the work attaches to | [`references/grounding.md`](references/grounding.md) (hook map, ride vs new, non-goals) |
+| 2 | The work attaches to or sits beside an existing feature, flow or data (any row in the edges table) | [`references/grounding.md`](references/grounding.md) (hook map, verify before you state, ride vs new, non-goals) |
 | 2 | An open `Foundation:` task covers an area in the edges and the size stays ≤ M | Pull it into the lap ([`debt-signals.md`](../loop-plan/references/debt-signals.md)) |
 | 2 | The vision is still `DRAFT` and the task changes product meaning | Note `vision-deferred`; keep the perimeter minimal |
 | 2 | The request bundles outcomes the owner could judge apart | [`references/one-piece.md`](references/one-piece.md): ask which one this lap owns, before drafting |
-| 2 | The request is a problem or someone else's signal, not a decided change | [`references/intake-check.md`](references/intake-check.md): who has it, today's workaround, the smallest version, the evidence; `unknown` beats a guess |
+| 2 | Every request, after the one-piece check | [`references/intake-check.md`](references/intake-check.md) § Judge the state. A decided change skips the rest; a problem or someone else's signal gets who has it, today's workaround, the smallest version and the evidence, with `unknown` rather than a guess |
 | 2 | The request changes existing behavior (`architecture` rule § Layer consistency) | [`spec-check-layer`](../spec-check-layer/SKILL.md) |
 | 2 | The user flow itself is in question | [`spec-simplify-flow`](../spec-simplify-flow/SKILL.md) |
 | 3 | The task is a bug | [`spec-debug-runtime`](../spec-debug-runtime/SKILL.md), to reproduce only |

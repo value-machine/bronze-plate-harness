@@ -6,11 +6,11 @@
 
 - **Log it.** Every answer, and every clear winner after naming the alternatives, goes into the lap's `DECISIONS.md` ([`decisions-template.md`](decisions-template.md)) so no later stage asks it again.
 - **Think between questions.** After an answer, update the ledger and check the answer against the perimeter, non-goals and neighbor map before deciding the next question. An answer often changes which question comes next, or removes it. Never queue, preview or merge questions.
-- **Evidence goes in chat, the choice goes in the tool.** The chat message says what the repo shows (or that it is uncertain) and, when options differ in cost, a short comparison; a table is fine there. The tool gets one plain sentence and plain option lines, since markdown shows as raw text in it.
+- **Evidence goes in chat, the choice goes in the tool.** The chat message says what the repo shows (or that it is uncertain) and, when options differ in cost, a short comparison, with estimates marked as estimates (`loop-plan` verifies exact numbers); a table is fine there. The tool gets one plain sentence and plain option lines, since markdown shows as raw text in it.
 
 ## The options
 
-- Start from the alternatives the owner is really choosing between, found by reading the repo first. Don't generate options from a list of axes.
+- Start from the alternatives the owner is really choosing between, found by reading the repo first. Don't generate options from a list of axes. When the repo could still answer part of the question, read further and ask again instead of asking early.
 - Each option says what follows from picking it: what the user gets and what it costs. When options differ only by preference or product intent (placement, wording, which of N), a plain consequence is enough.
 - An option that beats the others on everything is not a question: name the alternatives, log it as a clear winner, and move on.
 - One question decides one thing. Split a question whose branches differ on two independent choices.
