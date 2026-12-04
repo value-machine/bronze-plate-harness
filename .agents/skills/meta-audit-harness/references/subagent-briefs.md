@@ -11,7 +11,7 @@ Lens subagents don't see the chat, so each prompt is self-contained: the questio
 | Conflicts | Does any instruction contradict another on a sensitive action (commit, push, protected files, when to ask)? Does the router map one situation to two stages, or leave a skill unlisted? | Rules, the loop skills' Edges and Steps |
 | Handoffs | Does each skill's output match what the next one says it takes in? Is any skill unreachable from the router, or silent about what comes next? Does `loop-map.md` still match the edges? | Edges tables, `loop-map.md` |
 | Triggers | Could two agents agree, on a concrete message, that this "use when" or "if" clause fired? Flag clauses that hand the judgment over with no observable signal ("when relevant", "as needed", "when working with X") in descriptions, routing lines and handoffs; a clause tied to a user phrase, an artifact or a loop stage is fine. | Skill descriptions, routing lines |
-| Catalog | Does each rule's `paths:` frontmatter agree with its `AGENTS.md` catalog row and section? Is any rule `@`-imported and so loaded twice? | `.claude/rules/*`, `AGENTS.md`, `CLAUDE.md` |
+| Catalog | Does each rule's `paths:` frontmatter agree with its `AGENTS.md` catalog row and section? Is any rule `@`-imported and so loaded twice? What does each tool really load (Claude Code: the rules directly; Cursor: the `.mdc` mirrors; other agents: `AGENTS.md` alone)? | `.claude/rules/*`, `AGENTS.md`, `CLAUDE.md` |
 | Orphans | Which files does nothing link to, and are they outside content ([`foreign-content.md`](foreign-content.md))? | Scan `orphanCandidates` |
 
 ## Context-cost lens

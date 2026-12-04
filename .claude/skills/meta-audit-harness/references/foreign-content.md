@@ -33,4 +33,4 @@ Suggested resolutions:
 
 ## Escalation
 
-Structural SSOT move or >handful of files → stop and run [`loop-plan`](../../loop-plan/SKILL.md).
+A structural move of an owner, or more than a handful of files → a backlog task for the loop ([`coherence-audit.md`](coherence-audit.md) § Gate and apply).

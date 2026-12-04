@@ -2,8 +2,8 @@
 name: meta-grade-rule
 description: >-
   Critiques or rewrites one rule, command or skill file without executing it. The critique says
-  what the file keeps a model from knowing or deciding well (repo facts, owner decisions, hard
-  constraints) and what it can lose (text a capable model does unprompted, text a tool enforces,
+  what the file supplies that a model can't know or must not decide alone (repo facts, owner
+  decisions, hard constraints) and what it can lose (text a capable model does unprompted, text a tool enforces,
   repeats, scripted wording); improve mode rewrites it for brevity, one home per fact,
   separation of concerns, imperative voice and positive framing. Use when the owner wants a rule
   scored, critiqued, graded or tightened, runs /rule-quality or /grade-rule, or the harness
