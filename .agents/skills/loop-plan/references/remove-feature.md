@@ -1,6 +1,6 @@
 # Remove a feature or module
 
-Read in [`loop-plan`](../SKILL.md) when the work deletes a named feature, component, module, path or engine — including "is the old path gone?" after a flag-off or replacement. Phases 0–3 shape the plan; `loop-build` executes Phase 4 and reports Phase 5 in the check summary. A one-file delete with no references is a normal plan step. Ported from `purge-skill` (v0.42.0).
+Read in [`loop-plan`](../SKILL.md) when the work deletes a named feature, component, module, path or engine — including "is the old path gone?" after a flag-off or replacement. Phases 0–3 shape the plan; `loop-build` executes Phase 4 and reports Phase 5 in the check summary. A one-file delete with no references is a normal plan step.
 
 ## Why this exists
 

@@ -1,6 +1,6 @@
 # Reuse search — package or pattern before custom code
 
-Read by [`spec-reuse-package`](../SKILL.md). Ported from `dont-reinvent-the-wheel` (v0.42.0). Adding a package is an owner stop (`agent-behavior` § When to ask: new dependency).
+Read by [`spec-reuse-package`](../SKILL.md). Adding a package is an owner stop (`agent-behavior` § When to ask: new dependency).
 
 
 Before sinking real effort into building something from scratch, check whether it's already been solved well — either as a package worth depending on, or as a pattern worth modeling your own code on. Skipping this step is how teams end up maintaining a half-working homebrew auth system nobody wanted to own.

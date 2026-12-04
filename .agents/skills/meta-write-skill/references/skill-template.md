@@ -8,7 +8,6 @@ The one structure every new skill follows. [`scripts/validate-skills.cjs`](../..
 .agents/skills/<name>/
 ├── SKILL.md               # this template; body ≤ ~250 lines
 ├── references/
-│   ├── PORT_MAP.md        # required while the catalog row lists v0.42.0 sources (port-map-format.md)
 │   └── <topic>.md         # loaded on demand; one level deep (references never link to references)
 ├── scripts/               # deterministic, repeated work: validation, formatting, parsing
 └── evals/                 # required for loop-* skills

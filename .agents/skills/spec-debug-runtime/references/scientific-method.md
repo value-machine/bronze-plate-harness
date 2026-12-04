@@ -1,6 +1,6 @@
 # Scientific-method debugging
 
-Read by [`spec-debug-runtime`](../SKILL.md) § Steps. Ported from `debug` (v0.42.0). The owner confirms a fix at Stop 2 (`loop-verdict`); never claim a fix the owner hasn't seen.
+Read by [`spec-debug-runtime`](../SKILL.md) § Steps. The owner confirms a fix at Stop 2 (`loop-verdict`); never claim a fix the owner hasn't seen.
 
 
 Use **Scientific Method Debugging**. The goal is to reduce uncertainty with evidence, not to patch around symptoms.

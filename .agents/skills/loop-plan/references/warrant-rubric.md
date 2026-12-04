@@ -1,6 +1,6 @@
 # Warrant rubric (consolidation go / no-go)
 
-Scoring SSOT for [`deepen-modules.md`](deepen-modules.md) § 4. Ported from `consolidate/references/warrant-rubric.md` (v0.42.0).
+Scoring SSOT for [`deepen-modules.md`](deepen-modules.md) § 4.
 
 **When to use:** User asks what would warrant consolidation, asks for a rubric, or an audit is scoring candidates. **SSOT for go/no-go.** Scoring in `SKILL.md` Phase 4 must match this file.
 

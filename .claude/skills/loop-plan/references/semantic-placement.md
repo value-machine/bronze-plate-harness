@@ -1,6 +1,6 @@
 # Semantic placement repair
 
-Read from [`deepen-modules.md`](deepen-modules.md) when code sits in the wrong layer or feature. Ported from `consolidate` § Semantic placement mode (v0.42.0).
+Read from [`deepen-modules.md`](deepen-modules.md) when code sits in the wrong layer or feature.
 
 Complement automated architecture enforcement by identifying **semantic** violations and code-organization issues that scripts cannot detect, and by guiding refactoring **moves**. Focuses on architectural intent and refactoring execution, not duplicate checks already covered by tooling. (Formerly the `architecture-repair2` skill.)
 
