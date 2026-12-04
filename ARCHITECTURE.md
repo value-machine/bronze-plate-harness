@@ -191,7 +191,7 @@ This project uses three complementary tools for code quality and formatting: **G
 
 ### Complexity Management
 
-The project enforces complexity thresholds (cyclomatic, cognitive, nesting depth, function length, statements, parameters) with ESLint. The numbers and how to reduce complexity: `.claude/rules/code-style.md` § Complexity (SSOT `eslint.config.js`).
+The project enforces complexity thresholds (cyclomatic, cognitive, nesting depth, function length, statements, parameters) with ESLint. The numbers and how to reduce complexity: `.claude/rules/app-code.md` § Complexity (SSOT `eslint.config.js`).
 
 **Refactoring Patterns Used:**
 - **Extract Method/Function**: Break long functions into smaller, focused functions
