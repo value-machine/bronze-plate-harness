@@ -554,7 +554,7 @@ Extracted code follows `.claude/rules/architecture.md` § Code placement and § 
 **Writing Tests Before Changes:**
 
 ```
-Test File Location: `[path]/__tests__/[filename].test.ts`
+Test File Location: colocated, `[path]/[filename].test.ts` (`.claude/rules/testing.md` § What to test and how)
 
 Tests must cover:
 - [ ] Happy path scenarios

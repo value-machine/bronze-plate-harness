@@ -99,11 +99,11 @@ The parent runs these directly, in parallel with the subagent fan-out (determini
 - `pnpm arch:check`
 - `pnpm test:run` — when the change touches tested logic or the plan requires tests; **not** a substitute for CI `test` job
 - `pnpm test:staged` — preview only (dry-run); does not prove tests pass
-- `pnpm format:check` — optional, if style drift is in scope
+- `pnpm format:check` — CI's required `test` job runs it, so drift fails the merge gate
 - `pnpm validate:docs` and `pnpm validate:skills` — when the diff touches docs, rules or skills
 - The lap's **acceptance test** (from `loop-plan`) — must pass; a failing acceptance test is always a Blocker
 
-Each failing command becomes one finding (`rule: "tooling"`, `rule_section: "<command>"`, `basis: "contract"` — or `repo-current` in gate mode). Severity: Blocker for structural / type / lint / arch failures; Warning for format drift; tests follow whether the plan required them. Demote to Warning only with clear context.
+Each failing command becomes one finding (`rule: "tooling"`, `rule_section: "<command>"`, `basis: "contract"` — or `repo-current` in gate mode). Severity: Blocker for structural / type / lint / arch / format failures; tests follow whether the plan required them. Demote to Warning only with clear context.
 
 **Classifier denylist (manual):** When the diff touches `scripts/change-classify.cjs` or adds `scripts/*staged*` / `scripts/*validator*`, flag any new enforcement paths missing from `TEST_INFRA_EXACT` / `TEST_INFRA_PREFIXES` in the report (no new automation script).
 

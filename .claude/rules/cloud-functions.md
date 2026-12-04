@@ -69,7 +69,7 @@ Use Edge Functions ONLY when absolutely necessary:
    - Pattern: System-initiated, not user-initiated
 
 4. **Existing Functions**
-   - Example Edge Functions from forks of this template (this repo ships no `supabase/` folder; a fork adds them under `supabase/functions/`):
+   - Example Edge Functions from forks of this template (this repo ships no Edge Functions yet; a fork adds them under `supabase/functions/`):
      - `gamma-generate` / `gamma-status` - Presentation generation (server-side API)
      - `tool-execute` - Unified tool execution endpoint (image generation, Gamma, etc.)
      - `migrate-base64-files` - File migration utility
@@ -105,25 +105,16 @@ Use Edge Functions ONLY when absolutely necessary:
 
 ```typescript
 // ✅ GOOD: Frontend handles with Supabase client operations
-import {supabase} from '../../config/supabase';
+import {getSupabase} from '@/shared/services/supabaseService';
 
-// For updates with increments, use PostgreSQL UPDATE
-await supabase.rpc('increment_user_stats', {
+// Increments run inside Postgres through an RPC (a SQL function), so they are atomic.
+// supabase-js has no raw-SQL helper for `.update()`: never build `col + 1` on the client.
+await getSupabase().rpc('increment_user_stats', {
   user_id: userId,
   messages: 1,
   tokens: tokens,
   cost: cost
 });
-
-// Or use direct UPDATE with atomic operations
-await supabase
-  .from('users')
-  .update({
-    total_messages: supabase.raw('total_messages + 1'),
-    total_tokens: supabase.raw('total_tokens + ?', [tokens]),
-    updated_at: new Date().toISOString()
-  })
-  .eq('id', userId);
 ```
 
 **Why this is better than an Edge Function trigger:**

@@ -7,6 +7,15 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## harness-fix-errors — claude/harness-fix-errors
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | brief | closed | Building: corrections to harness text that is wrong against the repo (lap 0 of the simplification run). Not: any cut, move or shortening (laps 1–10). Size: XS. | loop-refine | Twelve corrections in two rules and ten skill files; list in the PR. Owner test: none |
+| D2 | Consent for protected files | closed | Owner approved laps 0–4 with the question tool in the thread's own chat, after approving laps 0–10 in the orchestrator chat | owner | The relayed yes alone was not used: the thread asked again before the first edit |
+| D3 | `format:check` severity in the tooling gate | closed | Blocker, listed as a normal gate item | loop-refine | clear-winner: CI runs it in the required `test` job. Rejected: keep "optional / Warning" (sends the lap into a red CI round) |
+| D4 | Immutable-sort tip | closed | Copy-then-sort is the correct form; `.toSorted()` named as not available | loop-refine | clear-winner: `tsconfig.app.json` `lib` is ES2020. Rejected: raise `lib` to ES2023 (a config change outside the lap) |
+
 ## review-ends-in-fixes — claude/review-ends-in-fixes
 
 | id | topic | status | choice | source | notes |

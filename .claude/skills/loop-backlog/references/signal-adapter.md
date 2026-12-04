@@ -43,7 +43,7 @@ For each signal still open after catch-up:
 - Matches an existing task → add the link to that task.
 - Orphan → draft one suggested task per root cause (title, description, links). Several hashes with one cause share one task.
 
-Suggested tasks join the ranking in `loop-backlog` § Steps 3 and are written when the owner confirms the order.
+Suggested tasks join the ranking in `loop-backlog` § Steps 4 and are written when the owner confirms the order.
 
 
 ## Write signal statuses (one data migration per run)

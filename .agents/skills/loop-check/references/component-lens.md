@@ -161,7 +161,7 @@ At the end, sum the points and compute a percentage.
 - Complex props or behaviors are documented near their definitions
 
 **G2. Usage examples / stories (0–5)**
-- There is at least one example or Storybook story showing typical usage
+- There is at least one example showing typical usage (this repo has no Storybook)
 - If the component is part of a shared library, usage is discoverable by other devs
 
 **Documentation policy note (anti-staleness):**
@@ -210,7 +210,7 @@ At the end, sum the points and compute a percentage.
 - Error states and edge cases verified
 
 **I3. Type safety (0–5)**
-- No TypeScript errors (`npm run type-check` passes)
+- No TypeScript errors (`pnpm type-check` passes)
 - No `@ts-ignore` or `@ts-expect-error` without justification
 - Types are specific, not `any` or `unknown` without reason
 

@@ -169,7 +169,7 @@ CREATE OR REPLACE FUNCTION function_name(...)
 RETURNS ...
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = ''  -- then schema-qualify every name (public.table_name), as the shipped migrations do
 AS $$
 BEGIN
   -- Function body
