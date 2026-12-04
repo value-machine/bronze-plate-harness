@@ -150,6 +150,7 @@
     "loop-ship/evals/never-merges-before-pass/prompt.md",
     "loop-ship/references/commit-standards.md",
     "loop-ship/references/concurrency.md",
+    "loop-ship/references/modes-ab.md",
     "loop-ship/references/push-safety.md",
     "loop-verdict/SKILL.md",
     "loop-verdict/evals/change-runs-lessons-and-queues-feedback/case.yaml",
