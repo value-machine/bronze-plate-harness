@@ -1,5 +1,10 @@
 [
   {
+    "title": "Path-scope src-only guidance into its own rule",
+    "description": "Context-cost audit follow-up (R10): move src-only guidance (architecture code placement and edge-case placement, code-style TypeScript and styling, debugging API troubleshooting) out of always-on rules into a rule with paths: [\"src/**\"], saving about 1.7k tokens on non-src tasks. Keep the folder meanings in architecture.md § Folder structure. Protected files: owner consent per edit. Result: merged in PR #86 (.claude/rules/app-code.md with paths: src/**; always-on rules 43,793 → 37,656 bytes).",
+    "status": "done"
+  },
+  {
     "title": "Capture app errors to the database",
     "description": "Global window error and unhandledrejection handler, error boundary reporting, and the existing logError path, all writing through the deduplicating upsert from the signals backend task. Tag each error with the environment (local, staging, production). Depends on: Signals backend task. Result: merged in PR #28 (src/features/error-reporting; live on production).",
     "status": "done"
