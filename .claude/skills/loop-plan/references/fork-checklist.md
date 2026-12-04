@@ -48,7 +48,7 @@ A **fork** exists when **any** of these is true for a topic **not** already deci
 | One known use; second use is a guess | **Clear-winner → composition** (or **feature** if it is already a domain), using generic primitives and a replaceable boundary. Log deferred extension machinery as a non-goal. Do **not** ask. |
 | Two known uses, same verbs | **Clear-winner → feature** (one public API, two thin UIs) unless product kinds differ |
 | Two known uses, different verbs | **Tie or clear-winner → split features**; share only what both need. Ask if which concepts belong together is Pareto-fair |
-| Owner wants a platform “just in case” | **Ask** — `[Wins: least code]` composition vs `[Wins: reusability]` rewirable, with explicit pay lines |
+| Owner wants a platform “just in case” | **Ask** — composition (least code now) vs rewirable (reuse later), each with what it costs |
 
 Guessed future use stays a **deferred non-goal** in `DECISIONS.md`. Do not code the unused hook.
 
@@ -61,7 +61,7 @@ Before treating an approach as decided in `loop-refine` or `loop-plan`, run this
 1. **Name the topic** in one line (what is being chosen).
 2. **Enumerate ≥2 viable options** *or* state why only one option exists after a real search (repo neighbors + obvious alternatives).
 3. **Classify:**
-   - **Tie** (tradeoff options with distinct `[Wins: …]` axes, **or** a choice the owner owns — placement, preference, what counts as in). Owner-owned includes a choice the owner would see in the app (look, format), even when it sounds technical: their preference can't be derived from the code, so no option dominates unless the vision or a recorded decision settles it. Example: a static file vs an app route for a page (harness-overview-page D1 → D12; refine-alternatives-check D1). → **ask** one question ([`loop-refine/references/asking.md`](../../loop-refine/references/asking.md)) → then Closed. With the away switch on: agent-pick per § Tie resolution, log, continue.
+   - **Tie** (options that each win on something different, **or** a choice the owner owns — placement, preference, what counts as in). Owner-owned includes a choice the owner would see in the app (look, format), even when it sounds technical: their preference can't be derived from the code, so no option dominates unless the vision or a recorded decision settles it. Example: a static file vs an app route for a page (harness-overview-page D1 → D12; refine-alternatives-check D1). → **ask** one question ([`loop-refine/references/asking.md`](../../loop-refine/references/asking.md)) → then Closed. With the away switch on: agent-pick per § Tie resolution, log, continue.
    - **Clear winner** (one option dominates after enumeration) → **log** Closed as `clear-winner` — **no** ask. Do **not** skip the enumeration step.
    - **Precedent-only** → [`review-precedent.md`](review-precedent.md).
 4. **Anti-dup:** if the topic is already Closed/Open in `DECISIONS.md` or recorded in a README / vision / rule → skip (a contradiction with a recorded decision is a conflict, not a fork — stop list).
@@ -87,18 +87,6 @@ Build it only when at least one holds:
 
 Findings from research, reviews and subagents that propose a new safeguard are claims judged by the same test.
 
-## Ask vs log
-
-| Situation | Action |
-|-----------|--------|
-| Tie after enumeration | One question ([`asking.md`](../../loop-refine/references/asking.md)); then Closed. Away switch: agent-pick |
-| Clear winner after enumeration | Log Closed `clear-winner`; no question |
-| Already in Closed / Open | Skip (anti-dup) |
-| Industry/precedent only | [`review-precedent.md`](review-precedent.md) |
-| Package/pattern reuse vs custom | `spec-reuse-package` |
-| Helper extract / copy counts | `code-style` § Naming |
-| Pure mechanism, no product/boundary edge | Agent decides (see “Not a fork”) |
-
 ## Tie resolution (away switch)
 
 With the away switch on (`agent-behavior` § When to ask), the agent answers true ties itself. Apply in order; stop at the first that decides.
@@ -107,13 +95,10 @@ With the away switch on (`agent-behavior` § When to ask), the agent answers tru
 2. Filled `documentation/DOC_APP_VISION.md` (skip if `DRAFT`).
 3. Ride the existing neighbor loop unless greenfield has a repo-grounded reason it cannot absorb the work ([`loop-refine/references/grounding.md`](../../loop-refine/references/grounding.md) § Ride vs new).
 4. Smallest v1 perimeter that is user-testable.
-5. Remaining Pareto set: if the fork is user-visible feel → `[Wins: UX]` matching live neighbor surfaces; else `[Wins: code consistency]` then `[Wins: least code]`.
+5. Among what remains: if the fork changes what users see or feel → the option that matches the live neighbor surfaces; otherwise the option most consistent with the existing code, then the one with the least code.
 6. Still tied → first remaining option; notes must say `tie-break: first remaining`.
 
-Question shape and axes follow [`asking.md`](../../loop-refine/references/asking.md). Tradeoff forks need a distinct `[Wins:]` axis per option (common axes are a menu; name the real one). Choice forks (placement, preference) list plain options and skip step 5 when no axis applies.
+**Doubtful premise:** when the options all rest on an assumption that thread text, the vision or the repo puts in doubt, weigh the alternative that drops it as one more option ([`asking.md`](../../loop-refine/references/asking.md) § Challenging the premise). If it wins, reopen the row it overturns and redo that step's checklist.
 
-**Challenge (internal):** for every fork, write the `[Challenge: <assumption>]` line too. If the assumption does not hold up against thread text, vision, or repo evidence, pick the challenge, reopen the row it overturns, and redo that step's checklist. Otherwise log it in notes as `challenge rejected: <one-line why>`.
-
-
-**Progress line per fork (away switch):** `Fork: <topic> · options: A / B / [Challenge] · Pick: <choice> — <why> · Logged D<n> agent-pick`. Stop-list items are not auto-picked: they park the lap until the owner answers (skill-loop D46).
+**Each agent pick is logged** as a Closed row marked `agent-pick`, with the options weighed and the reason. Stop-list items are not auto-picked: they park the lap until the owner answers (skill-loop D46).
 
