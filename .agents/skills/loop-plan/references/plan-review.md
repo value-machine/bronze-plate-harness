@@ -12,8 +12,8 @@ Each prompt is self-contained (subagents don't see the chat). It includes the pl
 | 2 | **Rebel (fixed)** | Say plainly when a clean-slate or different approach beats the plan, with a high-level alternative. No incremental polish. |
 | 3 | **Scale / modularity (fixed)** | Load, cost, data growth, failure modes, ceilings; coupling, layers, ports, swappable dependencies, lock-in. |
 | 4 | **Industry precedent (fixed)** | Use [`precedent-rubric.md`](precedent-rubric.md): pick the relevant aspects, name the precedents, flag material divergence and a missing § Pattern & precedent. |
-| 5–6 | **Agent picks two** | Distinct lenses for this plan (delivery sequencing, tests, security / ops, UX / API). |
-| 7+ | **Rule compliance** | One subagent per rule plausibly relevant to the plan, always including `code-style`. Contract and output schema: [`loop-check/references/rule-audit.md`](../../loop-check/references/rule-audit.md) § Subagent contract (mode `plan-review`). |
+| + | **Agent's pick** | Any further lens this plan needs (delivery sequencing, tests, security / ops, UX / API); none when the fixed ones cover it. |
+| + | **Rule compliance** | One reviewer per rule plausibly relevant to the plan, always including `code-style`. Contract and findings format: [`loop-check/references/rule-audit.md`](../../loop-check/references/rule-audit.md) § Subagent contract (mode `plan-review`). |
 
 ## Grade against the contract
 
