@@ -13,7 +13,7 @@ description: >-
 
 # meta-grade-rule
 
-When this skill is done, the owner has a short critique with evidence from the file, or a rewritten file that keeps every behavior of the original in fewer, clearer words. There is no numeric score: a 1–5 rubric rewarded "ask the user" triggers and "nothing left implicit", which run against this harness's stop list and cost test (meta-skills-slim D2).
+When this skill is done, the owner has a short critique with evidence from the file, or a rewritten file that keeps every behavior of the original in fewer, clearer words. There is no numeric score (meta-skills-slim D2).
 
 ## Edges
 
@@ -29,7 +29,7 @@ When this skill is done, the owner has a short critique with evidence from the f
 ## Steps
 
 1. **Pick the mode** by intent: critique, improve, or both (critique first, then fix what it found). A request to "grade" or "score" gets the critique.
-2. **Critique:** read the file as the subject. For each passage decide, with a quoted line as evidence ([`references/rubric-and-standards.md`](references/rubric-and-standards.md) § Critique): does it carry something a model can't know or must not decide alone, or can it go? End with the one to three changes that matter most.
+2. **Critique:** read the file as the subject. For each passage decide, with a quoted line as evidence ([`references/rubric-and-standards.md`](references/rubric-and-standards.md) § Critique). End with the one to three changes that matter most.
 3. **Improve:** rewrite to the quality standards (same file § Quality standards); keep every behavior, and list anything dropped and why.
 4. **One home for the description:** a rule file carries no `description` frontmatter; its "what for" line lives only in the `AGENTS.md` catalog row (`AGENTS.md` § Rules), so change it there.
 

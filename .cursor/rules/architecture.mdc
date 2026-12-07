@@ -3,7 +3,7 @@ alwaysApply: true
 ---
 # Architecture Standards
 
-Most of this is enforced: dependency-cruiser (`pnpm arch:check` — layers, cycles, cross-feature internals, stack ports), `pnpm validate:structure` (folder/file whitelist in `projectStructure.config.cjs`), `pnpm validate:feature-size`, `pnpm validate:feature-docs`, and ESLint (`eslint.config.js`). Pre-commit runs the staged variants; CI runs the full ones. This rule covers what the tools can't judge.
+Most of this is enforced: dependency-cruiser (`pnpm arch:check` — layers, cycles, cross-feature internals, stack ports), `pnpm validate:structure` (folder/file whitelist in `projectStructure.config.cjs`), `pnpm validate:feature-size`, `pnpm validate:feature-docs`, and ESLint (`eslint.config.js`). This rule covers what the tools can't judge.
 
 ## Proactive design checks
 
@@ -37,7 +37,7 @@ Layer criteria, placement edge cases, feature granularity and budgets, and the T
 
 ## Folder structure
 
-Find the real layout with `ls src/`. Allowed paths: `projectStructure.config.cjs`; check a new one with `pnpm validate:structure`. Annotated tree for humans: `ARCHITECTURE.md` § Folder Structure. Neither tool says what a folder means:
+Allowed paths: `projectStructure.config.cjs`; check a new one with `pnpm validate:structure`. Annotated tree for humans: `ARCHITECTURE.md` § Folder Structure. Neither tool says what a folder means:
 
 - `components/common/` — presentation-only UI kit, no business logic, no feature imports.
 - `features/<name>/` — one bounded domain concept (`app-code` rule § Feature granularity), `README.md` required.

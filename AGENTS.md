@@ -17,8 +17,6 @@ Project agent workflows live under **`.agents/skills/<name>/SKILL.md`**. **Regis
 
 Layer model: `documentation/DOC_AGENT_WORKFLOW_LAYERS.md`.
 
-**Package / pattern reuse:** `.agents/skills/spec-reuse-package/SKILL.md` (before custom generic subsystems).
-
 **Harness maintenance:** Coherence audit and context-cost pruning → `.agents/skills/meta-audit-harness/SKILL.md`. External intake → drop in `.agents/harness-inbox/` then `.agents/skills/meta-intake-harness/SKILL.md`.
 
 ## Rules
@@ -65,18 +63,11 @@ Edit the sources, `.claude/rules/<name>.md` and `.agents/skills/<name>/SKILL.md`
 | The product-owner loop (stages, stops, where a lap stands) | `.agents/skills/router/references/loop-map.md` |
 | Branch model, PRs, production, commit timing | `.claude/rules/git-workflow.md` § Mode behavior table (mode: `src/config/git-workflow.json`) |
 | Semver, changelog, commit format | same table → **version source** (A/B: `.agents/skills/loop-ship/SKILL.md`; C: release-please) |
-| Protected files, when to ask the owner, success reporting | `.claude/rules/agent-behavior.md` |
-| Shell rules, env vars | `.claude/rules/platform.md` |
 | Architecture, code placement | `.claude/rules/architecture.md`, `.claude/rules/app-code.md`; whitelist `projectStructure.config.cjs`; layers `.dependency-cruiser.cjs` |
-| Reductive strategy, debugging | `.claude/rules/debugging.md` |
-| API / vendor research | `.claude/rules/api-integration.md` |
 | Dev task backlog / onboarding | `src/config/app-tasks.json` + `src/features/tasks/README.md` |
-| App vision | `documentation/DOC_APP_VISION.md` |
-| Agent workflow layers | `documentation/DOC_AGENT_WORKFLOW_LAYERS.md` |
 | Frontend hosting (Cloudflare Workers) | `documentation/DOC_CLOUDFLARE_WORKERS.md` + `wrangler.jsonc` |
-| Edge / cloud functions deploys | `.claude/rules/cloud-functions.md` |
 
-Deploy functions yourself when a change requires it, and verify the deploy succeeded (`.claude/rules/cloud-functions.md`). Hand-off checklist before shipping: `.agents/skills/loop-check/SKILL.md` § Steps 6.
+Deploy functions yourself when a change requires it, and verify the deploy succeeded (`.claude/rules/cloud-functions.md`).
 
 ## Defaults
 

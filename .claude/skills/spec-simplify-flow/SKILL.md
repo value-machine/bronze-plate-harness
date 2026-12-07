@@ -31,7 +31,7 @@ When this skill is done, the flow has a smaller, clearer shape, or a recorded re
 2. **Map it:** every step, state and click, plus the code surface behind each ([`references/challenge.md`](references/challenge.md) § The map).
 3. **Audit both:** challenge lenses on the flow, code-audit lenses on the implementation (§ Flow lenses, § Code lenses), each step and finding tagged.
 4. **Should it align?** When the question is "like other apps", score the gap against precedent ([`references/standards-align.md`](references/standards-align.md) § Precedent scan, § Gap score). A small gap means keep, and the reason is recorded.
-5. **Options, lightest first:** trim (drop extras) → streamline (match mainstream composition) → reframe (new model). Each states what the user loses or gains.
+5. **Options, lightest first** ([`references/challenge.md`](references/challenge.md) § Options).
 6. **Decide:** inside the loop, pick by the fork checklist ([`loop-plan/references/fork-checklist.md`](../loop-plan/references/fork-checklist.md)) and log it. Owner-direct, ask once ([`loop-refine/references/asking.md`](../loop-refine/references/asking.md)) and turn the pick into a backlog task.
 
 ## Examples
