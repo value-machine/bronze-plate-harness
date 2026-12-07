@@ -17,7 +17,7 @@ STOP 2 ────────────────────────�
 ```
 
 - **Owner stops:** Stop 1 (confirm the top task; answer refine questions), Stop 2 (Pass / Change / Drop; skipped for laps with no owner test, owner-test D1), and anything on the stop list (`agent-behavior` rule § When to ask) at any stage.
-- **Waiting on owner** is one state (skill-loop D45, D46): a lap at Stop 2, or parked on a stop-list question (an Open row in its `DECISIONS.md`). Waiting laps don't block the next task; only one lap is in the build stages at a time, unless [`loop-orchestrate`](../../loop-orchestrate/SKILL.md) runs: then each thread holds one lap, and the orchestrator owns the backlog and talks to the owner (orchestrator-parallel-laps D1–D4).
+- **Waiting on owner** is one state (skill-loop D45, D46): a lap at Stop 2 (no verdict in chat and no unhandled board entry for it), or parked on a stop-list question (an Open row in its `DECISIONS.md`). Waiting laps don't block the next task; only one lap is in the build stages at a time, unless [`loop-orchestrate`](../../loop-orchestrate/SKILL.md) runs: then each thread holds one lap, and the orchestrator owns the backlog and talks to the owner (orchestrator-parallel-laps D1–D4).
 - **Sizes:** XS / S / M. Larger work is cut into laps of ≤ M (skill-loop D44).
 - **XS lane:** an XS lap keeps its branch, lap folder and PR, but has no `BRIEF.md` and no claim-check subagent: its brief is the restatement line plus a `brief` row in `DECISIONS.md`, and its plan is `DECISIONS.md` § Plan ([`loop-refine`](../../loop-refine/SKILL.md) § XS lane, xs-fast-lane D1–D2).
 - **One lap = one branch** (worktree under Model C): the brief, ledger, plan and code of a lap all live on it (skill-loop D45).
@@ -31,7 +31,7 @@ STOP 2 ────────────────────────�
 | A fork whose onboarding is still open ([`onboarding.md`](../../loop-backlog/references/onboarding.md) § Still open on a fork), including a bare "initialize", "set up" or "next" | `loop-backlog` → onboarding from the first gate that hasn't passed (onboarding-first-lap D1) |
 | A lap has an Open row in `DECISIONS.md` (parked question) | Ask that question ([`loop-refine/references/asking.md`](../../loop-refine/references/asking.md)), then resume the lap's stage |
 | A lap's PR was merged with no verdict in chat (the owner merged it, or auto-merge did) | Pass: `loop-verdict` step 3.1, then `loop-backlog` (merge-is-pass D2) |
-| A lap's PR is open, CI green, preview present, no verdict yet | `loop-verdict` |
+| A lap's PR is open, CI green, preview present, no verdict in chat and no unhandled board entry for the lap | `loop-verdict` |
 | A lap's PR is open with CI red or pending | `loop-ship` step 6 |
 | Lap branch: every plan phase is `Done`, but there is no PR and no check summary | `loop-check` |
 | Lap branch: the plan (XS: `DECISIONS.md` § Plan) exists, with phases `Pending` | `loop-build` (first pending phase) |

@@ -69,7 +69,7 @@ Where PRs go: § Mode behavior table → **how work lands** (C: `main`, the Clau
 
 - **Title:** conventional `type: Subject` (all modes — under C, release-please reads it and CI enforces it via `pr-title`).
 - **Preview link (every PR):** the PR body carries a `## Preview` section with the live preview URL of the PR's branch, and the chat handoff gives it next to the PR link.
-- **Who reads what:** the PR body is the record for agents and reviewers. The owner reads only the short chat handoff (`.agents/skills/loop-verdict/SKILL.md` § Output), or the test board card during a `loop-orchestrate` run, and tests the preview; never require them to read the PR body to decide.
+- **Who reads what:** the PR body is the record for agents and reviewers. The owner reads only the short chat handoff (`.agents/skills/loop-verdict/SKILL.md` § Output), or its card on the repo's test board where artifacts exist, and tests the preview; never make them read the PR body to decide.
 - **No `- [ ]` task lists in a PR body:** GitHub renders them as clickable boxes that read as a to-do for the owner, and nobody has to tick anything (merge-is-pass D6).
 
 ## Promote to production
