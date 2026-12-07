@@ -16,6 +16,10 @@
 - One question decides one thing. Split a question whose branches differ on two independent choices.
 - Ask at the level the owner can answer: behavior, scope and edges ("is v1 just browsing cached data, or working offline and syncing later?"). A mechanism choice is the agent's, unless it changes product scope, a performance budget or which neighbors are touched.
 
+## Visual questions
+
+When the options differ in how something looks or is laid out, or the vision says the owner prefers visuals, ask on a visual question card instead of the question tool: real visuals of the options, picked on the test board ([`test-board.md`](../../loop-orchestrate/references/test-board.md) § Visual questions). This holds with the away switch on or off. Where the host can't publish artifacts (Cursor, a terminal), ask with text options as usual.
+
 ## Challenging the premise
 
 When the options all rest on an assumption that looks doubtful for this question, offer one option that questions it, concrete and grounded in the repo: the problem may need a smaller or different capability, the work may belong in an existing flow or surface, a package or shipped example may cover it ([`spec-reuse-package`](../../spec-reuse-package/SKILL.md)), it may be better deferred, or a config or content change may solve it without code. Leave it out when no assumption is in doubt; a generic "rethink the approach" is never an option (refine-core-path D2).
