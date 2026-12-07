@@ -12,7 +12,7 @@ description: >-
 
 # loop-refine
 
-Second half of **Stop 1**. When this skill is done, the brief (`BRIEF.md`, or at XS the `brief` row in `DECISIONS.md`) describes exactly what the lap builds and where it stops, every product choice is either derived or answered, and the owner has seen a single restatement line. The brief is for the agent, not the owner (skill-loop D19), so getting it right here is what keeps the rest of the loop running without stops.
+Second half of **Stop 1**. When this skill is done, the brief (`BRIEF.md`, or at XS the `brief` row in `DECISIONS.md`) describes exactly what the lap builds and where it stops, every product choice is either derived or answered, and the owner has seen a single restatement line. The brief is for the agent, not the owner (skill-loop D19).
 
 ## Edges
 
@@ -27,7 +27,7 @@ Second half of **Stop 1**. When this skill is done, the brief (`BRIEF.md`, or at
 
 ## Steps
 
-The core path is the nine steps. A file in § Conditions is opened only when its condition holds.
+A file in § Conditions is opened only when its condition holds.
 
 1. **Open the lap.** Derive `<slug>` (kebab-case) from the task title. Create the lap branch per [`git-workflow` rule § Mode-aware branch gate](../../../.claude/rules/git-workflow.md) (one lap = one branch, skill-loop D45), then `documentation/jobs/temp_job_<slug>/` on it. Read the task; for a Change verdict, the feedback is the task. Start the progress list ([`references/progress-list.md`](references/progress-list.md)).
 2. **Read before asking:** the vision, then the `README.md` of every feature the task plausibly touches, then those features' code paths. Recorded decisions live in those READMEs, the vision and the rules (skill-loop D48). Note each [debt signal](../loop-plan/references/debt-signals.md) you meet. Then run the request checks in § Conditions, in their order, and make a first size call with [`complexity-rubric.md`](../loop-plan/references/complexity-rubric.md): it picks the lane, and step 8 confirms it (xs-fast-lane D3).
@@ -35,8 +35,8 @@ The core path is the nine steps. A file in § Conditions is opened only when its
 4. **Draft the brief silently** (XS: the `brief` row, § XS lane): problem, success check, owner test (`app` when the owner can try the change in the preview; `none` for rules, skills, settings, tooling or docs with nothing to see in the app), in scope, out of scope (will NOT do / will NOT touch), the edges table, and generality (clear winner unless a second consumer is named).
 5. **Find the open questions.** Check each choice in the draft against the stop list. A conflict with a recorded decision is the most important one to catch: flag it with proposed resolutions (skill-loop D3). Log clear winners in `DECISIONS.md` after naming the alternatives ([`loop-plan/references/fork-checklist.md`](../loop-plan/references/fork-checklist.md)).
 6. **Ask, one at a time,** only what can't be derived and is on the stop list ([`agent-behavior` rule § When to ask](../../../.claude/rules/agent-behavior.md)), per [`references/asking.md`](references/asking.md). Update the brief and the ledger after each answer.
-7. **Check the claims.** XS: self-check, § XS lane. S / M: send every checkable claim the brief makes about the repo (§ Edges `Loop today`, absence claims, named paths, Foundation signals) to a read-only subagent that never saw the conversation; correct refuted claims and label unverifiable ones as assumptions ([`references/claim-check.md`](references/claim-check.md)). The drafting agent's own check is anchored on its reading; a fresh one is not (compound-engineering-adoption D4–D6). Reading the files yourself does not replace it. Skip only when the brief makes no checkable claim.
-8. **Size it:** XS / S / M from the edges touched plus the refactor a clean implementation needs (skill-loop D12). An XS call from step 2 that no longer holds writes `BRIEF.md` from the `brief` row and runs steps 4–7 in full. Larger than M is cut into laps (§ Conditions).
+7. **Check the claims.** XS: self-check, § XS lane. S / M: send every checkable claim the brief makes about the repo (§ Edges `Loop today`, absence claims, named paths, Foundation signals) to a read-only subagent that never saw the conversation; correct refuted claims and label unverifiable ones as assumptions ([`references/claim-check.md`](references/claim-check.md)). (compound-engineering-adoption D4–D6) Reading the files yourself does not replace it. Skip only when the brief makes no checkable claim.
+8. **Size it:** XS / S / M from the edges touched plus the refactor a clean implementation needs (skill-loop D12). XS that no longer holds: § XS lane. Larger than M is cut into laps (§ Conditions).
 9. **Ready check, restate, hand off.** Read the written brief and the lap's decisions once as a whole: complete, consistent, focused, usable by planning, alternatives named, reference parity ([`references/ready-check.md`](references/ready-check.md)). Fix in place what keeps settled intent, and ask only when a fix would choose behavior or scope. Post the restatement line (no wait). If the owner corrects it, update the brief, rerun the failed checks and restate. Then run [`loop-plan`](../loop-plan/SKILL.md).
 
 ## Conditions
@@ -57,7 +57,7 @@ The core path is the nine steps. A file in § Conditions is opened only when its
 
 ## XS lane
 
-At size XS the Stop 1 paperwork costs more than the change itself (xs-fast-lane D1). The one-piece, intake and ready checks still run, because they are what stop wrong work; only the ceremony shrinks.
+The one-piece, intake and ready checks still run at XS; only the ceremony shrinks (xs-fast-lane D1).
 
 - **Brief (step 4):** no `BRIEF.md`. The brief is the restatement line plus one `brief` row in the lap's `DECISIONS.md` ([`references/decisions-template.md`](references/decisions-template.md) § XS brief row): in scope, top non-goal, success check, owner test, the edge. Product choices still get their own rows (step 5).
 - **Claims (step 7):** no subagent. Open each path or behavior the row names and confirm it yourself; label what you couldn't confirm `Assumption — unverified:`.

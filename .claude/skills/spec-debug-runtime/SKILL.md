@@ -27,13 +27,13 @@ When this skill is done, the root cause is proven by evidence (not guessed), the
 
 ## Steps
 
-1. **Intake.** Restate the symptom, the environment and what "fixed" means ([`references/scientific-method.md`](references/scientific-method.md) § Intake, § Before the first hypothesis). Search [`references/patterns.md`](references/patterns.md) for the symptom class before forming hypotheses.
+1. **Intake** ([`references/scientific-method.md`](references/scientific-method.md) § Intake, § Before the first hypothesis). Search [`references/patterns.md`](references/patterns.md) for the symptom class before forming hypotheses.
 2. **Reconstruct the event chain** (user action → app behavior → API calls / side effects → failure point). For UI issues, analyze component nesting first.
 3. **Hypotheses:** two or three, each mapped to a link in the chain, each with a predicted observation and a falsification condition, at least one a configuration cause (env, RLS, keys, quotas, dev vs prod).
-4. **Instrument and narrow:** targeted logs and one unified ordered list of checks that halves the search space at each step. Each check states what success and failure mean (`debugging` rule § User Testing Instructions). Guardrails: [`references/scientific-method.md`](references/scientific-method.md).
-5. **Iterate on the evidence:** mark hypotheses supported, refuted or uncertain, and shrink the set. After a failed fix, switch to [`references/hypothesis-mode.md`](references/hypothesis-mode.md).
+4. **Instrument and narrow:** targeted logs and one unified ordered list of checks. Each check states what success and failure mean (`debugging` rule § User Testing Instructions). Guardrails: [`references/scientific-method.md`](references/scientific-method.md).
+5. **Iterate on the evidence.** After a failed fix, switch to [`references/hypothesis-mode.md`](references/hypothesis-mode.md).
 6. **Fix at the cause** with the reductive strategy (`debugging` rule). Never skip, disable or quarantine a test to get green.
-7. **Record:** a reusable bug class goes into `references/patterns.md` (shape and quality gate at its top) through [`meta-learn-lessons`](../meta-learn-lessons/SKILL.md), which asks the owner first (a protected file). Keep debugging logs until the owner says they can go.
+7. **Record:** a reusable bug class goes into `references/patterns.md` (shape and quality gate at its top) through [`meta-learn-lessons`](../meta-learn-lessons/SKILL.md), which asks the owner first (a protected file).
 
 ## Examples
 

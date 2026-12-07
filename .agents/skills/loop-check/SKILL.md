@@ -35,21 +35,16 @@ When this skill is done, the change has passed every check the repo can run, and
    - S: plus one read-only subagent per rule the diff touches, the plan-compliance subagent (phases against code, lap decisions folded into their homes), and the component lens on each UI component added or changed;
    - M: plus every rule plausibly relevant, and the parallel critique lenses on the implementation, reusing [`loop-plan/references/plan-review.md`](../loop-plan/references/plan-review.md) § Fan-out with the diff in place of the plan;
    - `gate`: as S, without the plan-compliance subagent (there is no plan).
-3. **Synthesize.** Deduplicate across rules, group by category, sort by severity and basis. A subagent that errored is reported as `not audited — rerun`, never silently dropped.
+3. **Synthesize** the findings ([`references/rule-audit.md`](references/rule-audit.md)).
 4. **Greenfield sweep** ([`references/greenfield-sweep.md`](references/greenfield-sweep.md)) over the whole branch, every round: residue from earlier rounds is fixed now, so the owner tests the clean version.
-5. **Fix.** In `impl`, `contract` Blockers and Warnings go back to [`loop-build`](../loop-build/SKILL.md), then re-check the affected rules. `drift` and `advisory` findings aren't fixed; they're listed in the summary, where the owner can promote one through a Change verdict. Never weaken a rule or a config to clear a finding (`architecture` rule § Changing architecture rules and configs).
+5. **Fix.** In `impl`, `contract` Blockers and Warnings go back to [`loop-build`](../loop-build/SKILL.md), then re-check the affected rules. `drift` and `advisory` findings aren't fixed; they're listed in the summary, where the owner can promote one through a Change verdict.
    **Gate mode** (an owner-direct review with no lap) ends in changes, not a report (review-ends-in-fixes D1):
-   - a finding with one obvious fix that fits XS ([`complexity-rubric.md`](../loop-plan/references/complexity-rubric.md)) is applied in the same turn, re-run through the tooling pass and listed; a protected file still asks first (`agent-behavior` rule § Protected Files), and app code follows the branch gate (`git-workflow` rule);
+   - a finding with one obvious fix that fits XS ([`complexity-rubric.md`](../loop-plan/references/complexity-rubric.md)) is applied in the same turn, re-run through the tooling pass and listed;
    - every other fixable finding becomes one backlog task in `src/config/app-tasks.json` (in a `loop-orchestrate` thread, report the rows to the orchestrator instead);
    - a finding that hits the stop list is asked with the question tool, one at a time (`agent-behavior` rule § How to ask).
 
    Gate mode then skips steps 6–7: it ends with the gate summary (§ Output), and the applied fixes stay uncommitted for the owner to keep or ship.
-6. **Hand-off checklist** before shipping:
-   - feature READMEs staged with feature code;
-   - `ARCHITECTURE.md` updated after structural changes;
-   - no leftover debug code (but debugging logs stay until the owner confirms they can go — `debugging` rule);
-   - no new deep docs without owner approval;
-   - every lap decision folded.
+6. **Hand-off:** no leftover debug code; debugging logs stay until the owner confirms they can go (`debugging` rule).
 7. **Write the check summary** and run [`loop-ship`](../loop-ship/SKILL.md).
 
 ## Examples

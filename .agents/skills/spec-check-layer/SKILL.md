@@ -15,7 +15,7 @@ description: >-
 
 When this skill is done, the request's assumption about the system is verified or corrected, and no workaround is built silently: either the structural path is planned, or the owner chose the workaround knowingly. The trigger and core reflex live in `.claude/rules/architecture.md` § Layer consistency (skill-loop D33, D56); this skill holds the rubric and the alert.
 
-The error it guards against is **local compliance without a layer check**: a request conflicts with a deeper layer (a physical or mathematical constraint, an existing abstraction or naming hierarchy, an architecture assumption) and the conflict is absorbed silently by a workaround. The workaround hides the mismatch and its cost compounds with everything built on top. Catch what the owner can't see, not trade-offs they already flagged.
+Catch what the owner can't see, not trade-offs they already flagged.
 
 ## Edges
 
@@ -30,7 +30,7 @@ The error it guards against is **local compliance without a layer check**: a req
 
 ## Steps
 
-1. **Verify the assumption:** trace the real behavior behind the request (the owner can't see the implementation). Do it unasked, on request-side cues before any code and mid-build when the diff takes a workaround shape.
+1. **Verify the assumption:** trace the real behavior behind the request.
 2. **Naming first:** a new or copied symbol follows `code-style` § Naming. No one-off skip.
 3. **Match the shapes** in [`references/workaround-shapes.md`](references/workaround-shapes.md) (request-side cues and implementation-side shapes).
 4. **Severity filter:** skip a genuinely one-off exception with no recurring cost. Otherwise go to step 5.

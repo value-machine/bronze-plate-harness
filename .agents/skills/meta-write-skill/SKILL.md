@@ -29,7 +29,7 @@ When this skill is done, the skill follows [`references/skill-template.md`](refe
 
 1. **Capture intent:** what the skill enables, when it triggers, its output, and whether to test. Check [`router/references/catalog.md`](../router/references/catalog.md) first and refine an existing skill instead of adding a near-duplicate.
 2. **Place it in a layer:** `router`, `loop-<verb>`, `spec-<verb>-<object>` (needs ≥ 2 loop callers, skill-loop D53) or `meta-<verb>-<object>`. Name by role per `code-style` rule § Naming.
-3. **Draft from the template** ([`references/skill-template.md`](references/skill-template.md)): description as the trigger, Edges with relative links, imperative steps with the reason, examples, output format, Not for. Detail goes to `references/`.
+3. **Draft from the template** ([`references/skill-template.md`](references/skill-template.md). Detail goes to `references/`.
 4. **Test and tune** when wanted: realistic prompts with and without the skill, then description queries (should-trigger vs near-miss). Procedure: [`references/authoring.md`](references/authoring.md) §§ 3–5.
 5. **Integrate:** catalog row, reciprocal Calls ⇄ Called by, `loop-map.md` or `tiebreaks.md` when routing changes, a rule pointer for a guard (skill-loop D56). Run `node scripts/sync-agent-config.mjs`, `pnpm validate:skills`, `pnpm validate:docs`, `pnpm validate:structure`.
 

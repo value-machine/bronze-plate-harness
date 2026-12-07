@@ -26,10 +26,9 @@ When this skill is done, another repo's agent can install the same idea in its o
 
 ## Steps
 
-1. **Confirm inputs** from the repo (never invent paths): slug, SSOT, why, what was wired, one example, audience. No SSOT yet → stop and say what must exist first. For a harness-change guide, also collect the harness lessons since the last guide: the `Lesson-scope: harness — <file § section>` lines in `documentation/DOC_DECISION_LOG.md` and in lesson commit bodies added since the last commit that touched the guide (`git log -1 --format=%H -- <guide>`, then `git log <that commit>..HEAD`; all history for a new guide). They are sources: open the files they name and port the substance, never paste the lines.
+1. **Confirm inputs** from the repo: slug, SSOT, why, what was wired, one example, audience. No SSOT yet → stop and say what must exist first. For a harness-change guide, also collect the harness lessons since the last guide: the `Lesson-scope: harness — <file § section>` lines in `documentation/DOC_DECISION_LOG.md` and in lesson commit bodies added since the last commit that touched the guide. They are sources: open the files they name and port the substance, never paste the lines.
 2. **Draft** at `documentation/handoffs/<SLUG>_ADOPTION_GUIDE.md` from the template: purpose block (the home repo named once), what it is / is not, illustrative wiring, portable substance, teaching example, adopt steps, checklist. For a harness change add the old → new name table.
-3. **Check voice:** the home repo name appears only in the purpose block; examples are marked illustrative (the template's § Rules for the writer).
-4. **Integrate minimally:** one line in the layers doc § Related (and a pointer in `AGENTS.md` only when the capability matters repo-wide); run `pnpm validate:docs`. No other skill has to run for a docs-only guide.
+3. **Integrate minimally:** one line in the layers doc § Related (and a pointer in `AGENTS.md` only when the capability matters repo-wide); run `pnpm validate:docs`. No other skill has to run for a docs-only guide.
 
 ## Examples
 

@@ -3,7 +3,7 @@
 ## Logs
 
 - Do not remove debugging logs until the user confirms they are no longer needed.
-- Logs must pass lint, and can be switched off in production (for example `if (import.meta.env.VITE_DEBUG_API) { console.log(...) }`).
+- Gate logs behind a flag so production can switch them off (for example `if (import.meta.env.VITE_DEBUG_API) { console.log(...) }`).
 
 ## Debugging Strategy
 
@@ -13,8 +13,6 @@
 
 - Default approach: Try to achieve the result by removing or simplifying existing code
 - Only add code when: Simplification failed OR user explicitly gave permission to add code
-- Prefer removing code over adding code
-- Applies to: Bug fixes, feature requests, refactoring, and performance improvements
 
 ### User Testing Instructions
 

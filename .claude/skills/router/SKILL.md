@@ -11,7 +11,7 @@ description: >-
 
 # router
 
-When this skill is done, the right loop stage is running, and the owner never had to name a skill. It holds no workflow of its own: the loop order lives in [`references/loop-map.md`](references/loop-map.md), and each stage lives in its own `loop-*` skill.
+When this skill is done, the right loop stage is running, and the owner never had to name a skill.
 
 ## Edges
 

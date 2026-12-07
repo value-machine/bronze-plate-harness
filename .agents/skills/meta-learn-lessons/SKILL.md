@@ -7,8 +7,7 @@ description: >-
   persisted, picks the cheapest home that holds each lesson (a check before prose, an always-on rule
   last) and commits it to the same PR. Use when loop-verdict gets
   Change or Drop, when the owner runs /learn or asks for a retrospective or to sharpen rules, or
-  after a multi-turn struggle is resolved. A manual /learn runs in the same turn, before any
-  commit, even beside red CI. Not for active debugging (use spec-debug-runtime) or a
+  after a multi-turn struggle is resolved. Not for active debugging (use spec-debug-runtime) or a
   harness-wide audit (use meta-audit-harness). Its refresh job re-checks saved lessons against the
   code when the owner asks to refresh or audit the lessons, or meta-audit-harness calls it.
 ---
@@ -30,12 +29,12 @@ When this skill is done, the mistake cannot silently repeat: the guidance that c
 
 ## Steps
 
-**Refresh instead?** When the owner asks to refresh or audit the saved lessons, or [`meta-audit-harness`](../meta-audit-harness/SKILL.md) calls for it, follow [`references/refresh.md`](references/refresh.md) instead of steps 1–7: list every saved lesson, check it against the current code, fix citations in unprotected homes, and bring every other change (protected files included) to the owner as one table (lesson-refresh-sizing D2–D4). Saved lessons that nobody re-reads go stale while still steering later laps.
+**Refresh instead?** When the owner asks to refresh or audit the saved lessons, or [`meta-audit-harness`](../meta-audit-harness/SKILL.md) calls for it, follow [`references/refresh.md`](references/refresh.md) instead of steps 1–7: list every saved lesson, check it against the current code, fix citations in unprotected homes, and bring every other change (protected files included) to the owner as one table (lesson-refresh-sizing D2–D4).
 
 1. **Run now when invoked by hand:** a manual `/learn` finishes in this turn and persists before any commit; proactive runs wait until the struggle is resolved.
-2. **Inspect** what happened (diff, log, CI, corrections) as 3–7 bullets: symptom → root cause → fix.
+2. **Inspect** what happened (diff, log, CI, corrections) ([`references/lesson-procedure.md`](references/lesson-procedure.md) § 1).
 3. **Reverse audit:** search rules and skills for lines that steered toward the mistake; classify misleading, overly broad, outdated, base knowledge or innocent.
-4. **Form the lesson** (trigger, constraint, domain) and apply the **blank-model test**: would a capable model with no repo rules already do this? Yes → no prose; list it under Omissions. The test gates prose only: a check may still hold the lesson.
+4. **Form the lesson** (trigger, constraint, domain) and apply the **blank-model test**: would a capable model with no repo rules already do this? (§ 2b).
 5. **Choose one home by the ladder** in [`references/lesson-procedure.md`](references/lesson-procedure.md) § 3 — first tier that holds wins: one way (backlog task) → tighten an existing check, proven to fail on the defect before the ask → area-scoped home → skill or reference → always-on rule. Tag the lesson `repo` or `harness`.
 6. **Apply** a minimal edit matching the file's style; removals and narrowing are shown to the owner first.
 7. **Report:** TL;DR, location, scope, removals with the owner's decision, omissions.

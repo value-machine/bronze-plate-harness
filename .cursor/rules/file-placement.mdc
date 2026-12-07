@@ -8,7 +8,7 @@ Every file and folder must be allowed by the whitelist in `projectStructure.conf
 ## Before creating a file
 
 1. Pick the location (architecture rule; the conventions below). When unsure, run `pnpm validate:structure`.
-2. If the location is not allowed, say so, suggest the correct one, and explain why. Do not edit `projectStructure.config.cjs` to accommodate it — that is a protected file, changed only for a legitimate new structure with user approval.
+2. If the location is not allowed, say so, suggest the correct one, and explain why. Never widen the whitelist to fit (`architecture` rule § Changing architecture rules and configs).
 3. Adding many files to one feature: also run `pnpm validate:feature-size` (waivers: `featureBudgets.config.cjs` with a required `reason`).
 
 ## Conventions the validator does not explain
@@ -28,7 +28,7 @@ Every file and folder must be allowed by the whitelist in `projectStructure.conf
 
 ## File moves and renames
 
-The agent does the move itself — don't hand it to the user just because an IDE can update imports (unless they ask to). Confirm the destination is allowed, move with `git mv` (keeps history; keep LF endings), update every reference (imports, barrels, lazy imports, registries, tests, config, docs), search for stale ones, and run the checks the move touches. Never leave a compatibility husk or stale filename to avoid a verified rename.
+The agent does the move itself — don't hand it to the user just because an IDE can update imports (unless they ask to). Move with `git mv` (keep LF endings) and never leave a compatibility husk or stale filename to avoid a verified rename.
 
 ## Tooling artifacts (build / deploy CLIs)
 
