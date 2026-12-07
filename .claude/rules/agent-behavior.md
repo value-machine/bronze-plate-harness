@@ -30,7 +30,7 @@ Everything else: decide, record the choice where it applies, and continue.
 - One question at a time, multiple choice, at most 4 options (the question tool's limit).
 - Put the recommended option first and label it — usually the one most consistent with the current codebase. Order the rest from lightest to strongest when they are implementation approaches.
 - Optional: offer a UX-impact research option when the user-facing consequences are unclear. If the owner picks it, research, explain, then ask the same question again.
-- **The owner decides in chat, by merging the PR, or on a test board (an orchestrator run, an away stretch, or a visual question), nothing else** (`.agents/skills/loop-orchestrate/references/test-board.md`). Never make a decision depend on them reading a PR body, a doc or a diff: put what they need into the chat message or the board card, as short as it can be. More text means less of it gets read (merge-is-pass D4, test-board D2).
+- **The owner decides in chat, by merging the PR, or on the test board, nothing else** (`.agents/skills/loop-orchestrate/references/test-board.md`). Never make a decision depend on them reading a PR body, a doc or a diff: put what they need into the chat message or the board card, as short as it can be. More text means less of it gets read (merge-is-pass D4, test-board D2).
 
 ### Turn ending
 
@@ -40,7 +40,7 @@ Order, when a turn owes the owner something:
 
 1. **Jobs** (only the owner can do them), as prose in chat:
    - Setup: the direct link and the value to enter (§ Handing an action to the owner).
-   - Test: numbered try-steps, each with what the owner should see; both outcomes (`.claude/rules/debugging.md` § User Testing Instructions). During a `loop-orchestrate` run or an away stretch with a test board, the steps live on the board card and chat carries only its link.
+   - Test: numbered try-steps, each with what the owner should see; both outcomes (`.claude/rules/debugging.md` § User Testing Instructions). Where artifacts exist, the steps and the verdict live on the test board card and chat carries one line with its link.
 2. **Decision**, last: one question-tool call (§ How to ask), each option saying what happens next.
 
 Away switch: when no other work remains, end with the test board link and its run summary line where artifacts exist; every parked question is a card there (`.agents/skills/loop-orchestrate/references/test-board.md`, afk-board D2–D3). Without artifacts, end with the question tool for the first parked item and name the rest in one line.

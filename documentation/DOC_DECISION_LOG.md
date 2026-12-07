@@ -7,6 +7,16 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## standing-board — claude/standing-test-board
+
+One standing test board per repo replaces per-run boards: cards and owner entries are records in the artifact's database, one writer per record, so every session can add its card; visual questions and the run summary live on it.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | One board | closed | One standing test board per repo, title `Test board · <repo>`, for every lap in any session; test steps never go to chat, chat gets one line per card; without artifacts the chat handoff stays | owner | Supersedes test-board D1 (orchestrator runs only) and afk-board D1 (away stretch board) |
+| D2 | Concurrency | closed | The artifact's `db`: `cards/<lap>` written only by the session that acts on its verdict (the lap, or the orchestrator for its threads), `entries/<id>` written by the page, `board/summary` by the finishing run; the page is published once and never again | owner + loop-plan | Supersedes test-board D4 and D7 (files `board.json` / `owner.json`). Verified against the `db` contract 0.2.103: 256 KiB per document, 25,000 documents, live `onSnapshot`. A db write wakes nobody, so the comment doorbell stays (test-board D10); it wakes every watching session, each acts only on its own cards' laps |
+| D3 | Visual questions on the db board | closed | The visual's HTML lives in its card (`visual`), shown in an `iframe srcdoc` with `sandbox="allow-scripts"`; the board injects `TBPick`, so the visual needs no file or network | loop-plan | Supersedes visual-question D1 (supporting file) and the separate `pick.js`. A sandboxed frame can't reach the board or `claude.use`, so the return path stays the board's postMessage handler |
+
 ## visual-question — claude/visual-question-cards
 
 Questions about look or layout are asked as visual question cards on the test board: a free-form visual page in an iframe, one fixed return path (`pick.js` → the board → `owner.json` + doorbell), choices validated against the card and the picked visual kept as the build target.
