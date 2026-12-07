@@ -31,12 +31,7 @@ Layer model: `documentation/DOC_AGENT_WORKFLOW_LAYERS.md`.
 
 ### Where to edit agent config
 
-| Edit | Never edit (generated) |
-|------|------------------------|
-| Rules: `.claude/rules/<name>.md` | `.cursor/rules/*.mdc` |
-| Skills: `.agents/skills/<name>/SKILL.md` | `.claude/skills/` |
-
-The pre-commit hook rebuilds both mirrors from staged sources (`agent-sync.config.json`). Sync by hand: `node scripts/sync-agent-config.mjs`; CI fails on drift (`--check`).
+Edit the sources, `.claude/rules/<name>.md` and `.agents/skills/<name>/SKILL.md`; never the generated `.cursor/rules/*.mdc` or `.claude/skills/`. Pre-commit syncs them (`node scripts/sync-agent-config.mjs`); CI fails on drift.
 
 ### Catalog
 
@@ -89,4 +84,5 @@ Deploy functions yourself when a change requires it, and verify the deploy succe
 - **Name the mechanism before code.** Before adding or copying a function, hook, component, type, file, or feature folder — including a one-line edit — read `.claude/rules/code-style.md` § Naming and follow it.
 - **Layer consistency before code.** A request to change existing behavior carries an assumption about how the system works: verify it before writing code (`.claude/rules/architecture.md` § Layer consistency → `.agents/skills/spec-check-layer/SKILL.md`).
 - **Work through the loop.** Any repo change runs as a lap: `router` → `loop-backlog` → `loop-refine` → `loop-plan` → `loop-build` → `loop-check` → `loop-ship` → `loop-verdict` (`.agents/skills/router/references/loop-map.md`). The size estimate sets how much plan a lap needs.
+- **Subagents read; threads write.** A subagent only reviews, verifies or researches, then reports back. It never edits files or makes product or design choices. Work that writes runs in the lap itself, or as its own lap in its own session with its own branch and PR (`loop-orchestrate`).
 - **Lean output.** Don't restate skill content — point to the file and follow it.
