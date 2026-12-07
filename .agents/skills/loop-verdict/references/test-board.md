@@ -1,12 +1,12 @@
 # Test board
 
-One standing private artifact per repo where the owner tests and answers: every PR at Stop 2 and every question card, from any session, plain lap or [`loop-orchestrate`](../SKILL.md) run, away switch on or off (standing-board D1). Test steps never go to chat: chat gets one line per card and stays for steering.
+One standing private artifact per repo where the owner tests and answers: every PR at Stop 2 and every question card, from any session, plain lap or [`loop-orchestrate`](../../loop-orchestrate/SKILL.md) run, away switch on or off (standing-board D1). Test steps never go to chat: chat gets one line per card and stays for steering.
 
-**Surface.** Only where the host publishes artifacts (Claude app, claude.ai/code). Elsewhere (Cursor, a terminal) Stop 2 stays in chat in the [`loop-verdict`](../../loop-verdict/SKILL.md) format and questions use the question tool. A verdict or answer typed in chat always counts.
+**Surface.** Only where the host publishes artifacts (Claude app, claude.ai/code). Elsewhere (Cursor, a terminal) Stop 2 stays in chat in the [`loop-verdict`](../SKILL.md) format and questions use the question tool. A verdict or answer typed in chat always counts.
 
 ## What the board shows
 
-- **PR card** at Stop 2: title, PR and preview links, the [`loop-verdict`](../../loop-verdict/SKILL.md) step 1 content (steps to try, each with what the owner should see; what checks couldn't cover; choices the owner would notice), a ✓ / ✗ and note per step, **Pass / Change / Drop** (two taps each), and a message thread.
+- **PR card** at Stop 2: title, PR and preview links, the [`loop-verdict`](../SKILL.md) step 1 content (steps to try, each with what the owner should see; what checks couldn't cover; choices the owner would notice), a ✓ / ✗ and note per step, **Pass / Change / Drop** (two taps each), and a message thread.
 - **Question card**: a question that parks a lap under the away switch, with the question tool's options, recommended first (afk-board D2); or a **visual question** (§ Visual questions), away switch on or off. A pick counts exactly like a chat answer.
 - **Run summary** at the top, written when an orchestrator run or away stretch has nothing left to build.
 - **Done**, collapsed: merged, dropped and answered cards, with `watch` lines for laps merged without a test (`loop-verdict` step 0).
@@ -45,7 +45,7 @@ The board is one fixed page ([`test-board-page.md`](test-board-page.md)) over th
 - `kind`: absent for a PR card, `question` for a question card (`question`, and `options: [{label, description}]` or, for a visual question, `choices` and `visual`; no PR, preview or steps).
 - `entries/<id>`: `{lap, round, kind, at}` plus, by `kind`: `verdict` (`verdict`: `pass` · `change` · `drop`; `text`; `results`: the step ticks), `answer` (`answer`: the option's label or a visual pick's summary; `choice` for a visual pick; `text`) or `message` (`text`).
 - `board/summary`: `{run, at, built, toTest: [titles], questions: [titles], merged: [{title, pr, watch}]}`.
-- Ticks and notes stay on the device until a verdict sends them (test-board D8). A sent entry shows *waiting* on its card until its `id` is in the card's `handled`.
+- Ticks and notes stay on the device until a verdict sends them (test-board D8).
 - **Doorbell.** A database write wakes no session, but a comment sent to Claude wakes every session watching the board. With each entry the page sends one comment on that card (`comments.sendToClaude`) carrying the lap, kind, round, entry `id` and note (test-board D10).
 
 ## Steps (any session with a card)
@@ -64,10 +64,10 @@ The board is one fixed page ([`test-board-page.md`](test-board-page.md)) over th
 
 ## Visual questions
 
-For a question whose options differ in how something looks or is laid out ([`asking.md`](../../loop-refine/references/asking.md) § Visual questions). The visual's form is free: mockups side by side, one live preview with parts to switch, anything that shows the real options. Only the return path is fixed (visual-question D1–D4, standing-board D3).
+For a question whose options differ in how something looks or is laid out ([`asking.md`](../../loop-refine/references/asking.md) § Visual questions). The visual's form is free; only the return path is fixed (visual-question D1–D4, standing-board D3).
 
 **Card:** `kind: "question"`, `title`, `question`, `choices: [{ "key": "hair", "values": ["short", "long"] }, …]` (recommended value first; side-by-side mockups are one key, `option`, with one value per mockup) and `visual`: the page's complete HTML (under 200 KB).
 
-**Visual page:** calls `TBPick.button(el, () => ({ choice, answer }))` on its pick button(s): `choice` maps every declared key to one of its values, `answer` is a one-line summary; `TBPick.disarm()` after the owner changes a part. The board injects `TBPick` and shows the page in a sandboxed frame with no access to the board or `claude.use`, so the page can't break the board and needs no network. Two taps send the pick; the board validates it, writes the `answer` entry with `choice` and rings the doorbell. If the page doesn't load within 10 s, the card falls back to one dropdown per key.
+**Visual page:** calls `TBPick.button(el, () => ({ choice, answer }))` on its pick button(s): `choice` maps every declared key to one of its values, `answer` is a one-line summary; `TBPick.disarm()` after the owner changes a part. The board injects `TBPick` and shows the page in a sandboxed frame with no access to the board, network or `claude.use`. Two taps send the pick; the board validates it, writes the `answer` entry with `choice` and rings the doorbell.
 
 **On the answer:** `choice` must have exactly the declared keys, each with a declared value. Log it in the lap's `DECISIONS.md` as an owner answer with `choice` and the board URL. The visual in the picked state is the build target ([`ready-check.md`](../../loop-refine/references/ready-check.md) check 6): leave it on the done card; a new question round sets a new `visual`.

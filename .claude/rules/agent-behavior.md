@@ -28,9 +28,9 @@ Everything else: decide, record the choice where it applies, and continue.
 
 - **Use the question tool** for every owner decision (`AskUserQuestion` in Claude Code, `AskQuestion` in Cursor): the owner answers with one tap, also on a phone. Plain-text questions only where the tool isn't available. Grounding stays in the chat message; the tool's fields take plain text, no markdown (format: `.agents/skills/loop-refine/references/asking.md`) (merge-is-pass D5).
 - One question at a time, multiple choice, at most 4 options (the question tool's limit).
-- Put the recommended option first and label it — usually the one most consistent with the current codebase. Order the rest from lightest to strongest when they are implementation approaches.
+- Put the recommended option first and label it. Order the rest from lightest to strongest when they are implementation approaches.
 - Optional: offer a UX-impact research option when the user-facing consequences are unclear. If the owner picks it, research, explain, then ask the same question again.
-- **The owner decides in chat, by merging the PR, or on the test board, nothing else** (`.agents/skills/loop-orchestrate/references/test-board.md`). Never make a decision depend on them reading a PR body, a doc or a diff: put what they need into the chat message or the board card, as short as it can be. More text means less of it gets read (merge-is-pass D4, test-board D2).
+- **The owner decides in chat, by merging the PR, or on the test board, nothing else** (`.agents/skills/loop-verdict/references/test-board.md`). Never make a decision depend on them reading a PR body, a doc or a diff: put what they need into the chat message or the board card, as short as it can be. More text means less of it gets read (merge-is-pass D4, test-board D2).
 
 ### Turn ending
 
@@ -43,7 +43,7 @@ Order, when a turn owes the owner something:
    - Test: numbered try-steps, each with what the owner should see; both outcomes (`.claude/rules/debugging.md` § User Testing Instructions). Where artifacts exist, the steps and the verdict live on the test board card and chat carries one line with its link.
 2. **Decision**, last: one question-tool call (§ How to ask), each option saying what happens next.
 
-Away switch: when no other work remains, end with the test board link and its run summary line where artifacts exist; every parked question is a card there (`.agents/skills/loop-orchestrate/references/test-board.md`, afk-board D2–D3). Without artifacts, end with the question tool for the first parked item and name the rest in one line.
+Away switch: when no other work remains, end with the test board link and its run summary line where artifacts exist; every parked question is a card there (`.agents/skills/loop-verdict/references/test-board.md`, afk-board D2–D3). Without artifacts, end with the question tool for the first parked item and name the rest in one line.
 
 ### Handing an action to the owner
 
@@ -88,4 +88,3 @@ When `.claude/rules/code-style.md` § Naming requires a rename or extraction, up
 
 3. **Never assume consent**, for any protected file: not when the fix seems obvious, and not inside the autonomous loop stages.
 
-4. **Examples:** a stray `temp-file.json` → ask "add to `.gitignore` or update `projectStructure.config.cjs`?"; lint or architecture check fails → ask "update `eslint.config.js` / the baseline, or fix the code?"
