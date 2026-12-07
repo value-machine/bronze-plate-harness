@@ -12,7 +12,7 @@ description: >-
 
 # loop-build
 
-When this skill is done, every planned phase is executed and gated, the acceptance test passes, and the decisions the lap made live where later laps will find them. Its job is to follow the plan faithfully and notice when reality leaves it.
+When this skill is done, every planned phase is executed and gated, the acceptance test passes, and the decisions the lap made live where later laps will find them.
 
 ## Edges
 
@@ -27,13 +27,13 @@ When this skill is done, every planned phase is executed and gated, the acceptan
 
 ## Steps
 
-1. **Load.** Read the plan and the lap ledger. Open rows: resolve per the stop list, or note them if they can't block. Confirm the branch is the lap branch (`git-workflow` rule § Mode-aware branch gate). Protected files in the plan (`.claude/rules/**`, `.agents/skills/**`, `.husky/**`, configs) need owner consent per [`agent-behavior` rule § Protected Files](../../../.claude/rules/agent-behavior.md) (one yes/no in chat; a Pass or a merge never approves one, merge-is-pass D3), except a naming-rename update (§ Protected Files exception).
+1. **Load.** Read the plan and the lap ledger. Open rows: resolve per the stop list, or note them if they can't block. Confirm the branch is the lap branch (`git-workflow` rule § Mode-aware branch gate). Protected files in the plan (`.claude/rules/**`, `.agents/skills/**`, `.husky/**`, configs) need owner consent per [`agent-behavior` rule § Protected Files](../../../.claude/rules/agent-behavior.md).
 2. **Per phase, in order:**
-   1. Execute the steps in the layer and folder the plan names (`architecture` rule). New or copied identifiers follow `.claude/rules/code-style.md` § Naming.
+   1. Execute the steps in the layer and folder the plan names (`architecture` rule).
    2. Run the phase gate: the tooling gate list items the gate cites ([`loop-check/references/rule-audit.md`](../loop-check/references/rule-audit.md) § Tooling pass), plus the browser check for UI phases (browser MCP when available), migrations or RLS checks, or Edge Function invocations, as the plan says. Fix until green.
    3. Update the plan: phase status `Done`, **Notes during development** (debt signals per [`loop-plan/references/debt-signals.md`](../loop-plan/references/debt-signals.md) — `loop-ship` turns the ones outside the lap into `Foundation:` tasks — obstacles, gaps, and **mistake signals** — user corrections, reverts, repeat failures), **Decisions made** (impl-time choices).
 3. **Stay inside the brief.** Before touching a file outside the brief's edges, stop: that's an overrun (skill-loop D51). Either it's absorbed (add the edge and say so in the Stop 2 summary, if it's small and within the size) or it's cut into a backlog task. Only a size change goes to the owner.
-4. **Unplanned obstacles.** Note them. Take the structural fix around one when it fits the lap; only a structural fix that would push the lap above size M is a stop-list item (patch on top, debt-triggers D4). Otherwise decide, record it in **Decisions made**, and continue.
+4. **Unplanned obstacles.** Note them. A structural fix too big for the lap is the stop list's patch on top; otherwise decide, record it in **Decisions made**, and continue.
 5. **Staged-test infrastructure.** When adding or renaming `scripts/*staged*`, `scripts/*validator*`, `scripts/change-classify.cjs` or `scripts/test-staged.cjs`, update `TEST_INFRA_EXACT` / `TEST_INFRA_PREFIXES` in the same lap and run `pnpm test:classify`.
 6. **Fold decisions into their homes (skill-loop D48).** For each Closed lap decision that governs future work, write one line into the feature `README.md` it concerns, or into the vision or a rule. Cite the decision, not the lap: `- <decision> (owner, v<version>)`. Update `ARCHITECTURE.md` after structural changes.
 7. **Finish.** The acceptance test passes and every phase is `Done`. Hand to [`loop-check`](../loop-check/SKILL.md).

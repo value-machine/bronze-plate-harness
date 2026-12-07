@@ -38,7 +38,7 @@ Plans (`documentation/jobs/**/DEVELOPMENT_PLAN.md`) and rules (`.claude/rules/**
 ## Branch invariants
 
 - **A/B:** `main` is always an ancestor of `develop`, and work lands on `develop` only. Invariants and forbidden moves: `.agents/skills/loop-ship/references/modes-ab.md` § Branch invariants (A/B).
-- **C:** follows Claude Code's documented defaults (worktree sessions, PR monitor, opt-in squash auto-merge: https://code.claude.com/docs/en/desktop). Parallel worktree sessions are expected — each works on its own branch. The `main` ruleset and CI are the guard; release-please owns versions.
+- **C:** parallel worktree sessions are expected, one branch each.
 - **Rulesets, not classic branch protection:** classic `gh api .../branches/main/protection` may return `404` — that is **not** evidence `main` is unprotected. Use `gh api repos/OWNER/REPO/rules/branches/main` (and `.../develop` for A/B). Expectations: § Mode behavior table → **`main` ruleset**, **`develop` ruleset**.
 
 ### Exceptions
@@ -61,7 +61,7 @@ Only when ALL of the following are true:
 2. User confirms with "yes, proceed on main"
 3. User acknowledges the risk
 
-Then the agent prepares the change on a branch and hands the user the exact commands; **the user** commits and pushes on `main` themselves. Agents never write to `main` — the main write guard hook blocks it.
+Then the agent prepares the change on a branch and hands the user the exact commands; **the user** commits and pushes on `main` themselves.
 
 ## Pull requests
 
@@ -74,15 +74,10 @@ Where PRs go: § Mode behavior table → **how work lands** (C: `main`, the Clau
 
 ## Promote to production
 
-Under C, production = the user merging the PR (§ Mode behavior table → **production**); never dispatch promote.
-
 **A/B only.** Trigger phrases ("promote to production", "land on main", "PR develop to main", "merge develop to main", "release to production") and the procedure: `.agents/skills/loop-ship/references/modes-ab.md` § Promote triggers. Never open a `develop` → `main` PR.
 
 ## Commit and Push Workflow
 
 **Skill:** `.agents/skills/loop-ship/SKILL.md` (commit, push, PR, CI) — the owner's verdict is `.agents/skills/loop-verdict/SKILL.md`. Timing, landing, and CI follow-up per § Mode behavior table → **commit timing**, **how work lands**, **CI watcher**, **Stop 2 surface**.
 
-1. One lap = one branch (worktree under Model C). Every commit on it belongs to the lap.
-2. **Commit:** once `loop-check` passes — cleanup, version/changelog per **version source** (A/B: `loop-ship/references/commit-standards.md`), a conventional `type: Subject` title with a detailed body.
-3. **Push + land:** clean tree, existing commits only; push per **how work lands**; drive CI to green per **CI watcher**.
-4. **Production** only after the owner's Pass at Stop 2, or on green CI for a lap with no owner test (**production** row). Agents never write to `main` directly.
+One lap = one branch (worktree under Model C); every commit on it belongs to the lap.
