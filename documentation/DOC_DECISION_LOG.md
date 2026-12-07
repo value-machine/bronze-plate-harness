@@ -7,6 +7,28 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## standing-board — claude/standing-test-board
+
+One standing test board per repo replaces per-run boards: cards and owner entries are records in the artifact's database, one writer per record, so every session can add its card; visual questions and the run summary live on it.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | One board | closed | One standing test board per repo, title `Test board · <repo>`, for every lap in any session; test steps never go to chat, chat gets one line per card; without artifacts the chat handoff stays | owner | Supersedes test-board D1 (orchestrator runs only) and afk-board D1 (away stretch board) |
+| D2 | Concurrency | closed | The artifact's `db`: `cards/<lap>` written only by the session that acts on its verdict (the lap, or the orchestrator for its threads), `entries/<id>` written by the page, `board/summary` by the finishing run; the page is published once and never again | owner + loop-plan | Supersedes test-board D4 and D7 (files `board.json` / `owner.json`). Verified against the `db` contract 0.2.103: 256 KiB per document, 25,000 documents, live `onSnapshot`. A db write wakes nobody, so the comment doorbell stays (test-board D10); it wakes every watching session, each acts only on its own cards' laps |
+| D3 | Visual questions on the db board | closed | The visual's HTML lives in its card (`visual`), shown in an `iframe srcdoc` with `sandbox="allow-scripts"`; the board injects `TBPick`, so the visual needs no file or network | loop-plan | Supersedes visual-question D1 (supporting file) and the separate `pick.js`. A sandboxed frame can't reach the board or `claude.use`, so the return path stays the board's postMessage handler |
+
+## visual-question — claude/visual-question-cards
+
+Questions about look or layout are asked as visual question cards on the test board: a free-form visual page in an iframe, one fixed return path (`pick.js` → the board → `owner.json` + doorbell), choices validated against the card and the picked visual kept as the build target.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Where the visual lives | closed | A supporting page `visuals/<lap>-<round>.html` in the board artifact, shown in an iframe on the card; the board only accepts that path pattern | loop-plan | Board data stays text; the free-form visual can't break the board's markup. Rejected: visual HTML inside `board.json` (markup from data), a separate artifact per question (a second watch and a second doorbell path) |
+| D2 | Who saves the pick | closed | The board page: the visual posts `{tb:1, type:"pick", choice, answer}` to its parent, and the board reuses its own `sendPending` (ifMatch, conflict retry) and `ring` | loop-plan | The board's save and doorbell are proven in the live smoke test (test-board D10); whether a supporting page gets `window.claude` in the viewer is unverified, so the visual never depends on it. Rejected: each visual calling `claude.use("artifact")` itself |
+| D3 | The fixed contract | closed | `pick.js` (one copy at the artifact root): `TBPick.button(el, get)` with two taps, `TBPick.disarm()`, auto-size and a ready signal; card declares `choices: [{key, values}]`, recommended value first; side-by-side mockups use one key | owner brief | Free visual form, tight return path (owner). 10 s without the ready signal → one dropdown per key, so a blocked iframe still gets an answer |
+| D4 | When to use it | closed | Options differing in look or layout, or the vision says the owner prefers visuals; away switch on or off; text options where artifacts aren't available | owner brief | `asking.md` § Visual questions |
+| D5 | Rule wording | closed | `agent-behavior` § How to ask: the owner decides on a test board in "an orchestrator run, an away stretch, or a visual question" | owner | Consent relayed by the orchestrator; one parenthetical, no added lines |
+
 ## check-ship-board — chore/check-ship-board
 
 | id | topic | status | choice | source | notes |

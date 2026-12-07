@@ -1,6 +1,6 @@
 # Test board page
 
-The page [`test-board.md`](test-board.md) § Orchestrator steps 1 publishes. Open this file only to copy the HTML below into `<scratchpad>/test-board/index.html`; a shell copy keeps it out of context (`awk '/^```html/{f=1;next}/^```$/{f=0}f' <this file> > index.html`). Copy as-is; the page fills itself from the two JSON files.
+The page [`test-board.md`](test-board.md) § Steps 1 publishes once. Open this file only to copy the page below into `<scratchpad>/test-board/index.html`; a shell copy keeps it out of context (`awk '/^```html/{f=1;next}/^```$/{f=0}f' <this file> > index.html`). Copy as-is; the page fills itself from the database and carries the `TBPick` script it injects into visual questions.
 
 ```html
 <title>Test board</title>
@@ -27,6 +27,8 @@ textarea,input{font:inherit;width:100%;box-sizing:border-box;border:1px solid va
 .msgs p{margin:6px 0}.msgs b{font-weight:600}
 details{margin-top:24px}
 .banner{background:var(--chip);border-radius:8px;padding:8px 12px;margin:12px 0}
+.visual{display:block;width:100%;height:480px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:8px 0}
+select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
 </style>
 <main>
   <h1>Test board</h1>
@@ -36,47 +38,76 @@ details{margin-top:24px}
   <div id="cards"></div>
   <details id="done"><summary>Done</summary><ul id="doneList"></ul></details>
 </main>
+<script type="text/plain" id="pick">
+// TBPick: injected into every visual question page. The page calls
+// TBPick.button(el, () => ({ choice: { key: "value", ... }, answer: "one-line summary" })); first tap arms, second sends.
+(() => {
+  const up = (m) => parent.postMessage(Object.assign({ tb: 1 }, m), "*");
+  const size = () => up({ type: "size", h: Math.ceil(document.body.getBoundingClientRect().height) });
+  const all = [];
+  let armed = null, sent = false;
+  const show = (b, state, text) => { b.el.dataset.state = state; b.el.textContent = text || b.label; };
+  const reset = () => { armed = null; all.forEach((b) => { b.el.disabled = false; show(b, ""); }); };
+  addEventListener("message", (e) => {
+    const m = e.data;
+    if (e.source !== parent || !m || m.tb !== 1) return;
+    if (m.type === "sent") { sent = true; if (armed) show(armed, "sent", "Sent"); }
+    if (m.type === "error") reset();
+  });
+  addEventListener("load", () => { up({ type: "ready" }); size(); new ResizeObserver(size).observe(document.body); });
+  window.TBPick = {
+    button(el, get) {
+      const b = { el, label: el.textContent };
+      all.push(b);
+      el.addEventListener("click", () => {
+        if (sent) return;
+        if (armed !== b) { reset(); armed = b; show(b, "armed", "Tap again to send"); return; }
+        all.forEach((x) => (x.el.disabled = true));
+        show(b, "sending", "Sending…");
+        up(Object.assign({ type: "pick" }, get()));
+      });
+    },
+    disarm: () => { if (!sent) reset(); },
+  };
+})();
+</script>
 <script>
 (() => {
-  let board = null, owner = { entries: [] }, ownerSha = null, api, saving = false, comments = null;
-  const armed = {};
+  let db = null, comments = null, cards = [], entries = [], summary = null, loaded = false, saving = false;
+  const armed = {}, visuals = {};
   const $ = (id) => document.getElementById(id);
   const el = (tag, props = {}, kids = []) => { const n = Object.assign(document.createElement(tag), props); kids.forEach((k) => n.append(k)); return n; };
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
   const PENDING = "tb-pending";
   const tickKey = (c) => "tb-ticks:" + c.lap + "#" + c.round;
   const banner = (t) => $("banner").replaceChildren(t ? el("div", { className: "banner", textContent: t }) : "");
-  const sha = async (text) => { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""); };
-  async function loadJson(name) { const r = await fetch(name + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error(name); const text = await r.text(); return { data: JSON.parse(text), hash: await sha(text) }; }
+  const chatHint = (p) => "Type it in chat instead (for example: pass " + p.lap + ").";
 
-  async function sendPending() {
+  async function sendPending(retried) {
     if (saving) return;
-    const pending = store.get(PENDING, []).filter((p) => !owner.entries.some((e) => e.id === p.id));
+    const known = new Set(entries.map((e) => e.id));
+    const pending = store.get(PENDING, []).filter((p) => !known.has(p.id));
     store.set(PENDING, pending);
     if (!pending.length) return;
-    if (api === undefined) { banner("Connecting… your answer is kept and sent in a moment."); return; }
-    if (api === null) { banner("Saving isn't available in this view. Open the board in the Claude app, or type your verdict in chat (for example: pass " + pending[0].lap + ")."); return; }
+    if (!db) { banner(loaded ? "Saving isn't available in this view. " + chatHint(pending[0]) : "Connecting… your answer is kept and sent in a moment."); return; }
     saving = true; render();
-    const text = JSON.stringify({ entries: owner.entries.concat(pending) }, null, 2);
     try {
-      const res = await api.publish({ "owner.json": { content: text, contentType: "application/json", ifMatch: ownerSha } });
-      owner = JSON.parse(text); ownerSha = (res.shas && res.shas["owner.json"]) || (await sha(text));
-      store.set(PENDING, []); banner("Sent. The orchestrator picks it up on its next turn.");
+      for (const p of pending) await db.collection("entries").doc(p.id).set(p);
+      store.set(PENDING, store.get(PENDING, []).filter((p) => !pending.some((q) => q.id === p.id)));
+      banner("Sent. The agent picks it up on its next turn.");
     } catch (e) {
       const code = e && e.code;
-      if (code === "conflict") { banner("The board changed. Sending again…"); try { const o = await loadJson("owner.json"); owner = o.data; ownerSha = o.hash; } catch {} saving = false; setTimeout(sendPending, 800); return; }
-      if (code === "rate_limited") banner("Sending too often. It goes out on your next action.");
-      else if (code === "upstream_error") { saving = false; setTimeout(sendPending, 1500 + Math.random() * 1000); return; }
-      else { api = null; banner("Saving isn't available in this view. Type your verdict in chat (for example: pass " + pending[0].lap + ")."); }
+      if (code === "unavailable" && !retried) { saving = false; setTimeout(() => sendPending(true), 1500 + Math.random() * 1000); return; }
+      banner(code === "quota_exceeded" ? "The board is full. " + chatHint(pending[0]) : "Couldn't send. " + chatHint(pending[0]));
     }
     saving = false; render();
   }
 
   function ring(entry, sec) {
     if (!comments) return;
-    const what = entry.kind === "verdict" ? entry.verdict.toUpperCase() + " on " : entry.kind === "answer" ? "ANSWER (" + entry.answer + ") on " : "Message about ";
-    const card = (board.cards || []).find((c) => c.lap === entry.lap) || {};
-    const text = "Test board · " + what + (card.title || entry.lap) + " (round " + entry.round + ", id " + entry.id + ")" + (entry.text ? ": " + entry.text : "");
+    const what = entry.kind === "verdict" ? entry.verdict.toUpperCase() : entry.kind === "answer" ? "ANSWER (" + entry.answer + (entry.choice ? " " + JSON.stringify(entry.choice) : "") + ")" : "MESSAGE";
+    const card = cards.find((c) => c.lap === entry.lap) || {};
+    const text = "Test board · " + what + " · lap " + entry.lap + " · " + (card.title || "") + " (round " + entry.round + ", id " + entry.id + ")" + (entry.text ? ": " + entry.text : "");
     comments.anchorFor(sec).then((anchor) => comments.sendToClaude({ anchor, text })).catch(() => {});
   }
   function queue(entry, sec) { const e = Object.assign({ id: "e-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6), at: new Date().toISOString() }, entry); const p = store.get(PENDING, []); p.push(e); store.set(PENDING, p); ring(e, sec); sendPending(); }
@@ -101,60 +132,110 @@ details{margin-top:24px}
     return el("div", { className: "row" }, (card.options || []).map((o, i) => el("button", { className: i === 0 ? "primary" : "", disabled: saving, title: o.description || "", textContent: armed[k] === o.label ? "Tap again: " + o.label : o.label, onclick: () => { if (armed[k] === o.label) { armed[k] = null; queue({ lap: card.lap, round: card.round, kind: "answer", answer: o.label, text: noteBox.value.trim() }, sec); } else { armed[k] = o.label; render(); } } })));
   }
 
+  const validChoice = (card, ch) => !!ch && typeof ch === "object" && Object.keys(ch).length === (card.choices || []).length && (card.choices || []).every((c) => (c.values || []).includes(ch[c.key]));
+  function pick(card, choice, answer, noteBox, sec) {
+    if (!validChoice(card, choice)) return "That pick doesn't match this question's choices. Send a message on the card instead.";
+    queue({ lap: card.lap, round: card.round, kind: "answer", answer: String(answer || Object.values(choice).join(", ")).slice(0, 200), choice, text: noteBox.value.trim() }, sec);
+    return "";
+  }
+  function fallbackRow(card, noteBox, sec) {
+    const k = card.lap + "#" + card.round + "#fallback";
+    const sels = (card.choices || []).map((c) => el("select", { ariaLabel: c.key }, (c.values || []).map((v) => el("option", { value: v, textContent: c.key + ": " + v }))));
+    const send = el("button", { className: "primary", textContent: "Send pick", onclick: () => { if (!armed[k]) { armed[k] = 1; send.textContent = "Tap again to send"; return; } armed[k] = 0; const choice = {}; (card.choices || []).forEach((c, i) => (choice[c.key] = sels[i].value)); const err = pick(card, choice, "", noteBox, sec); if (err) banner(err); } });
+    return el("div", {}, [el("p", { className: "muted", textContent: "The visual didn't load here. Pick by name:" }), el("div", { className: "row" }, [...sels, send])]);
+  }
+  function visualCard(card) {
+    const key = card.lap + "#" + card.round;
+    if (visuals[key]) { visuals[key].card = card; return visuals[key]; }
+    const sec = el("section", { className: "card" }), head = el("div"), tail = el("div"), noteBox = el("textarea", { rows: 2, placeholder: "Note (optional)" });
+    const frame = el("iframe", { className: "visual", title: card.title });
+    frame.setAttribute("sandbox", "allow-scripts");
+    const inject = "<script>" + $("pick").textContent + "<\/script>";
+    const html = String(card.visual || "");
+    frame.srcdoc = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + inject) : inject + html;
+    const fallback = el("div", { hidden: true });
+    const v = { sec, head, tail, frame, fallback, noteBox, card, ready: false };
+    setTimeout(() => { if (!v.ready) { frame.hidden = true; fallback.replaceChildren(fallbackRow(v.card, noteBox, sec)); fallback.hidden = false; } }, 10000);
+    sec.append(head, frame, fallback, noteBox, tail);
+    return (visuals[key] = v);
+  }
+  addEventListener("message", (e) => {
+    const v = Object.values(visuals).find((x) => x.frame.contentWindow === e.source);
+    const m = e.data;
+    if (!v || !m || m.tb !== 1) return;
+    if (m.type === "ready") v.ready = true;
+    else if (m.type === "size") v.frame.style.height = Math.min(Math.max(Number(m.h) || 0, 200), 1600) + "px";
+    else if (m.type === "pick") { const err = pick(v.card, m.choice, m.answer, v.noteBox, v.sec); e.source.postMessage(err ? { tb: 1, type: "error" } : { tb: 1, type: "sent" }, "*"); if (err) banner(err); }
+  });
+
   function cardNode(card) {
-    const handled = new Set(board.handled || []);
-    const mine = owner.entries.concat(store.get(PENDING, [])).filter((e) => e.lap === card.lap);
+    const handled = new Set(card.handled || []);
+    const mine = entries.concat(store.get(PENDING, [])).filter((e, i, a) => e.lap === card.lap && a.findIndex((x) => x.id === e.id) === i);
     const waiting = mine.some((e) => !handled.has(e.id) && (e.kind === "message" || e.round === card.round));
     const isQuestion = card.kind === "question";
-    const label = waiting ? "Waiting for the orchestrator" : isQuestion ? "Needs your answer" : { ready: "Ready to test", changing: "Change in progress", merging: "Merging" }[card.state] || card.state;
-    const sec = el("section", { className: "card" });
+    const label = waiting ? "Waiting for the agent" : isQuestion ? "Needs your answer" : { ready: "Ready to test", changing: "Change in progress", merging: "Merging" }[card.state] || card.state;
+    const v = isQuestion && card.visual ? visualCard(card) : null;
+    const sec = v ? v.sec : el("section", { className: "card" });
+    const open = card.state === "ready" && !waiting;
     const kids = [el("div", { className: "row" }, [el("h2", { textContent: card.title }), el("span", { className: "chip", textContent: label })])];
     if (isQuestion) {
       kids.push(el("p", { textContent: card.question }));
-      if (card.state === "ready" && !waiting) {
+      if (v) v.frame.style.display = v.noteBox.style.display = v.fallback.style.display = open ? "" : "none";
+      else if (open) {
         kids.push(el("ul", {}, (card.options || []).map((o) => el("li", {}, [el("b", { textContent: o.label }), o.description ? " — " + o.description : ""]))));
         const noteBox = el("textarea", { rows: 2, placeholder: "Note (optional)" });
         kids.push(noteBox, answerRow(card, noteBox, sec));
       }
-    } else kids.push(el("div", { className: "row" }, [el("a", { href: card.preview, target: "_blank", rel: "noopener", textContent: "Open preview" }), el("a", { href: card.pr, target: "_blank", rel: "noopener", textContent: "PR" })]));
-    if (!isQuestion && card.state === "ready" && !waiting) {
-      const ticks = store.get(tickKey(card), []);
-      kids.push(el("ol", {}, card.steps.map((_, i) => stepItem(card, i, ticks))));
-      if (card.uncovered) kids.push(el("p", { className: "muted", textContent: "Checks couldn't cover: " + card.uncovered }));
-      if (card.picked) kids.push(el("p", { className: "muted", textContent: "I picked: " + card.picked }));
-      const noteBox = el("textarea", { rows: 2, placeholder: "What should change? (needed for Change or Drop)" });
-      kids.push(noteBox, verdictRow(card, ticks, noteBox, sec));
+    } else {
+      const link = (href, text) => /^https:\/\//.test(href || "") ? el("a", { href, target: "_blank", rel: "noopener", textContent: text }) : "";
+      kids.push(el("div", { className: "row" }, [link(card.preview, "Open preview"), link(card.pr, "PR")]));
+      if (open) {
+        const ticks = store.get(tickKey(card), []);
+        kids.push(el("ol", {}, (card.steps || []).map((_, i) => stepItem(card, i, ticks))));
+        if (card.uncovered) kids.push(el("p", { className: "muted", textContent: "Checks couldn't cover: " + card.uncovered }));
+        if (card.picked) kids.push(el("p", { className: "muted", textContent: "I picked: " + card.picked }));
+        const noteBox = el("textarea", { rows: 2, placeholder: "What should change? (needed for Change or Drop)" });
+        kids.push(noteBox, verdictRow(card, ticks, noteBox, sec));
+      }
     }
-    const thread = mine.map((e) => ({ at: e.at, who: "You", text: e.kind === "verdict" ? e.verdict.toUpperCase() + (e.text ? ": " + e.text : "") : e.kind === "answer" ? "ANSWER: " + e.answer + (e.text ? " — " + e.text : "") : e.text })).concat((card.replies || []).map((r) => ({ at: r.at, who: "Orchestrator", text: r.text }))).sort((a, b) => String(a.at).localeCompare(String(b.at)));
-    kids.push(el("div", { className: "msgs" }, thread.map((m) => el("p", {}, [el("b", { textContent: m.who + ": " }), m.text]))));
-    const ask = el("input", { placeholder: "Message the orchestrator about this PR" });
+    const thread = mine.map((e) => ({ at: e.at, who: "You", text: e.kind === "verdict" ? e.verdict.toUpperCase() + (e.text ? ": " + e.text : "") : e.kind === "answer" ? "ANSWER: " + e.answer + (e.text ? " — " + e.text : "") : e.text })).concat((card.replies || []).map((r) => ({ at: r.at, who: "Agent", text: r.text }))).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+    kids.push(el("div", { className: "msgs" }, thread.map((m) => el("p", {}, [el("b", { textContent: m.who + ": " }), String(m.text || "")]))));
+    const ask = el("input", { placeholder: "Message the agent about this card" });
     kids.push(el("div", { className: "row" }, [ask, el("button", { textContent: "Send", disabled: saving, onclick: () => { const t = ask.value.trim(); if (t) queue({ lap: card.lap, round: card.round, kind: "message", text: t }, sec); } })]));
-    sec.append(...kids);
+    if (v) { const at = kids.length - 2; v.head.replaceChildren(...kids.slice(0, at)); v.tail.replaceChildren(...kids.slice(at)); }
+    else sec.append(...kids);
     return sec;
   }
 
   function summaryNode(sm) {
     const list = (head, items) => items.length ? [el("h3", { textContent: head + " (" + items.length + ")" }), el("ul", {}, items)] : [];
-    const merged = (sm.merged || []).map((m) => el("li", {}, [el("a", { href: m.pr, target: "_blank", rel: "noopener", textContent: m.title }), m.watch ? " · watch for: " + m.watch : ""]));
-    return el("section", { className: "card" }, [el("h2", { textContent: "Run finished" }), el("p", { className: "muted", textContent: (sm.built || 0) + " laps built" + (sm.at ? " · " + new Date(sm.at).toLocaleString() : "") }), ...list("To test", (sm.toTest || []).map((t) => el("li", { textContent: t }))), ...list("Questions for you", (sm.questions || []).map((t) => el("li", { textContent: t }))), ...list("Merged without a test", merged)]);
+    const merged = (sm.merged || []).map((m) => el("li", {}, [/^https:\/\//.test(m.pr || "") ? el("a", { href: m.pr, target: "_blank", rel: "noopener", textContent: m.title }) : String(m.title || ""), m.watch ? " · watch for: " + m.watch : ""]));
+    return el("section", { className: "card" }, [el("h2", { textContent: "Run finished" + (sm.run ? " · " + sm.run : "") }), el("p", { className: "muted", textContent: (sm.built || 0) + " laps built" + (sm.at ? " · " + new Date(sm.at).toLocaleString() : "") }), ...list("To test", (sm.toTest || []).map((t) => el("li", { textContent: t }))), ...list("Questions for you", (sm.questions || []).map((t) => el("li", { textContent: t }))), ...list("Merged without a test", merged)]);
   }
 
   function render() {
-    const cards = board.cards || [];
-    $("sub").textContent = cards.length ? cards.length + " on the board" : "Nothing to test right now.";
-    $("summary").replaceChildren(board.summary ? summaryNode(board.summary) : "");
-    $("cards").replaceChildren(...cards.map(cardNode));
-    $("doneList").replaceChildren(...(board.done || []).map((d) => el("li", {}, [d.pr ? el("a", { href: d.pr, target: "_blank", rel: "noopener", textContent: d.title }) : d.title, " · " + d.outcome + (d.watch ? " · watch for: " + d.watch : "")])));
-    $("done").hidden = !(board.done || []).length;
+    const live = cards.filter((c) => c.state !== "done").sort((a, b) => (a.state === "ready" ? 0 : 1) - (b.state === "ready" ? 0 : 1) || String(b.at || "").localeCompare(String(a.at || "")));
+    const done = cards.filter((c) => c.state === "done").sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
+    if (loaded) $("sub").textContent = live.length ? live.length + " on the board" : "Nothing to test right now.";
+    $("summary").replaceChildren(summary ? summaryNode(summary) : "");
+    const box = $("cards"), nodes = live.map(cardNode);
+    nodes.forEach((n, i) => { const cur = box.children[i]; if (cur !== n) cur ? box.replaceChild(n, cur) : box.append(n); });
+    while (box.children.length > nodes.length) box.lastElementChild.remove();
+    $("doneList").replaceChildren(...done.map((d) => el("li", {}, [/^https:\/\//.test(d.pr || "") ? el("a", { href: d.pr, target: "_blank", rel: "noopener", textContent: d.title }) : String(d.title || ""), " · " + (d.outcome || "done") + (d.watch ? " · watch for: " + d.watch : "")])));
+    $("done").hidden = !done.length;
   }
 
   async function boot() {
-    try { board = (await loadJson("board.json")).data; const o = await loadJson("owner.json"); owner = o.data; ownerSha = o.hash; }
-    catch { $("sub").textContent = "Couldn't load the board. Ask the orchestrator in chat."; return; }
     render();
-    try { api = (window.claude && (await window.claude.use("artifact"))) || null; } catch { api = null; }
+    try { db = window.claude && (await window.claude.use("db")); } catch { db = null; }
     try { const c = window.claude && (await window.claude.use("comments")); if (c && (await c.canSendToClaude()) === "available") comments = c; } catch { comments = null; }
-    sendPending();
+    if (!db) { loaded = true; $("sub").textContent = "The board can't load in this view. Open it in the Claude app, or ask in chat."; return; }
+    const slow = setTimeout(() => { if (!loaded) $("sub").textContent = "The board can't be reached yet. It keeps trying."; }, 10000);
+    const fail = () => { banner("The board lost its connection. Reload the page."); };
+    const first = () => { if (!loaded) { loaded = true; clearTimeout(slow); } };
+    db.collection("cards").onSnapshot((s) => { cards = s.docs.map((d) => d.data()).filter((c) => c && c.lap); if (!s.metadata.fromCache) first(); render(); sendPending(); }, fail);
+    db.collection("entries").onSnapshot((s) => { entries = s.docs.map((d) => d.data()); render(); sendPending(); }, fail);
+    db.doc("board/summary").onSnapshot((d) => { summary = d.exists ? d.data() : null; render(); }, fail);
   }
   boot();
 })();
