@@ -8,7 +8,7 @@ Read by [`loop-backlog`](../SKILL.md) when the top task is one of the four seede
 - The **seeded backlog tasks** (`src/config/app-tasks.json`, UI at `/tasks` via DevTasksFab in local dev) are the onboarding checklist; `loop-backlog` ranks them first because everything else depends on them (skill-loop D41).
 - Validate every step before proceeding.
 - Never claim setup is complete without user confirmation and successful verification checks.
-- **Requirements, not methods (owner decision).** For anything in an external app (GitHub, Supabase, Cloudflare, Google Cloud, an OS, an editor) state the end state needed, why, and how the agent will check it. Do not write click paths, menu names, or CLI flags from memory: vendors change them with every release. If the owner asks how, look up the vendor's current documentation (connector or MCP first, per `.claude/rules/api-integration.md`) and point to that page. The owner takes the action; wait for confirmation, then verify. Commands and docs of this repo may be cited as written. Always pair a requirement the owner must act on with the direct link to its settings page (`.claude/rules/agent-behavior.md` § Handing an action to the owner).
+- **Requirements, not methods (owner decision).** For anything in an external app (GitHub, Supabase, Cloudflare, Google Cloud, an OS, an editor) state the end state needed, why, and how the agent will check it. Do not write click paths, menu names, or CLI flags from memory: vendors change them with every release. If the owner asks how, look up the vendor's current documentation (connector or MCP first, per `.claude/rules/api-integration.md`) and point to that page. The owner takes the action; wait for confirmation, then verify. Commands and docs of this repo may be cited as written. A requirement the owner must act on is a job card with the direct link to its settings page (`.claude/rules/agent-behavior.md` § Handing an action to the owner).
 - **The agent finds the link; this file does not store it.** Links to vendor pages are looked up at the moment they are needed (for the surface the owner uses, from the platform's or vendor's current docs), checked to load, and then handed over. Never copy a deep link from memory or from an old chat.
 
 ## Template repo vs fork (read first)
@@ -126,7 +126,7 @@ The agent sets up most of this repo itself, through connections to the services 
 
 **Template repo (harness maintenance):** **`model-c`**.
 
-**Fork:** ask once with the question tool (`.claude/rules/agent-behavior.md` § How to ask), in plain words, with the recommended option first:
+**Fork:** ask once as one decision (`.claude/rules/agent-behavior.md` § How to ask), in plain words, with the recommended option first:
 
 > How should finished changes reach your live app?
 > - **Through a pull request, one per change (recommended)** — each change gets its own preview link to try; merging it puts it live. (Model C)
@@ -157,7 +157,7 @@ The agent checks this itself; no owner action. Start `pnpm dev` and confirm `/` 
 
 ### Shipped integrations — keep or purge
 
-The template ships integrations a fork may not want. Ask once per row, with the question tool, before configuring it. Silence or "I'll set it up myself" keeps the code and continues the setup. Only an explicit "this app does not use X" opens the purge offer.
+The template ships integrations a fork may not want. Ask once per row, as one decision (§ How to ask), before configuring it. Silence or "I'll set it up myself" keeps the code and continues the setup. Only an explicit "this app does not use X" opens the purge offer.
 
 Ask Supabase first. An explicit no covers Google sign-in, anonymous sessions, and error reporting, because those run on it. Ask the three separately only when Supabase stays.
 
@@ -171,7 +171,7 @@ Ask Supabase first. An explicit no covers Google sign-in, anonymous sessions, an
 
 The same offer applies to any other shipped integration that calls an outside service. The UI kit stays: `src/components/common/` and the theme tokens are not on this list.
 
-On an explicit no, offer one choice: purge that code so the fork starts clean, or leave it. Purge only after they accept. Run the removal through [`loop-plan` → `remove-feature.md`](../../loop-plan/references/remove-feature.md) (references gone, not just the obvious files), archive the matching seeded task with the reason, and skip that setup block. A declined purge is recorded in chat and the code stays; skip the setup block anyway. Purging Cloudflare means Stop 2 has no preview — say that in the offer.
+On an explicit no, offer one choice: purge that code so the fork starts clean, or leave it. Purge only after they accept. Run the removal through [`loop-plan` → `remove-feature.md`](../../loop-plan/references/remove-feature.md) (references gone, not just the obvious files), archive the matching seeded task with the reason, and skip that setup block. A declined purge is recorded in the lap's `DECISIONS.md` and the code stays; skip the setup block anyway. Purging Cloudflare means Stop 2 has no preview — say that in the offer.
 
 **Supabase (task #1) — what must be true:**
 

@@ -7,6 +7,19 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## owner-board — claude/owner-board-all-asks
+
+Every owner ask (decisions, owner-only jobs, tests) lives on one board per repo, renamed the owner board; chat carries status and one Open line.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Scope | closed | Every owner ask goes on the board where artifacts exist: decisions (Stop 1, true ties, stop-list items, protected-file consent, lessons gate), owner-only jobs and tests; chat carries status and the `Open: X decisions, Y tests · <url>` line. Without artifacts the question tool and chat stay; an answer in chat always counts | owner ("all gaps, decisions too") | Supersedes standing-board D1's "questions only when parked or visual" and the rule's "consent is asked in chat" (merge-is-pass D3 keeps: a Pass or merge never approves a protected change) |
+| D2 | Rename | closed | `Test board · <repo>` → `Owner board · <repo>`; files `owner-board.md`, `owner-board-page.md`; "visual question" → "visual decision" | agent (code-style F1, F4) | Named for its role now that it holds decisions and jobs. No board existed yet, so no data or link moves. History (decision log, changelog, archive) keeps the old name |
+| D3 | Board URL in the repo | closed | Not recorded; sessions find it by title with `Artifact list` | agent | clear-winner: the repo is a template, so a stored URL would point every fork at the template owner's private board; the title lookup already works per repo |
+| D4 | Card shapes | closed | `cards/<id>`: `<lap>` for a PR card, `<lap>--<what>` for `kind: decision` / `job`, `backlog--<what>` before a lap exists; entries carry `card`; new entry kind `done`; `outcome: moot: …` and `answered in chat: …` | agent | Keeps one writer per record (standing-board D2): a lap can hold a PR card and a consent card at once without sharing a document |
+| D5 | Open count on the page | closed | Counts cards with `state: ready` per tab, same as the chat Open line | agent | One definition for both surfaces |
+| D6 | Send queue | closed | The page keeps unsent entries in memory and mirrors them to browser storage | agent | Found in the smoke test: with storage blocked the old page dropped the answer silently |
+
 ## lean-pass — claude/lean-pass-standing-board
 
 Lean pass after the standing test board: contradictions and loose ends the board left in the loop skills, the board references moved under `loop-verdict`, landed lap folders removed, repeated text cut.
