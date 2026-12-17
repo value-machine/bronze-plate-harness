@@ -80,10 +80,11 @@ Only continue when all three checks pass.
 
 ### 2) Fork + clone gate
 
-Requirement: the owner has their own copy of the repo on GitHub (a fork or a copy from the template; README Option B), cloned locally, with dependencies installed.
+Requirement: the owner has their own copy of the repo on GitHub, cloned locally, with dependencies installed. Recommend a copy made with **Use this template** over a fork: GitHub's docs say "Workflows don't run in forked repositories by default. You must enable GitHub Actions in the Actions tab of the forked repository" ([Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)), while "By default, GitHub Actions is enabled on all repositories" otherwise ([Managing GitHub Actions settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)). A template copy also starts with one commit and no link to this repo. Neither kind of copy gets this repo's merge options or rulesets: § Branch workflow gate sets them.
 
 - Verify: `git remote -v` shows the owner's repo as `origin`; `pnpm install` completes.
 - Creating the GitHub copy is the owner's action; wait for confirmation, then verify.
+- An existing fork stays a fork. When no check starts on its first pull request, `pnpm setup:github:check` names the cause; enabling workflows in the fork's Actions tab is a job card for the owner.
 - If `origin` still points at the template, the owner has a clone, not a copy: say what that means in one line (their changes would have nowhere to go), hand over the link to create their own copy of this repo, and once they give its URL, point `origin` at it.
 
 ### 3) App vision & goals gate
@@ -135,7 +136,14 @@ The agent sets up most of this repo itself, through connections to the services 
 
 Write `src/config/git-workflow.json` accordingly (`"mode": "model-c"` | `"model-a"` | `"model-b"`). Then walk `.claude/rules/git-workflow.md` § Mode behavior table → **fork setup**, **`main` ruleset**, **`develop` ruleset** for the chosen column. Behavior SSOT is that table — do not restate it here.
 
-**Model C:** no `develop`. Configure the `main` ruleset (table row), repo settings (squash-only with PR title as commit message, auto-delete head branches, **allow auto-merge**), and Cloudflare production branch `main` with previews on all branches (hosting task). The baseline release needs no setup: the `bootstrap` job in `.github/workflows/release-please.yml` creates it on the first push to `main`. **Ruleset confirmation gate (C — required):** confirm the live `main` ruleset via `gh api repos/OWNER/REPO/rules/branches/main` (`pull_request` + required `test` and `pr-title` present) before the first merge. **Repo settings check (C — required):** `gh api repos/OWNER/REPO` shows `delete_branch_on_merge: true`, `allow_squash_merge: true` and `allow_auto_merge: true`. Auto-delete matters most: without it, the next lap on the same branch name can only push with a force push, which agents must not do (lap-close-order D3). If a value is wrong, hand the owner the link to `https://github.com/OWNER/REPO/settings` with the values to set, then read them again.
+**Model C:** no `develop`. Cloudflare production branch `main` with previews on all branches is the hosting task. The baseline release needs no setup: the `bootstrap` job in `.github/workflows/release-please.yml` creates it on the first push to `main`.
+
+**GitHub repo setup (C).** GitHub copies neither the merge options nor the rulesets to a fork or a template copy, so every new repo needs them once. `scripts/setup-github-repo.cjs` holds the values (from the mode table's **`main` ruleset** and **fork setup** rows, plus auto-delete of merged branches: without it the next lap on the same branch name can only push with a force push, which agents must not do, lap-close-order D3) and applies them:
+
+1. `pnpm setup:github:check` reads the repo and lists what differs. Nothing listed: done.
+2. `pnpm setup:github` applies the differences and checks again. It is safe to run again at any time.
+3. **No rights** (exit code 3; the agent's GitHub access usually may not change repo settings): write one job card: the owner runs `pnpm setup:github` in a clone of the repo, in a terminal where `gh` is signed in as a repo admin, and should see `setup-github-repo: OK`. On Done, run the check again.
+4. **Don't wait for it.** The job stays open while building continues: open laps, push branches, open PRs. Only the first merge waits: no PR is merged, by anyone, until the check prints OK.
 
 **Model A / B:** create `develop` from `main` once (`git push origin main:develop`).
 
@@ -143,7 +151,7 @@ Write `src/config/git-workflow.json` accordingly (`"mode": "model-c"` | `"model-
 - **Model B:** `git switch develop && git pull origin develop`; do **not** create `feature/*` for daily work. **Ruleset confirmation gate (B — required):** confirm the live `develop` ruleset matches the table (user confirmation or `gh api repos/OWNER/REPO/rules/branches/develop`): `pull_request` **absent**; `required_status_checks` (`test`) present; `non_fast_forward` + `deletion` present. Do not proceed on click-path instructions alone.
 - **First-promotion bootstrap (A/B):** once the promote workflow file exists on `develop`, `main` is fast-forwarded once — **the user runs** the command in `.agents/skills/loop-ship/references/modes-ab.md` § First promotion bootstrap (agents are blocked from writing to `main`). Use **Promote to production** thereafter.
 
-The settings that table lists (rulesets, squash-only merges, auto-merge, branch deletion) are requirements. The owner applies them in GitHub; the agent verifies with `gh api` where it can and otherwise asks for confirmation. Hand them over as one list with the link to the repo's settings page, not one at a time.
+**Model A / B** have no script: the rulesets that table lists are requirements the owner applies in GitHub; the agent verifies with `gh api` where it can and otherwise asks for confirmation. Hand them over as one job card with the link to the repo's settings page, not one at a time.
 
 ### 6) App runs gate
 

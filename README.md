@@ -87,15 +87,17 @@ If your editor's agent sandbox blocks git (on Windows this can show up as `env.e
 
 ## Quick Start Guide
 
-This guide uses **Option B (fork + clone)** so your project starts in your own GitHub repo.
+This guide starts your project in your own GitHub repo, made from this template.
 
-### Step 1: Fork this harness
+### Step 1: Create your repo from this template
 
 1. Open this repository on GitHub.
-2. Click **Fork**.
-3. Create the fork under your account or organization.
+2. Click **Use this template** → **Create a new repository**.
+3. Create it under your account or organization.
 
-### Step 2: Clone your fork and install dependencies
+A fork also works, but GitHub keeps Actions workflows off in a fork until you enable them in its Actions tab, so the checks on your pull requests would not start.
+
+### Step 2: Clone your repo and install dependencies
 
 ```bash
 git clone https://github.com/<your-org-or-username>/<your-repo-name>.git
@@ -117,7 +119,7 @@ Mode lives in `src/config/git-workflow.json`; what each mode does is the SSOT ta
 
 Every mode: agents never commit or push to `main` (a Claude Code hook enforces it).
 
-**Model C:** no `develop`. Protect `main` (PR + required `test` and `pr-title` checks), set squash-only merges and allow auto-merge — see the table row **fork setup**.
+**Model C:** no `develop`. GitHub does not copy merge options or branch rules to a new repo, so set them once with `pnpm setup:github` (needs the GitHub CLI `gh`, signed in as a repo admin; `pnpm setup:github:check` only reports). It protects `main` (PR + required `test` and `pr-title` checks), allows squash merges only, and turns on auto-merge and auto-delete of merged branches.
 
 **Model A / B:** create `develop` once:
 
