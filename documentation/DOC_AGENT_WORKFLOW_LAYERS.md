@@ -41,6 +41,8 @@ Always-on rules fire the guards; the loop stages call the procedure when a rule 
 | External API research | `api-integration` rule | [`loop-plan/references/research-api.md`](../.agents/skills/loop-plan/references/research-api.md) |
 | Foundation cleanup (deep modules, duplication, placement) | `loop-plan` § Steps 2 | [`loop-plan/references/deepen-modules.md`](../.agents/skills/loop-plan/references/deepen-modules.md) |
 
+How deep any of these looks goes, and how deep a lap looks before its brief, has one home: [`spec-research-problem`](../.agents/skills/spec-research-problem/SKILL.md). Options for an open "how do we solve this" are devised in one place: [`spec-ideate-directions`](../.agents/skills/spec-ideate-directions/SKILL.md).
+
 On-demand, outside the loop: should-we-align with industry practice → [`spec-simplify-flow`](../.agents/skills/spec-simplify-flow/SKILL.md); simplify one flow → [`spec-simplify-flow`](../.agents/skills/spec-simplify-flow/SKILL.md).
 
 ## Where decisions live

@@ -42,6 +42,14 @@ export const HARNESS_STAGES: HarnessStage[] = [
       "What problem, how we will know it works, what is in and out, and a size (XS, S or M).",
     handoff: "brief",
     helpers: [
+      skill(
+        "spec-research-problem",
+        "Looks only as deep as the request needs, and says what it found."
+      ),
+      skill(
+        "spec-ideate-directions",
+        "Lays out the ways to solve it, simplest first, for you to pick."
+      ),
       skill("spec-simplify-flow", "Asks if the flow can have fewer steps."),
       skill(
         "spec-check-layer",

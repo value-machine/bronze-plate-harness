@@ -17,6 +17,7 @@ One standing private artifact per repo, titled `Owner board · <repo>`, that hol
 - `title` states the decision to make, as a question ("May guests also export CSV?"), never a topic name.
 - `context`, in plain words for someone who hasn't followed the thread: what happened, who notices what, why it is the owner's call. No code term left unexplained.
 - `options`: 2–4, each `{label, description}` where the description says what changes for users; recommended first, with `recommended: true` on it.
+- **Directions card** (how to solve an open problem): same card, built per [`directions-card.md`](../../spec-ideate-directions/references/directions-card.md). Its options go floor first with no `recommended` flag, the agent's pick sits in `recommendation` (shown folded shut under the options), and "None fits" and "Explore first" close the list. A page copied before `recommendation` existed leaves the fold out; the card still works.
 
 **Writing a job card:** `title` names the end state ("Add the Resend API key"); `why` in one line; `steps: [{do, link, value, expect}]`, numbered on the page: the exact link built from the ids you know (project ref, account id, Worker name), the value to enter, what they should see. Never invent a path; when unsure a deep link exists, give the project's dashboard URL and name the page ([`onboarding.md`](../../loop-backlog/references/onboarding.md) § Core behavior). Never a secret's value: the owner pastes it on the vendor's page.
 
