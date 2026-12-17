@@ -19,6 +19,7 @@ The owner never clicks in GitHub, not even a confirmation box. Cloud sessions ca
 | D4 | Squash body | closed | `commit_message` is one plain line that is not a conventional header (the PR URL) | agent | Replaces the `squash_merge_commit_message: BLANK` setting (github-repo-setup D3): GitHub's default body lists the branch commits, whose `feat:` / `fix:` lines release-please could read |
 | D5 | Merged branch | closed | After its own merge the agent deletes the PR's head branch through the API; still never force-push. Refused: use a new branch name | agent | Amends lap-close-order D2 ("never delete the remote branch as the agent"), which leaned on the auto-delete setting that is no longer required |
 | D6 | Model A/B rulesets | closed | Optional too: the Model B ruleset confirmation gate and the A/B ruleset job card are removed; Model A's merge into `develop` uses the same guard | agent | Follows D1 ("never click"); promote and direct pushes work without rulesets |
+| D7 | Deleting the merged branch | closed | `git push origin --delete`, "already gone" counts as done | owner (board, 2026-12-17) | First merge under this procedure (#102): the API delete got HTTP 403 from the cloud proxy; git push delete is allowed. |
 
 ## anonymous-signins — claude/stop-guest-signin
 
