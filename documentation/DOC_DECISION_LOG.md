@@ -7,6 +7,14 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## anonymous-signins — claude/stop-guest-signin
+
+The app asked Supabase for an anonymous session on every visit without a session, and Supabase refused it (`anonymous_provider_disabled`, HTTP 422). Research and directions: `documentation/jobs/temp_job_research-ideate/EXAMPLE_RUN.md`.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Guest sessions | closed | Stop asking for one: a visitor without an account has no session | owner (board, 2026-12-17) | Nothing used the guest identity; the feedback policy admits signed-in users only. Rejected for now: enabling guest sessions (owner setting, an RLS change to keep feedback signed-in only, a rate limit or bot check). Can be added later without loss. `isAnonymousUser` stays as a filter for sessions created elsewhere. |
+
 ## research-ideate — claude/research-ideate-skills
 
 Two specialist skills adopted from the Lesmateriaal adoption guide: `spec-research-problem` (how deep to look, the research note) and `spec-ideate-directions` (directions for an open problem, the directions card). The existing research and option places point to them.

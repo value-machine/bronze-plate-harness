@@ -6,7 +6,6 @@ User authentication and session management via Supabase.
 
 - Email/password login, sign-up, and password reset
 - Google OAuth sign-in (PKCE callback on `/`)
-- Anonymous sessions for unauthenticated visitors
 - Session persistence and auth state subscription
 - Auth redirect and callback handling
 - User profile query/mutation (TanStack Query)
