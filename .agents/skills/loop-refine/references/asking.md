@@ -10,7 +10,9 @@
 
 ## The options
 
-- Start from the alternatives the owner is really choosing between, found by reading the repo first. Don't generate options from a list of axes. When the repo could still answer part of the question, read further and ask again instead of asking early.
+Where they come from: for "how do we solve this problem", [`spec-ideate-directions`](../../spec-ideate-directions/SKILL.md) devises them and its card has its own form ([`directions-card.md`](../../spec-ideate-directions/references/directions-card.md)); every other choice is enumerated by the [fork checklist](../../loop-plan/references/fork-checklist.md). This section is how options are put to the owner.
+
+- Ask the alternatives the owner is really choosing between. Don't generate options from a list of axes. A question the repo could still answer is not asked yet: that is a research signal ([`spec-research-problem`](../../spec-research-problem/SKILL.md)), so look further first.
 - Each option says what follows from picking it: what the user gets and what it costs. When options differ only by preference or product intent (placement, wording, which of N), a plain consequence is enough.
 - An option that beats the others on everything is not a question: name the alternatives, log it as a clear winner, and move on.
 - One question decides one thing. Split a question whose branches differ on two independent choices.
@@ -26,6 +28,6 @@ When the options differ in how something looks or is laid out, or the vision say
 
 ## Challenging the premise
 
-When the options all rest on an assumption that looks doubtful for this question, offer one option that questions it, concrete and grounded in the repo: the problem may need a smaller or different capability, the work may belong in an existing flow or surface, a package or shipped example may cover it ([`spec-reuse-package`](../../spec-reuse-package/SKILL.md)), it may be better deferred, or a config or content change may solve it without code. Leave it out when no assumption is in doubt; a generic "rethink the approach" is never an option (refine-core-path D2).
+When the options all rest on an assumption that looks doubtful for this question, one option questions it. What that option can be is devised in [`spec-ideate-directions`](../../spec-ideate-directions/SKILL.md) step 7 (Doubtful premise); leave it out when no assumption is in doubt.
 
-When the owner picks it, the assumption is reopened: say which earlier decision or perimeter line it overturns, update that row in `DECISIONS.md`, and ground again from that level before the next question.
+When the owner picks it, the assumption is reopened: say which earlier decision or perimeter line it overturns, update that row in `DECISIONS.md`, and research and ground again from that level before the next question.

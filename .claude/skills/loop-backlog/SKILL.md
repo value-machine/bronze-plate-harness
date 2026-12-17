@@ -53,7 +53,7 @@ Output: catch-up archives one landed task. Without artifacts, the proposed order
 
 **Example 2 — direct request**
 Input: "the login button is broken on mobile, fix it now".
-Output: new top task "Login button broken on mobile" set `in-progress`, no reorder question → loop-refine (a bug: reproduce first).
+Output: new top task "Login button broken on mobile" set `in-progress`, no reorder question → loop-refine (a bug: its research reproduces it first).
 
 ## Output
 
