@@ -176,13 +176,12 @@ The agent checks this itself; no owner action. Start `pnpm dev` and confirm `/` 
 
 The template ships integrations a fork may not want. Ask once per row, as one decision (§ How to ask), before configuring it. Silence or "I'll set it up myself" keeps the code and continues the setup. Only an explicit "this app does not use X" opens the purge offer.
 
-Ask Supabase first. An explicit no covers Google sign-in, anonymous sessions, and error reporting, because those run on it. Ask the three separately only when Supabase stays.
+Ask Supabase first. An explicit no covers Google sign-in and error reporting, because those run on it. Ask the two separately only when Supabase stays.
 
 | Integration | Ask before | Purge removes |
 |---|---|---|
 | Supabase | task #1 setup | `supabase/`, `@/shared/services/supabaseService`, auth that calls it, error reporting |
 | Google sign-in | the Google row, if Supabase stays | the Google provider path only (`documentation/DOC_SUPABASE_GOOGLE_OAUTH.md`, the Google button and `signInWithOAuth` provider `"google"`) |
-| Anonymous sessions | the auth-provider rows, if Supabase stays | the anonymous session call in `useAuthSession` |
 | Error reporting | the same, if Supabase stays | `src/features/error-reporting/` and its call in `src/App.tsx` |
 | Cloudflare hosting | task #2 setup | `wrangler.jsonc`, the Worker deploy scripts, Workers Builds as the preview |
 
