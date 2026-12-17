@@ -22,7 +22,7 @@ Could not find: none
 Every one of the seven research places and three option places points to `spec-research-problem` or `spec-ideate-directions`, no trim / streamline / reframe ladder and no second depth rule is left in `.agents/skills/`, and `pnpm validate:skills`, `validate:docs`, `validate:structure` and `test:classify` pass.
 
 ## Owner test
-none — skills and one board-page field; nothing shows in the app. The owner judges the example run (`EXAMPLE_RUN.md`) on the board.
+none — skills and one board-page field. The only app change is two helper lines under "Write a one-page brief" on the /harness page. The owner judges the example run (`EXAMPLE_RUN.md`) on the board.
 
 ## In scope
 - `spec-research-problem` (rungs, signals, the note) and `spec-ideate-directions` (why-chain, floor, directions, card, short form), catalog rows, one eval case each.
@@ -40,6 +40,7 @@ none — skills and one board-page field; nothing shows in the app. The owner ju
 | loop-plan | investigates and enumerates forks itself | step 2, step 3, fork checklist | ride |
 | spec skills (check-layer, reuse-package, debug-runtime, simplify-flow) | each traces or searches by its own depth | their first steps | ride |
 | owner board | decision card, open recommended mark | `owner-board.md` § Cards, page `decisionBody` | ride — one optional field |
+| harness-overview (app) | lists every skill; a drift test fails on a missing one | `harnessOverviewContent.ts`, `loop-refine` helpers | ride — two lines (found when merging main: the full test run caught it, the CI run on changed files did not) |
 | two new skills | Not found | `.agents/skills/` | new — no file owns the subject |
 
 ## Foundation signals
@@ -80,5 +81,5 @@ Every removed or moved instruction, and where it is now.
 | `ready-check.md` check 5: "rejected alternative" | "alternative that was weighed", no verdict (D7) |
 
 ## Decisions
-DECISIONS.md rows D1–D14; no recorded-decision conflict left open (D5, D6 and D12 say how the new behavior sits beside `agent-behavior` § How to ask, refine-intake-check D1 and the stop list).
+DECISIONS.md rows D1–D15; no recorded-decision conflict left open (D5, D6 and D12 say how the new behavior sits beside `agent-behavior` § How to ask, refine-intake-check D1 and the stop list).
 Claim check: fresh-eyes review of the whole diff by a read-only subagent — links and repo claims confirmed; 1 blocker and 7 should-fix findings on consistency, all applied (order of intake and research, leftover "reproduce" lines, the lost "no options from a list of axes" sentence, option count on the card)

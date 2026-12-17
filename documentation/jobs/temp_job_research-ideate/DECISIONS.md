@@ -21,6 +21,7 @@ Updated: 2026-12-17
 | D12 | `Could not find` questions and the stop list | closed | Asked as a decision card before anything is devised; with the away switch on it parks the lap | loop-refine | The stop list speaks of choices; this is a fact only the owner knows, like `spec-debug-runtime`'s evidence stop. The research skill asks it, with the possible answers as options. The rule is not edited |
 | D13 | Board page | closed | `owner-board-page.md` renders `recommendation` as a closed fold and keeps line breaks in the context and option text | loop-build | A board published earlier shows the card without the fold until its page is republished once |
 | D14 | Eval cases | closed | One case per new skill: research stops at rung 2 on a "can't find" note; ideation gives no directions without a research note | loop-build | Written in the `claude plugin eval` layout; not run in this lap (the runner needs the CLI's eval command and a sandbox) |
+| D15 | Harness overview page | closed | The two skills are listed as `loop-refine` helpers in `harnessOverviewContent.ts` | loop-build | Required by the feature's drift test, which the full test run caught after merging main; CI on the PR runs only the tests of changed files |
 
 ## Open
 

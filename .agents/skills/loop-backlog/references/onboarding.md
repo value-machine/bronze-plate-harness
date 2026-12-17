@@ -80,10 +80,11 @@ Only continue when all three checks pass.
 
 ### 2) Fork + clone gate
 
-Requirement: the owner has their own copy of the repo on GitHub (a fork or a copy from the template; README Option B), cloned locally, with dependencies installed.
+Requirement: the owner has their own copy of the repo on GitHub, cloned locally, with dependencies installed. Recommend a copy made with **Use this template** over a fork: GitHub's docs say "Workflows don't run in forked repositories by default. You must enable GitHub Actions in the Actions tab of the forked repository" ([Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)), while "By default, GitHub Actions is enabled on all repositories" otherwise ([Managing GitHub Actions settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)). A template copy also starts with one commit and no link to this repo. Neither kind of copy gets this repo's merge options or rulesets: § Branch workflow gate sets them.
 
 - Verify: `git remote -v` shows the owner's repo as `origin`; `pnpm install` completes.
 - Creating the GitHub copy is the owner's action; wait for confirmation, then verify.
+- An existing fork stays a fork. When no check starts on its first pull request, `pnpm setup:github:check` names the cause; enabling workflows in the fork's Actions tab is a job card for the owner.
 - If `origin` still points at the template, the owner has a clone, not a copy: say what that means in one line (their changes would have nowhere to go), hand over the link to create their own copy of this repo, and once they give its URL, point `origin` at it.
 
 ### 3) App vision & goals gate
@@ -135,7 +136,23 @@ The agent sets up most of this repo itself, through connections to the services 
 
 Write `src/config/git-workflow.json` accordingly (`"mode": "model-c"` | `"model-a"` | `"model-b"`). Then walk `.claude/rules/git-workflow.md` § Mode behavior table → **fork setup**, **`main` ruleset**, **`develop` ruleset** for the chosen column. Behavior SSOT is that table — do not restate it here.
 
-**Model C:** no `develop`. Configure the `main` ruleset (table row), repo settings (squash-only with PR title as commit message, auto-delete head branches, **allow auto-merge**), and Cloudflare production branch `main` with previews on all branches (hosting task). The baseline release needs no setup: the `bootstrap` job in `.github/workflows/release-please.yml` creates it on the first push to `main`. **Ruleset confirmation gate (C — required):** confirm the live `main` ruleset via `gh api repos/OWNER/REPO/rules/branches/main` (`pull_request` + required `test` and `pr-title` present) before the first merge. **Repo settings check (C — required):** `gh api repos/OWNER/REPO` shows `delete_branch_on_merge: true`, `allow_squash_merge: true` and `allow_auto_merge: true`. Auto-delete matters most: without it, the next lap on the same branch name can only push with a force push, which agents must not do (lap-close-order D3). If a value is wrong, hand the owner the link to `https://github.com/OWNER/REPO/settings` with the values to set, then read them again.
+**Model C:** no `develop`. Cloudflare production branch `main` with previews on all branches is the hosting task. The baseline release needs no setup: the `bootstrap` job in `.github/workflows/release-please.yml` creates it on the first push to `main`.
+
+**GitHub repo setup (C).** Written for someone who just made their repo from the template: it works the same on a personal account and in an organization, and needs no organization setting. GitHub copies neither the merge options nor the branch rules to a new repo, so each repo needs them once. One command does it: `pnpm setup:github` (`scripts/setup-github-repo.cjs`; values from the mode table's **`main` ruleset** and **fork setup** rows).
+
+- **What it changes**, in the repo's GitHub settings only (no file, no commit):
+  - Pull requests merge by squash only, and the commit on `main` is the pull request's title.
+  - Auto-merge is allowed, and a merged branch is deleted (without that, the next lap on the same branch name can only push with a force push, which agents must not do, lap-close-order D3).
+  - A ruleset named `main`: changes reach `main` only through a pull request whose `test` and `pr-title` checks are green; no force push, no deletion, nobody bypasses it.
+- **How to check it worked:** `pnpm setup:github:check` prints `setup-github-repo: OK`. It only reads, and otherwise lists each difference in a line.
+- **Private repo on GitHub Free:** GitHub has rulesets there on public repos only ([pricing](https://github.com/pricing), "Repository rules"). The command still sets the merge options and says the ruleset is missing. Tell the owner in plain words what that means (nothing on GitHub stops a direct push to `main` or a merge with red checks) and that making the repo public or upgrading the plan closes it; which one is their call (cost).
+
+The agent runs it:
+
+1. `pnpm setup:github:check`. Nothing listed: done.
+2. `pnpm setup:github`. Safe to run again at any time.
+3. **No rights** (exit code 3; the agent's GitHub access usually may not change repo settings): write one job card: the owner runs `pnpm setup:github` in a clone of the repo, in a terminal where the GitHub CLI `gh` is signed in as an admin of the repo, and should see `setup-github-repo: OK`. On Done, run the check again.
+4. **Don't wait for it.** The job stays open while building continues: open laps, push branches, open PRs. Only the first merge waits: no PR is merged, by anyone, until the check prints OK (or the owner has chosen to go on without the ruleset).
 
 **Model A / B:** create `develop` from `main` once (`git push origin main:develop`).
 
@@ -143,7 +160,7 @@ Write `src/config/git-workflow.json` accordingly (`"mode": "model-c"` | `"model-
 - **Model B:** `git switch develop && git pull origin develop`; do **not** create `feature/*` for daily work. **Ruleset confirmation gate (B — required):** confirm the live `develop` ruleset matches the table (user confirmation or `gh api repos/OWNER/REPO/rules/branches/develop`): `pull_request` **absent**; `required_status_checks` (`test`) present; `non_fast_forward` + `deletion` present. Do not proceed on click-path instructions alone.
 - **First-promotion bootstrap (A/B):** once the promote workflow file exists on `develop`, `main` is fast-forwarded once — **the user runs** the command in `.agents/skills/loop-ship/references/modes-ab.md` § First promotion bootstrap (agents are blocked from writing to `main`). Use **Promote to production** thereafter.
 
-The settings that table lists (rulesets, squash-only merges, auto-merge, branch deletion) are requirements. The owner applies them in GitHub; the agent verifies with `gh api` where it can and otherwise asks for confirmation. Hand them over as one list with the link to the repo's settings page, not one at a time.
+**Model A / B** have no script: the rulesets that table lists are requirements the owner applies in GitHub; the agent verifies with `gh api` where it can and otherwise asks for confirmation. Hand them over as one job card with the link to the repo's settings page, not one at a time.
 
 ### 6) App runs gate
 
