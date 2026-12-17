@@ -165,7 +165,7 @@ describe("setup-github-repo", () => {
 
     /**
      * A fake GitHub: holds repo settings and at most one ruleset, records every write.
-     * @param {{settings?: Record<string, unknown>, ruleset?: any, denyWrites?: boolean}} [start]
+     * @param {{settings?: Record<string, unknown>, ruleset?: any, denyWrites?: boolean, noRulesets?: boolean}} [start]
      */
     function fakeGitHub(start = {}) {
       const state = {
@@ -178,6 +178,11 @@ describe("setup-github-repo", () => {
       const gh = (args, body) => {
         const method = args[0] === "-X" ? args[1] : "GET";
         const route = args[args.length - 1];
+        if (start.noRulesets && route.includes("/rulesets")) {
+          throw Object.assign(new Error("gh failed"), {
+            stderr: "gh: Upgrade your plan (HTTP 403)",
+          });
+        }
         if (method !== "GET") {
           if (start.denyWrites)
             throw Object.assign(new Error("gh failed"), { stderr: "gh: Not Found (HTTP 404)" });
@@ -263,6 +268,34 @@ describe("setup-github-repo", () => {
       const result = run([], fakeGitHub({ denyWrites: true }));
       assert.equal(result.code, 3);
       assert.match(result.err, /pnpm setup:github/);
+    });
+
+    test("should set the merge options and say rulesets are missing when a private repo's plan has none", () => {
+      setMode("model-c");
+      const github = fakeGitHub({
+        settings: { private: true, permissions: { admin: true } },
+        noRulesets: true,
+      });
+      const result = run([], github);
+      assert.equal(result.code, 1);
+      assert.deepEqual(github.state.writes, [`PATCH repos/${REPO}`]);
+      assert.match(result.out, /1 difference/);
+      assert.match(result.out, /GitHub Free has them on public repos only/);
+    });
+
+    test("should still set the merge options when the Actions app id cannot be found", () => {
+      setMode("model-c");
+      const github = fakeGitHub();
+      const inner = github.gh;
+      github.gh = (args, body) => {
+        const route = String(args[args.length - 1]);
+        if (route.endsWith("/check-runs") || route.startsWith("apps/")) throw new Error("blocked");
+        return inner(args, body);
+      };
+      const result = run([], github);
+      assert.equal(result.code, 1);
+      assert.deepEqual(github.state.writes, [`PATCH repos/${REPO}`]);
+      assert.match(result.out, /no workflow has run/);
     });
 
     test("should name the Actions tab when a fork has never run a workflow", () => {

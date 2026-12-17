@@ -119,7 +119,14 @@ Mode lives in `src/config/git-workflow.json`; what each mode does is the SSOT ta
 
 Every mode: agents never commit or push to `main` (a Claude Code hook enforces it).
 
-**Model C:** no `develop`. GitHub does not copy merge options or branch rules to a new repo, so set them once with `pnpm setup:github` (needs the GitHub CLI `gh`, signed in as a repo admin; `pnpm setup:github:check` only reports). It protects `main` (PR + required `test` and `pr-title` checks), allows squash merges only, and turns on auto-merge and auto-delete of merged branches.
+**Model C:** no `develop`. GitHub does not copy merge options or branch rules to a new repo, so set them once:
+
+```bash
+pnpm setup:github        # needs the GitHub CLI (gh), signed in as an admin of your repo
+pnpm setup:github:check  # only reads; prints "setup-github-repo: OK" when everything is set
+```
+
+It changes settings of your GitHub repo only: squash merges with the pull request title as the commit, auto-merge, auto-delete of merged branches, and a `main` ruleset (changes reach `main` through a pull request with green `test` and `pr-title` checks). It works on a personal account and in an organization. On a private repo with GitHub Free, GitHub offers no rulesets; the command sets the rest and tells you.
 
 **Model A / B:** create `develop` once:
 

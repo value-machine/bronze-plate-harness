@@ -138,12 +138,21 @@ Write `src/config/git-workflow.json` accordingly (`"mode": "model-c"` | `"model-
 
 **Model C:** no `develop`. Cloudflare production branch `main` with previews on all branches is the hosting task. The baseline release needs no setup: the `bootstrap` job in `.github/workflows/release-please.yml` creates it on the first push to `main`.
 
-**GitHub repo setup (C).** GitHub copies neither the merge options nor the rulesets to a fork or a template copy, so every new repo needs them once. `scripts/setup-github-repo.cjs` holds the values (from the mode table's **`main` ruleset** and **fork setup** rows, plus auto-delete of merged branches: without it the next lap on the same branch name can only push with a force push, which agents must not do, lap-close-order D3) and applies them:
+**GitHub repo setup (C).** Written for someone who just made their repo from the template: it works the same on a personal account and in an organization, and needs no organization setting. GitHub copies neither the merge options nor the branch rules to a new repo, so each repo needs them once. One command does it: `pnpm setup:github` (`scripts/setup-github-repo.cjs`; values from the mode table's **`main` ruleset** and **fork setup** rows).
 
-1. `pnpm setup:github:check` reads the repo and lists what differs. Nothing listed: done.
-2. `pnpm setup:github` applies the differences and checks again. It is safe to run again at any time.
-3. **No rights** (exit code 3; the agent's GitHub access usually may not change repo settings): write one job card: the owner runs `pnpm setup:github` in a clone of the repo, in a terminal where `gh` is signed in as a repo admin, and should see `setup-github-repo: OK`. On Done, run the check again.
-4. **Don't wait for it.** The job stays open while building continues: open laps, push branches, open PRs. Only the first merge waits: no PR is merged, by anyone, until the check prints OK.
+- **What it changes**, in the repo's GitHub settings only (no file, no commit):
+  - Pull requests merge by squash only, and the commit on `main` is the pull request's title.
+  - Auto-merge is allowed, and a merged branch is deleted (without that, the next lap on the same branch name can only push with a force push, which agents must not do, lap-close-order D3).
+  - A ruleset named `main`: changes reach `main` only through a pull request whose `test` and `pr-title` checks are green; no force push, no deletion, nobody bypasses it.
+- **How to check it worked:** `pnpm setup:github:check` prints `setup-github-repo: OK`. It only reads, and otherwise lists each difference in a line.
+- **Private repo on GitHub Free:** GitHub has rulesets there on public repos only ([pricing](https://github.com/pricing), "Repository rules"). The command still sets the merge options and says the ruleset is missing. Tell the owner in plain words what that means (nothing on GitHub stops a direct push to `main` or a merge with red checks) and that making the repo public or upgrading the plan closes it; which one is their call (cost).
+
+The agent runs it:
+
+1. `pnpm setup:github:check`. Nothing listed: done.
+2. `pnpm setup:github`. Safe to run again at any time.
+3. **No rights** (exit code 3; the agent's GitHub access usually may not change repo settings): write one job card: the owner runs `pnpm setup:github` in a clone of the repo, in a terminal where the GitHub CLI `gh` is signed in as an admin of the repo, and should see `setup-github-repo: OK`. On Done, run the check again.
+4. **Don't wait for it.** The job stays open while building continues: open laps, push branches, open PRs. Only the first merge waits: no PR is merged, by anyone, until the check prints OK (or the owner has chosen to go on without the ruleset).
 
 **Model A / B:** create `develop` from `main` once (`git push origin main:develop`).
 

@@ -10,6 +10,10 @@
  *   node scripts/setup-github-repo.cjs --check   → report drift, write nothing
  *   node scripts/setup-github-repo.cjs           → apply what drifts, then check again
  *
+ * Works the same on a personal account and in an organization; it uses repo-level settings only.
+ * GitHub Free has rulesets on public repos only (github.com/pricing, "Repository rules"): on a
+ * private repo without them the merge options are still set and the output says what is missing.
+ *
  * Exit codes: 0 in sync (or mode A/B: nothing to do) · 1 drift left · 2 error · 3 no rights
  * (the signed-in account cannot change repo settings; an admin runs the same command).
  *
@@ -186,6 +190,12 @@ function findActionsIntegrationId(checkRuns) {
   return run?.app?.id ?? null;
 }
 
+/** Said when GitHub refuses rulesets on a private repo although the account may change settings. */
+const NO_RULESETS =
+  "not available: this repo is private and its GitHub plan has no rulesets for private repos " +
+  "(GitHub Free has them on public repos only). Make the repo public or upgrade the plan, then run " +
+  "this again. Until then nothing on GitHub stops a direct push to main or a merge with failing checks";
+
 /** @param {unknown} err */
 function isRightsError(err) {
   return /HTTP 40[34]|Resource not accessible|Must have admin/i.test(
@@ -226,9 +236,16 @@ function tryRead(read) {
  */
 function readState(repo, gh) {
   const settings = gh([`repos/${repo}`]);
-  /** @type {any[]} */
-  const list = gh([`repos/${repo}/rulesets?includes_parents=false`]) || [];
-  const mine = list.find((r) => r.name === RULESET_NAME && r.target === "branch");
+  // GitHub Free has rulesets on public repos only, so on a private repo this read can be refused.
+  /** @type {any[] | null} */
+  let list = null;
+  try {
+    list = gh([`repos/${repo}/rulesets?includes_parents=false`]) || [];
+  } catch (err) {
+    if (!(settings.private === true && isRightsError(err))) throw err;
+  }
+  const rulesetsUnavailable = list === null;
+  const mine = (list || []).find((r) => r.name === RULESET_NAME && r.target === "branch");
   const ruleset = mine ? gh([`repos/${repo}/rulesets/${mine.id}`]) : null;
   // The Actions app id: from a check run on the default branch, else from the app's public page
   // (not reachable through every proxy).
@@ -241,7 +258,7 @@ function readState(repo, gh) {
   // A fork starts with workflows off; nothing runs until the owner enables them.
   const runs = tryRead(() => gh([`repos/${repo}/actions/runs?per_page=1`]));
   const actionsOffInFork = settings.fork === true && runs !== null && runs.total_count === 0;
-  return { settings, ruleset, integrationId, actionsOffInFork };
+  return { settings, ruleset, rulesetsUnavailable, integrationId, actionsOffInFork };
 }
 
 /**
@@ -250,10 +267,16 @@ function readState(repo, gh) {
  * @returns {string[]}
  */
 function report(repo, state) {
-  const lines = [
-    ...repoSettingsDrift(state.settings).map((line) => `merge options — ${line}`),
-    ...rulesetDrift(state.ruleset, state.integrationId).map((line) => `main ruleset — ${line}`),
-  ];
+  const paidHint =
+    state.settings.private === true ? " (on a private repo this may need a paid GitHub plan)" : "";
+  const lines = repoSettingsDrift(state.settings).map(
+    (line) => `merge options — ${line}${line.startsWith("allow_auto_merge") ? paidHint : ""}`
+  );
+  if (state.rulesetsUnavailable) lines.push(`main ruleset — ${NO_RULESETS}`);
+  else
+    lines.push(
+      ...rulesetDrift(state.ruleset, state.integrationId).map((line) => `main ruleset — ${line}`)
+    );
   if (state.actionsOffInFork) {
     lines.push(
       `actions — no workflow has run and this repo is a fork: GitHub keeps workflows off in a fork until ` +
@@ -301,39 +324,55 @@ function runCli(argv, io = {}) {
     }
 
     let state = readState(repo, gh);
+    /** @type {string | null} */
+    let stopped = null;
     if (!checkOnly) {
+      const noRights =
+        `setup-github-repo: this account may not change the settings of ${repo}. ` +
+        `A repo admin runs, in a clone of the repo with gh signed in:\n  pnpm setup:github\n`;
+      // Merge options first: they work on every plan, also when the ruleset cannot be set.
       const patch = buildRepoPatch(state.settings);
-      const needsRuleset = rulesetDrift(state.ruleset, state.integrationId).length > 0;
-      if (needsRuleset && state.integrationId === null) {
-        stderr(
-          "setup-github-repo: cannot find the GitHub Actions app id (no workflow has run on the default " +
-            "branch yet). Let one run finish, then run this again.\n"
-        );
-        return 2;
-      }
       try {
         if (patch) gh(["-X", "PATCH", `repos/${repo}`], patch);
-        if (needsRuleset) {
-          const payload = buildRulesetPayload(
-            /** @type {number} */ (state.integrationId),
-            state.ruleset
-          );
+      } catch (err) {
+        if (!isRightsError(err)) throw err;
+        stderr(noRights);
+        return 3;
+      }
+      const needsRuleset =
+        !state.rulesetsUnavailable && rulesetDrift(state.ruleset, state.integrationId).length > 0;
+      if (needsRuleset && state.integrationId === null) {
+        stopped =
+          "main ruleset — not set: cannot find the GitHub Actions app id because no workflow has run on " +
+          "the default branch yet. Let one run finish, then run this again";
+      } else if (needsRuleset) {
+        const payload = buildRulesetPayload(
+          /** @type {number} */ (state.integrationId),
+          state.ruleset
+        );
+        try {
           if (state.ruleset)
             gh(["-X", "PUT", `repos/${repo}/rulesets/${state.ruleset.id}`], payload);
           else gh(["-X", "POST", `repos/${repo}/rulesets`], payload);
+        } catch (err) {
+          if (!isRightsError(err)) throw err;
+          // The merge options went through, so on a private repo a refusal here is the plan.
+          if (!(state.settings.private === true && state.settings.permissions?.admin === true)) {
+            stderr(noRights);
+            return 3;
+          }
+          stopped = `main ruleset — ${NO_RULESETS}`;
         }
-      } catch (err) {
-        if (!isRightsError(err)) throw err;
-        stderr(
-          `setup-github-repo: this account may not change the settings of ${repo}. ` +
-            `A repo admin runs, in a clone of the repo with gh signed in:\n  pnpm setup:github\n`
-        );
-        return 3;
       }
       state = readState(repo, gh);
     }
 
     const lines = report(repo, state);
+    if (stopped) {
+      const kept = lines.filter((line) => !line.startsWith("main ruleset — "));
+      lines.length = 0;
+      lines.push(...kept, stopped);
+    }
     if (lines.length === 0) {
       stdout(`setup-github-repo: OK (${repo}: merge options and main ruleset match model-c)\n`);
       return 0;
