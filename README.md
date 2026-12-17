@@ -119,14 +119,9 @@ Mode lives in `src/config/git-workflow.json`; what each mode does is the SSOT ta
 
 Every mode: agents never commit or push to `main` (a Claude Code hook enforces it).
 
-**Model C:** no `develop`. GitHub does not copy merge options or branch rules to a new repo, so set them once:
+**Model C:** no `develop`, and nothing to set on GitHub. The agent guards `main` itself: it merges a pull request only by squash, with the pull request title as the commit, once the checks on its head are green (and starts them by hand when GitHub doesn't). Rules: `.claude/rules/git-workflow.md` § Guarding `main`.
 
-```bash
-pnpm setup:github        # needs the GitHub CLI (gh), signed in as an admin of your repo
-pnpm setup:github:check  # only reads; prints "setup-github-repo: OK" when everything is set
-```
-
-It changes settings of your GitHub repo only: squash merges with the pull request title as the commit, auto-merge, auto-delete of merged branches, and a `main` ruleset (changes reach `main` through a pull request with green `test` and `pr-title` checks). It works on a personal account and in an organization. On a private repo with GitHub Free, GitHub offers no rulesets; the command sets the rest and tells you.
+Optional, for a local terminal where the GitHub CLI (`gh`) is signed in as an admin of your repo: `pnpm setup:github` also sets matching GitHub settings (squash-only merges, auto-delete of merged branches, a `main` ruleset with required `test` and `pr-title`), and `pnpm setup:github:check` only reads them. Nothing waits on it; cloud sessions cannot write repo settings.
 
 **Model A / B:** create `develop` once:
 
@@ -286,7 +281,7 @@ This project uses **GTS**, **ESLint**, and **Prettier** together for code qualit
 
 This starter targets **Cloudflare Workers** with static assets, deployed via **Workers Builds** (push-to-deploy). GitHub is the **CI/quality gate only** — it never deploys, and no `CLOUDFLARE_API_TOKEN` secret is needed.
 
-- **GitHub:** runs `ci.yml`; rulesets per mode (table rows **`main` ruleset** / **`develop` ruleset**). Under Model C, `main` requires a PR plus green `test` and `pr-title` checks; release-please opens release PRs.
+- **GitHub:** runs `ci.yml`; no repo setting or ruleset is required. Under Model C the agent merges a PR to `main` only on green `test` on its head (`.claude/rules/git-workflow.md` § Guarding `main`); release-please opens release PRs.
 - **Cloudflare Workers Builds:** builds and deploys on push — `main` → production, every other branch → its own preview (Model A/B: `develop` is the stable staging preview).
 
 To connect a fork:
