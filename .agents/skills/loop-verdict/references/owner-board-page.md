@@ -37,7 +37,7 @@ textarea,input{font:inherit;width:100%;box-sizing:border-box;border:1px solid va
 .tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
 .badge{display:inline-block;min-width:20px;border-radius:99px;background:var(--accent);color:var(--bg);font-size:12px;padding:0 6px;margin-left:4px}
 .badge:empty{display:none}
-.opts{list-style:none;padding:0}.card>p,.opts .see,.fold p{white-space:pre-line}.fold{margin:0 0 10px}.fold summary{cursor:pointer;color:var(--muted)}.opts li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 8px}
+.opts{list-style:none;padding:0}.card>p,.opts .see,.fold p{white-space:pre-line}.fold{margin:0 0 10px}.fold summary{cursor:pointer;color:var(--muted)}.opts li{margin:0 0 8px}.opt{display:block;width:100%;text-align:left;padding:10px 12px}.opt .row{margin:0 0 2px}.opt.armed{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.opt .tap{color:var(--accent);font-weight:600}
 .visual{display:block;width:100%;height:480px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:8px 0}
 select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
 </style>
@@ -178,10 +178,16 @@ select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8
     if (card.context) kids.push(el("p", { textContent: card.context }));
     if (card.question) kids.push(el("p", { textContent: card.question }));
     const opts = ordered(card.options);
-    kids.push(el("ul", { className: "opts" }, opts.map((o) => el("li", {}, [el("div", { className: "row" }, [el("b", { textContent: o.label }), o.recommended ? el("span", { className: "chip rec", textContent: "Recommended" }) : ""]), o.description ? el("div", { className: "see", textContent: o.description }) : ""]))));
-    if (card.recommendation) kids.push(el("details", { className: "fold" }, [el("summary", { textContent: "Agent's recommendation" }), el("p", { textContent: card.recommendation })]));
     const box = noteBox(card);
-    kids.push(box, el("div", { className: "row" }, opts.map((o) => twoTap(ver(card) + "|" + o.label, o.label, "Tap again: " + o.label, o.recommended ? "primary" : "", () => queue(card, { kind: "answer", answer: o.label, text: box.value.trim() }, sec)))));
+    const k = ver(card) + "|";
+    const optBtn = (o) => el("button", { className: "opt" + (armed[k + o.label] ? " armed" : ""), disabled: saving, onclick: () => { if (armed[k + o.label]) { armed[k + o.label] = null; queue(card, { kind: "answer", answer: o.label, text: box.value.trim() }, sec); } else { Object.keys(armed).forEach((a) => a.startsWith(k) && (armed[a] = null)); armed[k + o.label] = 1; render(); } } }, [
+      el("div", { className: "row" }, [el("b", { textContent: o.label }), o.recommended ? el("span", { className: "chip rec", textContent: "Recommended" }) : ""]),
+      o.description ? el("div", { className: "see", textContent: o.description }) : "",
+      armed[k + o.label] ? el("div", { className: "tap", textContent: "Tap again to choose this" }) : "",
+    ]);
+    kids.push(el("ul", { className: "opts" }, opts.map((o) => el("li", {}, [optBtn(o)]))));
+    if (card.recommendation) kids.push(el("details", { className: "fold" }, [el("summary", { textContent: "Agent's recommendation" }), el("p", { textContent: card.recommendation })]));
+    kids.push(box);
   }
 
   function jobBody(card, sec, kids) {
