@@ -91,7 +91,7 @@ Copy `meta-write-adoption-guide/` to other projects and adjust the output folder
 | dry-run | `pnpm test:staged` | log only |
 | live (no commit) | `pnpm test:staged:live` | same as hook |
 
-**Merge safety:** Related or full pre-commit green is **not** merge-safe. Only the CI `test` job where work lands is authoritative (`.claude/rules/git-workflow.md` § Mode behavior table → **how work lands**: Model C the PR to `main`, also gated by `pr-title`; Model A the PR to `develop`; Model B the `develop` push run).
+**Merge safety:** Related or full pre-commit green is **not** merge-safe. Only the CI `test` job where work lands is authoritative (`.claude/rules/git-workflow.md` § Mode behavior table → **how work lands**: Model C the PR to `main`, on its head SHA, with the title checked, `.claude/rules/git-workflow.md` § Guarding `main`; Model A the PR to `develop`; Model B the `develop` push run).
 
 **Worktree sessions (Model C):** the Claude Code SessionStart hook (`scripts/ensure-deps-installed.cjs`) installs dependencies in a new worktree so these hooks run there too. Archive a finished session in the desktop app (or turn on auto-archive after PR merge) to remove its worktree.
 

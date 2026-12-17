@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Applies the GitHub settings a Model C repo needs and GitHub does not copy to a fork or to a
- * repo made from a template: the merge options and the `main` ruleset.
- * What they must be: .claude/rules/git-workflow.md § Mode behavior table (rows `main` ruleset,
- * fork setup) plus auto-delete of merged branches (DOC_DECISION_LOG lap-close-order D3).
- * This file is the one place that turns those rows into API payloads.
+ * Optional extra (DOC_DECISION_LOG no-github-clicks D1): applies GitHub settings that back up the
+ * agent's own merge guard (.claude/rules/git-workflow.md § Guarding `main`) on a Model C repo:
+ * squash-only merges with the PR title as commit, auto-delete of merged branches, and a `main`
+ * ruleset with required `test` and `pr-title`. Nothing in onboarding or the loop runs or waits on
+ * it; cloud sessions cannot write repo settings (proxy 403). This file is the one place that
+ * turns those settings into API payloads.
  *
  * Usage (needs `gh`, authenticated; repo is read from the `origin` remote):
  *   node scripts/setup-github-repo.cjs --check   → report drift, write nothing
