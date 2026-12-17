@@ -18,7 +18,7 @@ Branch strategy, pull requests, and production. Everything that differs by mode 
 | **Stop 2 surface** (owner test before production, skill-loop D47) | the PR preview, before merge |
 | **production** | the owner's Pass at Stop 2 → `loop-ship` merges the PR (§ Guarding `main`; or the owner merges it); a lap with no owner test merges on green CI (`loop-verdict` step 0) |
 | **"land on main / promote / release" means** | merge the PR — **never** dispatch promote |
-| **`main` guard** | the agent (§ Guarding `main`); no GitHub setting or ruleset is needed, and one a repo already has is never relied on |
+| **`main` guard** | the agent (§ Guarding `main`); no GitHub setting or ruleset needed; an existing one is never relied on |
 | **`develop` guard** | none (`develop` does not exist) |
 | **fork setup** | nothing on GitHub (`pnpm setup:github` is an optional extra for a local admin session); Cloudflare production branch `main` with previews on all branches; baseline release is automatic (`release-please.yml` `bootstrap` job) |
 
@@ -42,9 +42,9 @@ Plans (`documentation/jobs/**/DEVELOPMENT_PLAN.md`) and rules (`.claude/rules/**
 
 ## Guarding `main`
 
-No GitHub setting is required and none is handed to the owner (no-github-clicks D1): the agent does what a ruleset would. It merges a PR (C: into `main`; A: into `develop`) only through the merge API, and only when:
+No GitHub setting is needed or handed to the owner (no-github-clicks D1). It merges a PR (C: into `main`; A: into `develop`) only through the merge API, and only when:
 
-1. **Green head:** `test` (and `pr-title` where it ran) succeeded on the PR's current head SHA. When no check starts on that SHA within a few minutes of the push (seen on forks), the agent dispatches `ci.yml` on the PR branch itself and judges that run on the same SHA.
+1. **Green head:** `test` (and `pr-title` where it ran) succeeded on the PR's current head SHA. If no check starts on it within minutes of the push (seen on forks), the agent dispatches `ci.yml` on the branch and judges that run.
 2. **Title:** the agent checks the conventional title itself (a hand-dispatched `pr-title` has no title to check).
 3. **Pass:** the owner's Pass is in, where the lap has an owner test (**production** row).
 

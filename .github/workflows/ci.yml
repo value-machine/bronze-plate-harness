@@ -10,7 +10,8 @@ on:
     branches: [main, develop]
     types: [opened, edited, synchronize, reopened]
   # release-please.yml dispatches this on release-PR branches (GITHUB_TOKEN PRs do not
-  # trigger pull_request runs); `test` then reports on the release PR's head commit.
+  # trigger pull_request runs); `test` then reports on the release PR's head commit. The agent
+  # also dispatches it on a PR branch where no check started (git-workflow rule § Guarding `main`).
   workflow_dispatch:
   # The full test suite runs here once a week (Monday 03:17 UTC) and on a manual run; PRs and
   # pushes run only the tests related to the files they changed. Owner decision: ci-cost D6.
@@ -29,8 +30,9 @@ concurrency:
 jobs:
   pr-title:
     # Conventional `type: subject` PR titles become the squash commit and feed release-please.
-    # The job runs on every event so the required check reports success on release PRs, whose
-    # CI comes from the workflow_dispatch above: a skipped required check blocks the merge.
+    # The job runs on every event so pr-title reports success on release PRs and dispatched runs:
+    # where a repo has a ruleset, a skipped required check blocks the merge. The agent checks the
+    # title itself before merging (git-workflow rule § Guarding `main`).
     # Only pull_request runs check a title; release-please writes its own conventional title.
     runs-on: ubuntu-latest
     timeout-minutes: 5
