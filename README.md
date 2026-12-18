@@ -250,11 +250,11 @@ The app runs without Supabase. Set it up anytime: ask your agent, or follow [Ste
 - `pnpm build` - Build for production
 - `pnpm preview:worker` - Preview production build in Workers runtime (`pnpm build && wrangler dev`)
 - `pnpm deploy` - Deploy to Cloudflare Workers (`wrangler deploy`)
-- `pnpm lint` - Run ESLint (code quality checks)
+- `pnpm lint` - Run ESLint (code quality checks; any warning fails it)
 - `pnpm lint:fix` - Auto-fix ESLint errors
 - `pnpm format` - Format all code with Prettier
 - `pnpm format:check` - Check if code is formatted correctly
-- `pnpm type-check` - Run TypeScript type checking
+- `pnpm type-check` - Run TypeScript type checking (TypeScript 7; ESLint and other tools keep TypeScript 6)
 - `pnpm test` - Run tests
 - `pnpm test:ui` - Run tests with UI
 - `pnpm test:coverage` - Run tests with coverage
@@ -349,7 +349,7 @@ Run tests:
 ```bash
 pnpm test
 pnpm test:classify   # classifier + executor unit tests
-pnpm test:run        # full Vitest suite (CI runs related tests per PR, the full suite weekly)
+pnpm test:run        # full Vitest suite (CI runs related tests per PR, the full suite nightly)
 pnpm test:staged     # dry-run — preview pre-commit test mode + paths
 pnpm test:staged:live # run the same tests as pre-commit without committing
 ```
