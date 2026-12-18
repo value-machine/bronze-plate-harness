@@ -7,6 +7,14 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## thread-consent — claude/lesson-thread-consent
+
+Lesson from the no-github-clicks lap (#102): the owner approved the rule change on the board, the orchestrator relayed it, and the thread's auto-mode safety check refused the edit until the owner approved in the thread's own session.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Protected edits in an auto-mode thread | closed | The thread bundles its protected edits into one script; the orchestrator cards a job linking the thread session so the owner approves there once | owner (board, 2026-12-18) | Home: `loop-orchestrate` § Steps 3 (Questions). Scope: harness. |
+
 ## tooling-overhead — claude/tooling-overhead
 
 Less tooling overhead, no app behavior change: a faster type-check, lint that fails on warnings, and the full test suite every night.
