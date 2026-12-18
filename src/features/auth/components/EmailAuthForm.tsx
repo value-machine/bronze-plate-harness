@@ -23,6 +23,35 @@ const MODE_OPTIONS: SegmentedControlOption<EmailAuthMode>[] = [
 
 const textLinkClassName = "text-xs text-primary hover:underline";
 
+const getSubmitLabel = (mode: EmailAuthMode, loading: boolean): string => {
+  if (loading) return "Please wait…";
+  if (mode === "forgot-password") return "Send reset link";
+  if (mode === "sign-up") return "Create account";
+  return "Sign in with email";
+};
+
+interface ModeLinkProps {
+  mode: EmailAuthMode;
+  onModeChange: (mode: EmailAuthMode) => void;
+}
+
+/** "Forgot password?" under sign-in, "Back to sign in" under forgot-password. */
+const ModeLink = ({ mode, onModeChange }: ModeLinkProps) => {
+  if (mode === "sign-up") return null;
+  const isForgotMode = mode === "forgot-password";
+  return (
+    <div className={isForgotMode ? "mt-1" : "mt-1 text-right"}>
+      <button
+        type="button"
+        onClick={() => onModeChange(isForgotMode ? "sign-in" : "forgot-password")}
+        className={textLinkClassName}
+      >
+        {isForgotMode ? "Back to sign in" : "Forgot password?"}
+      </button>
+    </div>
+  );
+};
+
 interface EmailAuthFormProps {
   authDisabled?: boolean;
 }
@@ -38,76 +67,39 @@ export const EmailAuthForm = ({ authDisabled = false }: EmailAuthFormProps) => {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const isForgotMode = mode === "forgot-password";
-  const displayError = validationError;
+
+  const clearMessages = () => {
+    setValidationError(null);
+    setSuccessMessage(null);
+    clearAuthError();
+  };
 
   const handleModeChange = (newMode: EmailAuthMode) => {
     setMode(newMode);
-    setValidationError(null);
-    setSuccessMessage(null);
-    clearAuthError();
-  };
-
-  const handleForgotPassword = () => {
-    setMode("forgot-password");
-    setValidationError(null);
-    setSuccessMessage(null);
-    clearAuthError();
-  };
-
-  const handleBackToSignIn = () => {
-    setMode("sign-in");
-    setValidationError(null);
-    setSuccessMessage(null);
-    clearAuthError();
+    clearMessages();
   };
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (authDisabled) {
-      return;
-    }
-    setValidationError(null);
-    setSuccessMessage(null);
-    clearAuthError();
+    if (authDisabled) return;
+    clearMessages();
 
-    const emailError = validateEmailField(email);
-    if (emailError) {
-      setValidationError(emailError);
+    const fieldError =
+      validateEmailField(email) ?? (isForgotMode ? null : validatePasswordField(password));
+    if (fieldError) {
+      setValidationError(fieldError);
       return;
     }
 
     if (isForgotMode) {
-      const sent = await requestPasswordReset(email);
-      if (sent) {
-        setSuccessMessage(PASSWORD_RESET_SENT_MESSAGE);
-      }
-      return;
-    }
-
-    const passwordError = validatePasswordField(password);
-    if (passwordError) {
-      setValidationError(passwordError);
+      if (await requestPasswordReset(email)) setSuccessMessage(PASSWORD_RESET_SENT_MESSAGE);
       return;
     }
 
     resetRedirect();
-
-    if (mode === "sign-up") {
-      const credentials: SignUpCredentials = { email: email.trim(), password };
-      await signUp(credentials);
-      return;
-    }
-
-    const credentials: LoginCredentials = { email: email.trim(), password };
-    await login(credentials);
+    const credentials: LoginCredentials & SignUpCredentials = { email: email.trim(), password };
+    await (mode === "sign-up" ? signUp(credentials) : login(credentials));
   };
-
-  const submitLabel = (() => {
-    if (loading) return "Please wait…";
-    if (isForgotMode) return "Send reset link";
-    if (mode === "sign-up") return "Create account";
-    return "Sign in with email";
-  })();
 
   return (
     <form onSubmit={handleSubmit} className="w-full">
@@ -120,9 +112,9 @@ export const EmailAuthForm = ({ authDisabled = false }: EmailAuthFormProps) => {
         />
       )}
 
-      {displayError && (
+      {validationError && (
         <Alert variant="destructive" className={formInlineAlertClassName}>
-          {displayError}
+          {validationError}
         </Alert>
       )}
 
@@ -154,28 +146,14 @@ export const EmailAuthForm = ({ authDisabled = false }: EmailAuthFormProps) => {
         />
       )}
 
-      {mode === "sign-in" && (
-        <div className="mt-1 text-right">
-          <button type="button" onClick={handleForgotPassword} className={textLinkClassName}>
-            Forgot password?
-          </button>
-        </div>
-      )}
-
-      {isForgotMode && (
-        <div className="mt-1">
-          <button type="button" onClick={handleBackToSignIn} className={textLinkClassName}>
-            Back to sign in
-          </button>
-        </div>
-      )}
+      <ModeLink mode={mode} onModeChange={handleModeChange} />
 
       <Button
         type="submit"
         className={cn("w-full", formStackSpacing.sectionAbove)}
         disabled={loading || authDisabled}
       >
-        {submitLabel}
+        {getSubmitLabel(mode, loading)}
       </Button>
 
       {mode === "sign-up" && (

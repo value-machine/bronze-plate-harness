@@ -1,11 +1,12 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { Alert } from "@/components/common/Alert";
 import { Button } from "@/components/common/Button";
 import { FormField } from "@/components/common/FormField";
 import { PageLoadingState } from "@/components/common/PageLoadingState";
 import { useAuthContext } from "@/shared/context/AuthContext";
-import { getSupabase, isSupabaseConfigured } from "@/shared/services/supabaseService";
+import { isSupabaseConfigured } from "@/shared/services/supabaseService";
+import { usePasswordRecovery } from "@/features/auth/hooks/usePasswordRecovery";
 import { validatePasswordConfirmation } from "@/features/auth/services/authValidation";
 import {
   appScrollContentClassName,
@@ -29,45 +30,7 @@ export const ResetPasswordPage = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [validationError, setValidationError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const [recoveryReady, setRecoveryReady] = useState(false);
-  const [checkingRecovery, setCheckingRecovery] = useState(true);
-
-  useEffect(() => {
-    if (!isSupabaseConfigured()) {
-      setCheckingRecovery(false);
-      return;
-    }
-
-    const supabase = getSupabase();
-    const hashParams = new URLSearchParams(
-      window.location.hash.startsWith("#") ? window.location.hash.slice(1) : window.location.hash
-    );
-    const isRecoveryHash = hashParams.get("type") === "recovery";
-
-    if (isRecoveryHash) {
-      setRecoveryReady(true);
-      setCheckingRecovery(false);
-      return;
-    }
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY") {
-        setRecoveryReady(true);
-        setCheckingRecovery(false);
-      }
-    });
-
-    const timeoutId = window.setTimeout(() => {
-      setCheckingRecovery(false);
-    }, 3000);
-
-    return () => {
-      subscription.unsubscribe();
-      window.clearTimeout(timeoutId);
-    };
-  }, []);
+  const { checkingRecovery, recoveryReady } = usePasswordRecovery();
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
