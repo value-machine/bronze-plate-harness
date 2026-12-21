@@ -7,6 +7,15 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## less-waiting — claude/less-waiting
+
+Adoption of a fork's "less waiting in agent-driven development" guide (Merantau3). Already covered here: TypeScript 7 type-check, release-please versioning, one branch per task, nightly full suite, the permission allowlist. Skipped: a shared `node_modules` across worktrees, a queue for heavy commands on one PC, the Vitest module cache (experimental, small gain at this size).
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Pre-commit check order | closed | The feature README check runs before lint-staged | owner (board, 2026-12-21) | The fork's hook refused 27 of 34 commits for a missing README only after about 28 s. Home: `.husky/pre-commit`. |
+| D2 | Keep the shared test setup light | closed | A test fails when `tests/setup.ts` reaches more than 5 app modules (2 today) | owner (board, 2026-12-21) | The fork's setup grew to 1,855 modules before every test file. Home: `tests/integration/setupWeight.test.ts`. |
+
 ## thread-consent — claude/lesson-thread-consent
 
 Lesson from the no-github-clicks lap (#102): the owner approved the rule change on the board, the orchestrator relayed it, and the thread's auto-mode safety check refused the edit until the owner approved in the thread's own session.
