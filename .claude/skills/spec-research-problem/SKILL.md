@@ -19,7 +19,7 @@ The one home for "how deep must we look here" and for what the looking hands ove
 | Field | Value |
 |---|---|
 | In | The request and its evidence in the user's own words; the code at the spot; feature READMEs; `documentation/DOC_APP_VISION.md`; recorded decisions; `src/config/app-tasks.json` and its archive |
-| Out | The research note (§ Output): in `BRIEF.md` § Research, at XS under `## Research` in the lap's `DECISIONS.md`, in chat when owner-direct; at rung 1 with no signal only its one-line form. Each `Could not find` line as an owner question |
+| Out | The research note (§ Output): in `BRIEF.md` § Research, at XS under `## Research` in the lap's `DECISIONS.md`, in chat when owner-direct, for a brainstorm in its saved file ([`brainstorm.md`](../spec-ideate-directions/references/brainstorm.md)); at rung 1 with no signal only its one-line form. Each `Could not find` line as an owner question |
 | Calls | if rung 1 must reproduce a failure → [`spec-debug-runtime`](../spec-debug-runtime/SKILL.md) (to reproduce only) · if called by the owner directly and the solution is still open after the note → [`spec-ideate-directions`](../spec-ideate-directions/SKILL.md) |
 | Called by | [`loop-refine`](../loop-refine/SKILL.md) (before the brief), [`loop-plan`](../loop-plan/SKILL.md) (the plan needs more than the note holds), [`spec-simplify-flow`](../spec-simplify-flow/SKILL.md) (the flow map), [`spec-ideate-directions`](../spec-ideate-directions/SKILL.md) (input missing, or the owner said "explore first") · owner |
 | Next | Back to the caller |
@@ -53,6 +53,7 @@ Each climbs one rung from where the looking stands.
 - Requests from different places share one cause: one rung deeper than the deepest of them.
 - The thing is partly made or used outside the app: rung 4.
 - A link in your own explanation has no evidence and the outcome depends on it: one rung deeper, or name it under `Assumptions`.
+- The owner asks for a brainstorm: at least rung 2, and rung 4 when the question is about something the app doesn't have yet or how others do it. The other signals still climb.
 - The owner says "look deeper" or answers "Explore first": one rung deeper than the note reached. Already at rung 4: what is still missing is a `Could not find` question.
 
 ## Examples

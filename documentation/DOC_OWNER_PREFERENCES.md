@@ -14,6 +14,7 @@ Confirmed by the owner on 2027-01-01.
 | Nobody has to click anything in GitHub, including confirmation boxes | 2026-12-17 | `.claude/rules/git-workflow.md` § Guarding `main` |
 | A fix in the template also reaches the projects made from it | 2026-12-17, 2027-01-01 | [`loop-ship`](../.agents/skills/loop-ship/SKILL.md) step 5 |
 | The owner deals with the orchestrator, and with a thread only when they choose to | 2027-01-01 | [`loop-orchestrate`](../.agents/skills/loop-orchestrate/SKILL.md) |
+| A brainstorm always ends in a visual page, never in text only | 2027-01-01 | [`brainstorm.md`](../.agents/skills/spec-ideate-directions/references/brainstorm.md) |
 
 ## Heard once
 

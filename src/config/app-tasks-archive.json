@@ -1,5 +1,30 @@
 [
   {
+    "title": "Learn: links on the owner board aren't clickable",
+    "description": "Owner: URLs in owner-board cards are dead text, here and in consuming repos, and it recurs. Result: landed in #113; links are clickable, a test opens the page, and sessions update an older board.",
+    "status": "done"
+  },
+  {
+    "title": "Build in: brainstorm threads with a visual page",
+    "description": "Owner's pick (board, 2027-01-01): a brainstorm request starts a thread that researches, works out options and returns a visual page; the result is also saved in the repo. Thread: lap brainstorm-thread. Result: landed in #117; `spec-ideate-directions/references/brainstorm.md`.",
+    "status": "done"
+  },
+  {
+    "title": "System skills: each big system explains itself",
+    "description": "Owner's pick (board, 2027-01-01): agents create and update a skill for each large or spread-out app system by themselves. Thread: lap system-skills. Result: landed in #116; `loop-check/references/system-skill.md`.",
+    "status": "done"
+  },
+  {
+    "title": "Card guard",
+    "description": "A question card is checked before the owner sees it; a broken card goes back to the agent. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md idea 1. Waits on lap board-links. Thread: lap card-guard. Result: not built; #113 and #115 fixed the board itself (DOC_DECISION_LOG.md § card-guard).",
+    "status": "done"
+  },
+  {
+    "title": "Memory: repeated corrections become preferences",
+    "description": "A correction given twice is proposed as a standing preference, kept in the repo. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md idea 3. Thread: lap owner-preferences. Result: landed in #112; documentation/DOC_OWNER_PREFERENCES.md.",
+    "status": "done"
+  },
+  {
     "title": "Decide whether the app uses anonymous sign-ins",
     "description": "The app asked Supabase for an anonymous session on every visit and Supabase refused (anonymous_provider_disabled, HTTP 422). Result: the owner picked 'stop asking' on the owner board (2026-12-17); both calls and the service function are removed, guest sessions can still be added later (documentation/DOC_DECISION_LOG.md § anonymous-signins).",
     "status": "done"
