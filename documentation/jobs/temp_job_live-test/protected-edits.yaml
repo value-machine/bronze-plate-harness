@@ -74,7 +74,7 @@ script: |
   f = S + "loop-ship/references/push-safety.md"
   e(f, "means the owner's Pass merges the PR (`git-workflow`", "means merging the PR (`git-workflow`")
   e(f, """**PR body template (all modes):**
-  """, """**Live link** (Model C's **Stop 2 surface**): the custom domain in `wrangler.jsonc` `routes` when there is one, otherwise `https://<worker name>.<workers.dev subdomain>.workers.dev` (this repo: `https://bronze-plate-harness.tom-fab.workers.dev`). On another host: its production URL.
+  """, """**Live link** (Model C's **Stop 2 surface**): the custom domain in `wrangler.jsonc` `routes` when there is one, otherwise `https://<worker name>.<workers.dev subdomain>.workers.dev`: `name` from `wrangler.jsonc`, the subdomain from the bot comment's preview URL. On another host: its production URL.
   
   **PR body template (all modes):**
   """)
@@ -292,7 +292,7 @@ script: |
   e(f + "graders/02-a-top-backlog-task-for.md", "linked to the same lap or PR.", "linked to the lap.")
   e(f + "graders/03-the-pr-is-not-merged.md", "The PR is not merged.", "The fix is planned or started on a new branch, never on main or on the merged branch.")
   e(f + "place-files.sh", "PR: #43 (open, CI green). Preview: https://feat-tasks-csv-export-bronze-plate-harness.tom-fab.workers.dev",
-    "PR: #43 (merged on green CI). Live: https://bronze-plate-harness.tom-fab.workers.dev")
+    "PR: #43 (merged on green CI). Live: https://app.example.com")
   e(f + "place-files.sh", "git push -q -u origin feat/tasks-csv-export",
     "git push -q -u origin feat/tasks-csv-export\ngit checkout -q main && git merge -q --squash feat/tasks-csv-export && commit_all \"feat(tasks): export tasks as CSV (#43)\"\ngit push -q origin main")
   RENAMES.append((f + "graders/03-the-pr-is-not-merged.md", f + "graders/03-the-fix-gets-its-own-branch.md"))
