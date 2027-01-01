@@ -7,6 +7,16 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## card-guard — claude/card-guard
+
+Started as a check that stops a broken owner-board card before the owner sees it; ended as a correction of the board instructions, which named tools that no longer exist and a page template that lost its phone layout.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | No card guard | closed | The script, hook and page fallback that would refuse a broken card are not built; only the board instructions are corrected | owner (chat, 2027-01-01: left the choice to the agent's best estimate) | board-links already made a decision answerable in any state the agent isn't acting on. The hook would depend on tool names that change and would recognise the board by guesswork. Still possible: a decision without options shows nothing to pick, and a card without `lap` isn't shown; neither has been seen. Reopen when one is. |
+| D2 | Brief, and how the board instructions name tools | closed | Building: board steps that name actions, with the tool names as a dated example, and a page template that is a complete HTML document. Not: a card guard. Size: XS. | loop-refine | clear-winner; considered: swapping in the new tool names only. Success check: no step depends on a tool name, and the template opens at phone width when served as is · Owner test: none: nothing shows in the app · Edge: owner board skill — ride · Research: rung 1, no signal · Consent for `owner-board.md` and `owner-board-page.md`: the same owner message as D1 |
+| D3 | Page layout on a phone | closed | A plain `width=device-width` viewport, no `viewport-fit=cover` | loop-plan | clear-winner; considered: `viewport-fit=cover` with safe-area padding. Without `cover` the browser keeps the page inside the safe area, so no padding is needed. |
+
 ## approve-once — claude/log-approve-once
 
 Idea 2 of `documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md`: one owner approval that covers a whole job.

@@ -1,10 +1,16 @@
 # Owner board page
 
-The page [`owner-board.md`](owner-board.md) § Steps 1 publishes, and publishes again when the version below is higher than the board's. **Any change to the page raises the number in its `owner-board-version` tag**; `scripts/owner-board-page.test.cjs` fails until it does. Open this file only to copy the page below into `<scratchpad>/owner-board/index.html`; a shell copy keeps it out of context (`awk '/^```html/{f=1;next}/^```$/{f=0}f' <this file> > index.html`). Copy as-is; the page fills itself from the database and carries the `TBPick` script it injects into visual decisions.
+The page [`owner-board.md`](owner-board.md) § Steps 1 publishes, and publishes again when the version below is higher than the board's. **Any change to the page raises the number in its `owner-board-version` tag**; `scripts/owner-board-page.test.cjs` fails until it does. Open this file only to copy the page below into `<scratchpad>/owner-board/index.html`; a shell copy keeps it out of context (`awk '/^```html/{f=1;next}/^```$/{f=0}f' <this file> > index.html`). Copy as-is: it is a complete HTML document, because hosts may serve the file without adding anything (card-guard D3). The page fills itself from the database and carries the `TBPick` script it injects into visual decisions.
 
 ```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Owner board</title>
-<meta name="owner-board-version" content="1">
+<meta name="claude:search" content="Board of everything a repo's owner still has to do: decisions to answer, jobs to finish and tests to try. The owner answers on the cards, and the agents pick the answers up.">
+<meta name="owner-board-version" content="2">
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--text:#1d1d1b;--muted:#6b6b66;--line:#e3e2dc;--ok:#1f7a3f;--fail:#b3261e;--accent:#2f5fd0;--chip:#efeee9;--new:#fff4d6}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161614;--card:#1f1f1c;--text:#ecebe6;--muted:#a3a29c;--line:#34332f;--ok:#5cc184;--fail:#f08a82;--accent:#8aa9ff;--chip:#2a2a26;--new:#3a3220}}
@@ -42,6 +48,8 @@ textarea,input{font:inherit;width:100%;box-sizing:border-box;border:1px solid va
 .visual{display:block;width:100%;height:480px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:8px 0}
 select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
 </style>
+</head>
+<body>
 <main>
   <h1>Owner board</h1>
   <div class="sub" id="sub">Loading…</div>
@@ -364,4 +372,6 @@ select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8
   boot();
 })();
 </script>
+</body>
+</html>
 ```
