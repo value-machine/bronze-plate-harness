@@ -21,6 +21,21 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 | D6 | What the PR preview is for | closed | The agent's own check before the merge: it tries the owner's steps there. Never handed to the owner under Model C | agent | The owner no longer catches a broken screen before it is live, so the agent looks first |
 | D7 | The owner merges a PR | closed | Not a verdict under Model C: the lap still gets its live check and test | agent | Follows D1: the merge comes before the test, whoever does it |
 | D8 | Card field `preview` | closed | Keeps its name and holds the link to test; only the page's words change | agent | Existing cards use `preview`; renaming it would leave them without a link. The new words reach existing boards through the page version (board-links D3) |
+## owner-preferences — claude/owner-preferences
+
+A correction the owner gives twice becomes a standing preference, kept in `documentation/DOC_OWNER_PREFERENCES.md`.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Where a preference acts | closed | In the rule or skill that runs at the moment it matters, by the lesson home ladder; the list is an index with the owner's words and is not loaded every session | loop-refine | clear-winner: costs nothing per session and the always-loaded files are full. considered: load the list every session, an always-on rule holding the list |
+| D2 | A new file | closed | One: `documentation/DOC_OWNER_PREFERENCES.md` | loop-refine | The owner needs one short page to read and remove from. considered: a section in the vision (product text, placeholder in the template), rows in the decision log (history, about 170 KB) |
+| D3 | First occurrences | closed | A "Heard once" section in the same file, at most 20 lines, oldest dropped; written on the PR that is already open, never a PR of its own | loop-refine | The second remark comes in other words, so it is recognized by reading a short list, not by searching a long log. considered: `Heard once:` lines in the decision log, backlog tasks |
+| D4 | Lesson or preference | closed | Lesson: the result was wrong, and the repo, a check or a test can show it. Preference: another way would have worked as well, and only the owner's word settles it | loop-refine | Both use the same ladder and consent |
+| D5 | Template and project | closed | One list, copied into new projects, whose owner keeps or drops lines; no scope tag | loop-refine | considered: scope tags, two files, an onboarding step |
+| D6 | Measuring success | closed | A correction on a confirmed preference is handled as a lesson, so it shows in the lesson record; no separate count | loop-refine | considered: `missed <date>` on each line |
+| D7 | Lean version | closed | One section, one trigger line, one sentence in `loop-ship`, one page; the page shows preferences and dates, no quotes | owner's remark on needless complexity (relayed by the orchestrator, 2027-01-01) | considered: the first design, 6 existing files plus a procedure file. Trial with two fresh agents on a scratch copy: a first remark was recorded and not proposed; a repeat in other words was proposed once, with its earlier date and the conflicting rule |
+| D8 | Consent and first list | closed | Lean version approved, with five confirmed preferences | owner (chat, 2027-01-01) | The exception to "never start a new notes store" (`lesson-procedure.md` § 3) was on the card. Two sentences in `AGENTS.md` were shortened to stay under its size limit. |
+
 ## brainstorm-thread — claude/brainstorm-thread
 
 A brainstorm the owner asks for runs in its own thread and always ends in a visual page, with a plain copy in the repo (platform-agnostic D1). A blank agent's dry run on a host without artifacts or threads produced both files; an independent review found seven gaps, six fixed and one reported (D10). A second dry run on the shortened text made both files and was stopped before its final report.
