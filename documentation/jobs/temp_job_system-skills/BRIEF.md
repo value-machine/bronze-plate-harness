@@ -35,5 +35,5 @@ M — one rule, two skills, one script with tests.
 ## Plan
 1. The check and fixtures in `scripts/validate-skills.cjs` and its test. Gate: `pnpm test:classify`. Done.
 2. The overview test skips `system-*`. Gate: its Vitest run. Done.
-3. Protected edits as one patch ([`PROTECTED_EDITS.md`](PROTECTED_EDITS.md)), tried in a scratch clone. Waits for the owner's approval.
+3. Protected edits as one patch, tried in a scratch clone, then applied by the orchestrator (D6). Done.
 4. Apply, sync the mirrors, all gates, decision log, PR.

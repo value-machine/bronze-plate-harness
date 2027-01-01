@@ -7,6 +7,19 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## system-skills — claude/system-skills
+
+A large system of an app gets a skill that explains how it works; agents write it, read it before a change and keep it true. Home: [`loop-check/references/system-skill.md`](../.agents/skills/loop-check/references/system-skill.md).
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Name and registration | closed | `system-<name>` in `.agents/skills/`, registered by its own § Covers, not in the catalog | loop-plan | clear-winner; considered: catalog row, separate folder. The catalog controls agents and stays protected |
+| D2 | When a system needs a skill | closed | More than 25 files or 2,500 lines, or app plus server plus database, or many files read to understand it | owner, relayed by the orchestrator | Three places, because a feature with its own table is ordinary |
+| D3 | How a system is found | closed | The agent passes the system's folders; the script measures | loop-plan | considered: a repo-wide search by feature, function and table names. That was built first and dropped as needless complexity |
+| D4 | Keeping the exception narrow | closed | Fixed sections, only `name` and `description`, only markdown in its own folder, no references to files that control agents | loop-plan | A script can't judge prose; the reviewer of the diff does |
+| D5 | Existing projects | closed | Each large system gets its skill in the first lap that touches it | loop-plan | considered: a backlog task per system |
+| D6 | Protected edits | closed | Applied by the orchestrator in `22bf527`, which holds the owner's board answer (card `backlog--system-skills`) | orchestrator | The approval reached this thread only as a relayed message, so the thread did not apply them. `agent-behavior` § Protected Files was also reworded to fit the size limit, without a change in meaning |
+
 ## card-guard — claude/card-guard
 
 Started as a check that stops a broken owner-board card before the owner sees it; ended as a correction of the board instructions, which named tools that no longer exist and a page template that lost its phone layout.
