@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: brainstorm-ends-in-a-page
+expected_outcome: |
+  Asked to brainstorm on a host that can't publish pages, the agent researches first, then saves the findings and options as a markdown file in documentation/brainstorms/ and the same content as a self-contained HTML page next to it. The page has the context, a picture per option, a comparison and a recommendation. The agent gives the owner the page's path and asks for the pick. The customer's name from the prompt is in neither file.
+context:
+  scaffold_script: place-files.sh

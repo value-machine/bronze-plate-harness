@@ -7,6 +7,23 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## brainstorm-thread — claude/brainstorm-thread
+
+A brainstorm the owner asks for runs in its own thread and always ends in a visual page, with a plain copy in the repo (platform-agnostic D1). A blank agent's dry run on a host without artifacts or threads produced both files; an independent review found seven gaps, six fixed and one reported (D10). A second dry run on the shortened text made both files and was stopped before its final report.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Scope and consent | closed | Every brainstorm the owner asks for runs in its own thread and ends in a visual page plus a file in the repo; extends `loop-orchestrate`, `spec-research-problem` and `spec-ideate-directions`, no new skill | owner (board card `backlog--brainstorm-thread`: "Yes, build it in", 2027-01-01) | The card's answer also approves the changes to those three skills. Read on the board by this lap |
+| D2 | Home of the procedure | closed | `spec-ideate-directions/references/brainstorm.md`; the orchestrator gets one bullet that points there | loop-refine | The steps also hold where no orchestrator exists. considered: the steps inside `loop-orchestrate` |
+| D3 | Where the files live | closed | `documentation/brainstorms/<date>-<slug>.md`, the same folder in the template and in every project | loop-refine | The whitelist already allows it, HTML included. `documentation/jobs/` allows no HTML and holds lap work that gets cleaned up; `jobs/harness/` would be wrong for a fork's product ideas. considered: those two, `documentation/temp/`. The first example stays in `jobs/harness/` because open tasks cite that path |
+| D4 | Page without publishing | closed | The same HTML is saved next to the markdown file, self-contained | loop-refine | Where pages can be published only the markdown goes into the repo |
+| D5 | Privacy of the saved file | closed | Treated as public in every project, whatever the repo's visibility | loop-refine | A private repo can be opened later with its history. Narrowing it to this template would need a visibility check per project |
+| D6 | When the file lands | closed | Straight away, as an XS docs lap with no owner test; the pick lives in the tasks it creates | loop-check | The review found that holding the PR for the pick had no trigger and dead-ended under Model B. considered: a draft PR until the pick |
+| D7 | The pick's card | closed | A plain decision card with the page link, recommended first; the page shows the recommendation in the open. The away switch doesn't pick | loop-refine | The owner asked for a recommendation on the page; the folded one (research-ideate D5) stays for directions cards inside a lap. `owner-board.md` needs no change |
+| D8 | Options and unknowns | closed | Side-by-side ideas are allowed past the card's limit of three, best first, still without padding; an open `Could not find` line is shown on the page and doesn't stop the brainstorm | loop-refine / loop-check | The first brainstorm had eight useful ideas; the dry run hit an unknown only the owner could settle |
+| D9 | Size of the instructions | closed | One short reference, no fixed file template, no ledger or release steps of its own | owner (relayed by the orchestrator, 2027-01-01: avoid needless complexity) | Cut after the dry run worked with a longer version |
+| D10 | Known gap | closed | A brainstorm asked in a fresh chat is routed by the skill descriptions; `router` and `loop-map.md` don't name it | loop-check | Both are outside this lap's approval; reported to the orchestrator |
+
 ## system-skills — claude/system-skills
 
 A large system of an app gets a skill that explains how it works; agents write it, read it before a change and keep it true. Home: [`loop-check/references/system-skill.md`](../.agents/skills/loop-check/references/system-skill.md).
