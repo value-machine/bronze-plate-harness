@@ -1,7 +1,7 @@
 [
   {
     "title": "Bring the next less-steering ideas to the owner",
-    "description": "Card guard is dropped and Memory has landed, so this can start, ask the owner about Project post, Tester and Undo. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md ideas 4-6.",
+    "description": "Ask the owner about Tester and Undo (ideas 5 and 6 in documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md). The live-test change already covers part of both: the agent tries the test steps before the merge and checks that the change is live. Project post has its own brainstorm: documentation/brainstorms/2027-01-01-project-post.md.",
     "status": "to-do"
   },
   {
@@ -86,12 +86,17 @@
   },
   {
     "title": "Name brainstorms and system skills in the routing skills",
-    "description": "Small text gaps found in #116 and #117: router/SKILL.md Calls and loop-map.md don't name a brainstorm, so in a fresh chat only the skill descriptions route it; meta-write-skill still says every skill needs a catalog row, which system skills don't. Protected files: ask the owner once for all three.",
+    "description": "Small text gaps found in #116 and #117: router/SKILL.md Calls and loop-map.md don't name a brainstorm, so in a fresh chat only the skill descriptions route it; meta-write-skill still says every skill needs a catalog row, which system skills don't. Protected files: ask the owner once for all three. Ask in the same card for the gaps the first real brainstorm found: (1) spec-ideate-directions says to stop on an open 'Could not find' line while brainstorm.md step 1 says to go on; (2) a thread puts such a question on the page and in its report instead of asking the owner; (3) 'do nothing' gets a place with its real cost; (4) a question with two independent parts gets options per part, then combined picks; (5) private names may be on the page while the file uses letters, and otherwise the two match; (6) an empty code search across repos is not proof.",
     "status": "to-do"
   },
   {
     "title": "Remove the finished lap folders on main",
     "description": "Folders documentation/jobs/temp_job_* of laps that landed before the live-test change would be listed as untested. All of them passed or had no owner test: remove them in the next catch-up. Also fix one pointer: modes-ab.md § Branch invariants points to push-safety § Branch detail, which lives in modes-ab.md itself (protected: ask the owner).",
+    "status": "to-do"
+  },
+  {
+    "title": "Take names of private projects out of the public files",
+    "description": "Two private projects of the owner are named in this public repo (decision log, a 2026-10 harness report, some skills, a handoff guide, a test). Replace each name with a neutral description where it isn't needed. The skills are protected: ask the owner. Git history keeps the old text.",
     "status": "to-do"
   }
 ]
