@@ -7,6 +7,14 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## approve-once — claude/log-approve-once
+
+Idea 2 of `documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md`: one owner approval that covers a whole job.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | One approval per job | closed | Dropped; the approval rules stay as they are | owner (chat, 2027-01-01) | Claude Code never accepts a yes relayed by another session (§ thread-consent). Building around that took about seven protected files, a script and a CI step for one recorded case. Owner's reason: no needless complexity for a hyper-specific problem that a later Claude version may solve. |
+
 ## board-links — claude/board-links
 
 URLs in owner-board cards were dead text. The page template never linked free text, no test ran the page, and the rule said a published board is never published again, so each page fix depended on someone remembering to republish.
