@@ -17,10 +17,11 @@ none — skills and documentation only. Watch for: the second time you correct t
 ## In scope
 - One page, `documentation/DOC_OWNER_PREFERENCES.md`: confirmed preferences (dates, where applied) and "Heard once"
 - One section in `meta-learn-lessons` and one trigger line in `AGENTS.md`, within the existing byte limit
+- One sentence in `loop-ship`: a template fix says how existing projects get it
 - The first list, confirmed by the owner
 
 ## Out of scope
-- Will NOT do: a separate procedure file, scope tags, a count of misses, edits to `loop-ship`, onboarding or `lesson-procedure.md` — dropped for the lean version (D7)
+- Will NOT do: a separate procedure file, scope tags, a count of misses, edits to onboarding or `lesson-procedure.md` — dropped for the lean version (D7)
 - Will NOT do: any assistant memory feature, a per-session load of the list, a new skill or rule, a new validator — excluded
 - Will NOT do: moving board answers into the repo ("Keep owner questions and answers in the repo too") — deferred
 - Will NOT do: make directions cards visual — the separate lap brainstorm-thread owns that; the list only points to its result
@@ -31,6 +32,7 @@ none — skills and documentation only. Watch for: the second time you correct t
 |---|---|---|---|
 | `meta-learn-lessons` | mistake → reverse audit → home ladder → owner's yes → edit | one section in `SKILL.md` | ride — same ladder and consent |
 | `documentation/` | permanent docs `DOC_*.md` | `DOC_OWNER_PREFERENCES.md` | new — the vision is about the product and ships as a placeholder; the decision log is history and too long to compare a remark with |
+| `loop-ship` | PR opened in step 5 | one sentence before the preview URL | ride |
 | Entry files | `AGENTS.md` § Defaults "The repo is the memory" | extend that line | ride |
 
 Conflict to show the owner: `lesson-procedure.md` § 3 says "never start a new notes store"; "Heard once" is one.
@@ -39,7 +41,7 @@ Conflict to show the owner: `lesson-procedure.md` § 3 says "never start a new n
 - none
 
 ## Size
-S — one section, one line, one page. One lap.
+S — one section, one line, one sentence, one page. One lap.
 
 ## Decisions
 `DECISIONS.md` rows D1–D7.

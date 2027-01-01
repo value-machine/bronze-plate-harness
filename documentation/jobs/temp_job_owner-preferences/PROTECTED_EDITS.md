@@ -1,6 +1,6 @@
 # Protected edits, as one script
 
-Every protected edit of this lap, for review: one section in `meta-learn-lessons` and one trigger line in `AGENTS.md`. Run only after the owner's yes, from the repo root:
+Every protected edit of this lap, for review: one section in `meta-learn-lessons`, one trigger line in `AGENTS.md` and one sentence in `loop-ship`. Run only after the owner's yes, from the repo root:
 
 ```bash
 sed -n '/^````js$/,/^````$/p' documentation/jobs/temp_job_owner-preferences/PROTECTED_EDITS.md | sed '1d;$d' | node -
@@ -26,6 +26,9 @@ const files = {
   ".agents/skills/meta-learn-lessons/SKILL.md": [
     ["after a multi-turn struggle is resolved. Not for", 'after a multi-turn struggle is resolved, or when the owner corrects how the agent works or says\n  "always" or "never" (a repeated remark becomes a standing preference). Not for'],
     ["## Examples\n", SECTION + "## Examples\n"],
+  ],
+  ".agents/skills/loop-ship/SKILL.md": [
+    ["   Take the preview URL from the Cloudflare bot comment", "   In the template repo, a fix to something its projects already copied is made in the source they copy, and the PR body says how existing projects get it.\n\n   Take the preview URL from the Cloudflare bot comment"],
   ],
   "AGENTS.md": [
     ["Project memory for coding agents (Cursor, Claude Code, Codex, and other AGENTS.md-aware tools).", "Project memory for coding agents."],
