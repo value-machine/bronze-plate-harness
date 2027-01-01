@@ -14,7 +14,7 @@ const TEMPLATE = path.join(__dirname, "..", ".agents/skills/loop-verdict/referen
 const PAGE = /^```html\n([\s\S]*?)^```$/m.exec(fs.readFileSync(TEMPLATE, "utf8"))[1];
 
 /** Changed the page? Raise `owner-board-version` in the template, then update both values here. */
-const PUBLISHED = { version: 1, sha: "47c820313dee8c9a" };
+const PUBLISHED = { version: 2, sha: "47ec86fae080be5a" };
 
 const opened = [];
 // The page keeps timers running; closing its window ends them.
@@ -119,6 +119,13 @@ test("should keep an unsent message when the page reloads", async () => {
   ask.value = "half a thought";
   ask.dispatchEvent(new window.Event("input", { bubbles: true }));
   assert.equal(JSON.parse(window.localStorage.getItem("ob-msg:x--y")), "half a thought");
+});
+
+test("should be a complete document when a host serves the file as is", () => {
+  assert.match(PAGE, /^<!DOCTYPE html>\n<html/);
+  assert.match(PAGE, /<meta charset="utf-8">/);
+  assert.match(PAGE, /<meta name="viewport" content="width=device-width/);
+  assert.match(PAGE, /<\/body>\n<\/html>\n$/);
 });
 
 test("should raise the page version when the page changes", () => {
