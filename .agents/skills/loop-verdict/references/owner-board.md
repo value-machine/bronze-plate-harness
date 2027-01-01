@@ -17,7 +17,7 @@ One standing private artifact per repo, titled `Owner board · <repo>`, that hol
 - `title` states the decision to make, as a question ("May guests also export CSV?"), never a topic name.
 - `context`, in plain words for someone who hasn't followed the thread: what happened, who notices what, why it is the owner's call. No code term left unexplained.
 - `options`: 2–4, each `{label, description}` where the description says what changes for users; recommended first, with `recommended: true` on it.
-- **Directions card** (how to solve an open problem): same card, built per [`directions-card.md`](../../spec-ideate-directions/references/directions-card.md). Its options go floor first with no `recommended` flag, the agent's pick sits in `recommendation` (shown folded shut under the options), and "None fits" and "Explore first" close the list. A page copied before `recommendation` existed leaves the fold out; the card still works.
+- **Directions card** (how to solve an open problem): same card, built per [`directions-card.md`](../../spec-ideate-directions/references/directions-card.md). Its options go floor first with no `recommended` flag, the agent's pick sits in `recommendation` (shown folded shut under the options), and "None fits" and "Explore first" close the list.
 
 **Writing a job card:** `title` names the end state ("Add the Resend API key"); `why` in one line; `steps: [{do, link, value, expect}]`, numbered on the page: the exact link built from the ids you know (project ref, account id, Worker name), the value to enter, what they should see. Never invent a path; when unsure a deep link exists, give the project's dashboard URL and name the page ([`onboarding.md`](../../loop-backlog/references/onboarding.md) § Core behavior). Never a secret's value: the owner pastes it on the vendor's page.
 
@@ -32,6 +32,7 @@ The board is one fixed page ([`owner-board-page.md`](owner-board-page.md)) over 
 | `cards/<id>` | the session that acts on its answer: the lap's own session, or the orchestrator for its threads | one card |
 | `entries/<id>` | the page | one owner verdict, answer, done or message |
 | `board/summary` | the orchestrator or away stretch that finished | the run summary |
+| `board/page` | the session that published the page | `{version, at}`: the page version the board runs |
 
 Card ids: `<lap>` for a PR card; `<lap>--<what>` for a decision or job (`csv-export--guest-access`, `csv-export--consent-rule`); a decision with no lap yet uses `backlog--<what>`. Every card carries `id`, `lap` and `round`.
 
@@ -70,7 +71,8 @@ Card ids: `<lap>` for a PR card; `<lap>--<what>` for a decision or job (`csv-exp
 
 ## Steps (any session with a card)
 
-1. **Find** the board: `Artifact` list, title `Owner board · <repo>` (the GitHub repo name); the URL is not stored in the repo (owner-board D2). None: copy the page from [`owner-board-page.md`](owner-board-page.md) with the shell command there into `<scratchpad>/owner-board/index.html`, set its `<title>` to that title, and publish it once with `capabilities: {db: {}, comments: {}, downloads: true}` and icon `checklist`. List again; if two exist, use the older. The creating session offers once to pin it to the sidebar. The page is never published again, only data is written.
+1. **Find** the board: `Artifact` list, title `Owner board · <repo>` (the GitHub repo name); the URL is not stored in the repo (owner-board D2). None: copy the page from [`owner-board-page.md`](owner-board-page.md) with the shell command there into `<scratchpad>/owner-board/index.html`, set its `<title>` to that title, and publish it with `capabilities: {db: {}, comments: {}, downloads: true}` and icon `checklist`. List again; if two exist, use the older. The creating session offers once to pin it to the sidebar.
+   **Keep its page current**, each time you find the board: compare its `board/page` `version` with the default branch's (`git fetch -q origin main && git show origin/main:.agents/skills/loop-verdict/references/owner-board-page.md | grep -o 'owner-board-version" content="[0-9]*'`). Board lower, or no record: copy that merged page out the same way and publish it to the board's existing `url` with the same title, icon and capabilities. Equal or higher: leave it. After any publish, `set` `board/page`. Cards, answers and the board's URL stay (board-links D3); never create a second board for a new page.
 2. **Watch** it while you have an open card: `ArtifactComments` `watch` with its `url`; stop when your last card is done.
 3. **Write a card** with `ArtifactData` `set` on `cards/<id>` (`if_version` once it exists). A new preview, question or step list raises `round`, replaces the content and sets `state: "ready"`. When the facts behind an open card change, `update` it in place (a new round if the options change). A card made moot is finished with `outcome: "moot: <why>"`. Under `loop-orchestrate`, threads send their asks to the orchestrator, which writes the cards.
 4. **Read answers at the start of every turn or wake-up**, doorbell or not, while you have open cards: `ArtifactData` `query` on `entries` with `card` in your open card ids. A doorbell for someone else's card: end the turn. For each entry whose `id` isn't in its card's `handled`:

@@ -7,6 +7,19 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## board-links — claude/board-links
+
+URLs in owner-board cards were dead text. The page template never linked free text, no test ran the page, and the rule said a published board is never published again, so each page fix depended on someone remembering to republish.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Links in card text | closed | Every free-text field renders https URLs as links in a new tab, built as DOM nodes | owner (chat, 2027-01-01) | Home: `owner-board-page.md` (`txt()`). Links inside a visual decision's sandboxed frame are unchanged. |
+| D2 | URLs in an option | closed | The button shows `[link 1]`; the link sits under the button | agent | A link inside a button is invalid, and two taps on a URL there would send that choice. Rejected: a separate Choose button (undoes #100). |
+| D3 | Page fixes reach existing boards | closed | The page carries `owner-board-version`; `board/page` in the board's database records what runs; a session that finds an older board republishes the default branch's page to the same URL | owner (chat, 2027-01-01) | Supersedes the "published once and never again" part of standing-board D2. Checked on this repo's board: cards and comments older than its last republish are still there. Rejected: a content hash (can't tell older from newer, so an old branch could downgrade a board). |
+| D4 | Card in an unexpected state | closed | A decision or job is answerable unless `changing`, `merging` or `done`, so its label and buttons agree | owner (chat, 2027-01-01) | A card in another state said "Needs your answer" without options. |
+
+Lessons: Lesson-scope: harness — check `scripts/owner-board-page.test.cjs` in `pnpm test:classify`: runs the page template against a stubbed database and fails when the page changes without a version bump.
+
 ## platform-agnostic — claude/platform-agnostic
 
 The harness must let the owner switch agent platform without losing anything. Owner's reason: platforms lock users in by keeping their data inside their own app, and memory features are the clearest example.
