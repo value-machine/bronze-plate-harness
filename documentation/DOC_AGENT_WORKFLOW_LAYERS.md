@@ -10,6 +10,7 @@ How **skills**, **rules**, **documentation**, and **scripts/hooks** fit together
 | **Loop skill** | `.agents/skills/router/` + `.agents/skills/loop-*/SKILL.md` | The product-owner loop: one stage each (SSOT for *how*) |
 | **Specialist** | `.agents/skills/<name>/SKILL.md` (`spec-*` after batch 3 of the rework) | Called by two or more loop stages when a condition fires; the owner may also call one directly |
 | **Meta skill** | `.agents/skills/<name>/SKILL.md` (`meta-*` after batch 4) | Harness maintenance, outside the loop; called directly |
+| **System skill** | `.agents/skills/system-*/SKILL.md` | How one large system of the app works; describes the app, never agents. Not in the catalog; `pnpm validate:skills` checks its shape and paths |
 | **Human doc** | `documentation/DOC_*.md` | Product and process narrative for people and agents |
 | **Enforcement** | `.husky/*`, `scripts/*`, `.github/workflows/*` | Machine checks; shared helpers in `scripts/*.cjs` |
 
