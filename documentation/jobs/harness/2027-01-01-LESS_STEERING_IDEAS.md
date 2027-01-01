@@ -2,7 +2,7 @@
 
 Question from the owner: what else lets the person building an app steer less, so they can work at a higher level of abstraction? Harness at commit `33b6f12` (v0.44.0). This file is the repo copy of a visual page made in a brainstorm thread. Lap counts, effect and effort are estimates.
 
-**Owner's pick (chat, 2027-01-01):** "Start with Card guard, Approve once and Memory". The step 2 ideas come back to the owner afterwards. Ideas not picked yet are not rejected.
+**Owner's pick (chat, 2027-01-01):** "Start with Card guard, Approve once and Memory". The step 2 ideas come back to the owner afterwards. Ideas not picked yet are not rejected. Approve once was dropped the same day (`DOC_DECISION_LOG.md` § approve-once).
 
 ## Why the owner had to step in
 

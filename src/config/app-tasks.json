@@ -1,17 +1,22 @@
 [
   {
-    "title": "Learn: links on the owner board aren't clickable",
-    "description": "Owner: URLs in owner-board cards are dead text, here and in consuming repos, and it recurs. Run meta-learn-lessons, make the links clickable, and let page fixes reach boards that already exist. Thread: lap board-links.",
+    "title": "Build in: brainstorm threads with a visual page",
+    "description": "Owner's pick (board, 2027-01-01): a brainstorm request starts a thread that researches, works out options and returns a visual page; the result is also saved in the repo. Thread: lap brainstorm-thread.",
+    "status": "in-progress"
+  },
+  {
+    "title": "Merge on green, owner tests live",
+    "description": "Owner's pick (board, 2027-01-01): under model C the agent merges on green CI without asking, and the owner tests the live app afterwards. Thread: lap live-test.",
+    "status": "in-progress"
+  },
+  {
+    "title": "System skills: each big system explains itself",
+    "description": "Owner's pick (board, 2027-01-01): agents create and update a skill for each large or spread-out app system by themselves. Thread: lap system-skills.",
     "status": "in-progress"
   },
   {
     "title": "Card guard",
     "description": "A question card is checked before the owner sees it; a broken card goes back to the agent. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md idea 1. Waits on lap board-links. Thread: lap card-guard.",
-    "status": "in-progress"
-  },
-  {
-    "title": "Approve once: one yes covers a whole job",
-    "description": "One owner approval covers a job within clear limits. Design and exact limits go to the owner before building. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md idea 2. Thread: lap approve-once.",
     "status": "in-progress"
   },
   {
@@ -21,7 +26,7 @@
   },
   {
     "title": "Bring the next less-steering ideas to the owner",
-    "description": "When Card guard, Approve once and Memory have landed, ask the owner about Project post, Tester and Undo. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md ideas 4-6.",
+    "description": "When Card guard and Memory are settled, ask the owner about Project post, Tester and Undo. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md ideas 4-6.",
     "status": "to-do"
   },
   {
@@ -97,6 +102,11 @@
   {
     "title": "Keep owner questions and answers in the repo too",
     "description": "Platform-agnostic follow-up (DOC_DECISION_LOG.md § platform-agnostic D2): open owner-board cards, their context and the owner's answers live only in a claude.ai artifact until a lap logs them. Make plain files in the repo the source and the board a view of them, so another agent platform can pick up every open question. Keep private details out on public repos, and avoid a PR per card. Protected skill files: owner consent.",
+    "status": "to-do"
+  },
+  {
+    "title": "Add the agent-control files to the Protected Files list",
+    "description": "Found in lap approve-once: .claude/settings.json, AGENTS.md, CLAUDE.md and the guard scripts (deny-git-write-on-main) steer agents but are not on the Protected Files list in agent-behavior. Ask the owner whether to add them. Protected rule: owner consent.",
     "status": "to-do"
   }
 ]

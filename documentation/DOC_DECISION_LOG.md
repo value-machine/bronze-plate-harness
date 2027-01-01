@@ -17,6 +17,14 @@ Started as a check that stops a broken owner-board card before the owner sees it
 | D2 | Brief, and how the board instructions name tools | closed | Building: board steps that name actions, with the tool names as a dated example, and a page template that is a complete HTML document. Not: a card guard. Size: XS. | loop-refine | clear-winner; considered: swapping in the new tool names only. Success check: no step depends on a tool name, and the template opens at phone width when served as is · Owner test: none: nothing shows in the app · Edge: owner board skill — ride · Research: rung 1, no signal · Consent for `owner-board.md` and `owner-board-page.md`: the same owner message as D1 |
 | D3 | Page layout on a phone | closed | A plain `width=device-width` viewport, no `viewport-fit=cover` | loop-plan | clear-winner; considered: `viewport-fit=cover` with safe-area padding. Without `cover` the browser keeps the page inside the safe area, so no padding is needed. |
 
+## approve-once — claude/log-approve-once
+
+Idea 2 of `documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md`: one owner approval that covers a whole job.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | One approval per job | closed | Dropped; the approval rules stay as they are | owner (chat, 2027-01-01) | Claude Code never accepts a yes relayed by another session (§ thread-consent). Building around that took about seven protected files, a script and a CI step for one recorded case. Owner's reason: no needless complexity for a hyper-specific problem that a later Claude version may solve. |
+
 ## board-links — claude/board-links
 
 URLs in owner-board cards were dead text. The page template never linked free text, no test ran the page, and the rule said a published board is never published again, so each page fix depended on someone remembering to republish.
