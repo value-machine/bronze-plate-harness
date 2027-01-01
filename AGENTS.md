@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Project memory for coding agents (Cursor, Claude Code, Codex, and other AGENTS.md-aware tools).
+Project memory for coding agents.
 
 ## Project
 
@@ -67,7 +67,7 @@ Edit the sources, `.claude/rules/<name>.md` and `.agents/skills/<name>/SKILL.md`
 | Dev task backlog / onboarding | `src/config/app-tasks.json` + `src/features/tasks/README.md` |
 | Frontend hosting (Cloudflare Workers) | `documentation/DOC_CLOUDFLARE_WORKERS.md` + `wrangler.jsonc` |
 
-Deploy functions yourself when a change requires it, and verify the deploy succeeded (`.claude/rules/cloud-functions.md`).
+Deploy functions yourself when needed and verify it succeeded (`.claude/rules/cloud-functions.md`).
 
 ## Defaults
 
@@ -76,5 +76,5 @@ Deploy functions yourself when a change requires it, and verify the deploy succe
 - **Layer consistency before code.** A request to change existing behavior carries an assumption about how the system works: verify it before writing code (`.claude/rules/architecture.md` § Layer consistency → `.agents/skills/spec-check-layer/SKILL.md`).
 - **Work through the loop.** Any repo change runs as a lap: `router` → `loop-backlog` → `loop-refine` → `loop-plan` → `loop-build` → `loop-check` → `loop-ship` → `loop-verdict` (`.agents/skills/router/references/loop-map.md`). The size estimate sets how much plan a lap needs.
 - **Subagents read; threads write.** A subagent only reviews, verifies or researches, then reports back. It never edits files or makes product or design choices. Work that writes runs in the lap itself, or as its own lap in its own session with its own branch and PR (`loop-orchestrate`).
-- **The repo is the memory:** chat, boards, AI memory never hold the only copy.
+- **The repo is the memory:** chat, boards, AI memory never hold the only copy. Owner corrects how you work: `meta-learn-lessons` § Owner preferences.
 - **Lean output.** Don't restate skill content — point to the file and follow it.

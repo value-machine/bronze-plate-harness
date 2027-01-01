@@ -7,7 +7,8 @@ description: >-
   persisted, picks the cheapest home that holds each lesson (a check before prose, an always-on rule
   last) and commits it to the same PR. Use when loop-verdict gets
   Change or Drop, when the owner runs /learn or asks for a retrospective or to sharpen rules, or
-  after a multi-turn struggle is resolved. Not for active debugging (use spec-debug-runtime) or a
+  after a multi-turn struggle is resolved, or when the owner corrects how the agent works or says
+  "always" or "never" (a repeated remark becomes a standing preference). Not for active debugging (use spec-debug-runtime) or a
   harness-wide audit (use meta-audit-harness). Its refresh job re-checks saved lessons against the
   code when the owner asks to refresh or audit the lessons, or meta-audit-harness calls it.
 ---
@@ -38,6 +39,17 @@ When this skill is done, the mistake cannot silently repeat: the guidance that c
 5. **Choose one home by the ladder** in [`references/lesson-procedure.md`](references/lesson-procedure.md) § 3 — first tier that holds wins: one way (backlog task) → tighten an existing check, proven to fail on the defect before the ask → area-scoped home → skill or reference → always-on rule. Tag the lesson `repo` or `harness`.
 6. **Apply** a minimal edit matching the file's style; removals and narrowing are shown to the owner first.
 7. **Report:** TL;DR, location, scope, removals with the owner's decision, omissions.
+
+## Owner preferences
+
+A lesson: the result was wrong, and the repo can show it. A preference: another way would have worked as well, and only the owner's word settles it. Preferences live in [`DOC_OWNER_PREFERENCES.md`](../../../documentation/DOC_OWNER_PREFERENCES.md), not in steps 1–7. When the owner corrects how you work, read that page and compare by meaning; the words will differ.
+
+- **New:** add one line under "Heard once", on a PR that is open anyway, never its own. Don't propose it.
+- **Heard before, or the owner says "always" or "never":** ask one yes/no with the preference, the dates, the place it will be applied (the ladder in step 5) and the text to add there. Show any rule or decision it conflicts with. On a yes, apply it and move the line to "Confirmed"; on a no, mark the line declined and don't raise it again.
+- **Already confirmed:** the place it was applied did not hold. Treat that as a lesson.
+- **The owner drops a line:** remove it and the text that applies it.
+
+Only what the owner said counts, never silence or mood. The page is public: no personal details, also not inside a quote.
 
 ## Examples
 

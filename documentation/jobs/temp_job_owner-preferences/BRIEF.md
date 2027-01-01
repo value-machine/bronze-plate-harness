@@ -44,11 +44,11 @@ Conflict to show the owner: `lesson-procedure.md` § 3 says "never start a new n
 S — one section, one line, one sentence, one page. One lap.
 
 ## Decisions
-`DECISIONS.md` rows D1–D7.
+`DECISIONS.md` rows D1–D8.
 Claim check: 10 confirmed · 0 refuted · 1 unverifiable (narrowed: corrections do land in a lap plan's Notes, but that folder is removed after the lap and nothing reads it for repeats)
 
 ## Plan
 Acceptance test: two fresh read-only agents get the repo and one owner remark each (first remark / second remark in other words) and say what they would do; before the change neither finds a place to look.
 1. Proposal to the orchestrator; wait for the yes — gate: owner's answer
-2. Apply the protected edits with the script in `PROTECTED_EDITS.md`, then the unprotected files — gate: sync, validate:docs, validate:skills, validate:structure, test:classify
+2. Apply the protected edits, then the unprotected files — gate: sync, validate:docs, validate:skills, validate:structure, test:classify
 3. Acceptance run, rule check, ship — gate: green CI
