@@ -21,6 +21,66 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 | D6 | What the PR preview is for | closed | The agent's own check before the merge: it tries the owner's steps there. Never handed to the owner under Model C | agent | The owner no longer catches a broken screen before it is live, so the agent looks first |
 | D7 | The owner merges a PR | closed | Not a verdict under Model C: the lap still gets its live check and test | agent | Follows D1: the merge comes before the test, whoever does it |
 | D8 | Card field `preview` | closed | Keeps its name and holds the link to test; only the page's words change | agent | Existing cards use `preview`; renaming it would leave them without a link. The new words reach existing boards through the page version (board-links D3) |
+## brainstorm-thread — claude/brainstorm-thread
+
+A brainstorm the owner asks for runs in its own thread and always ends in a visual page, with a plain copy in the repo (platform-agnostic D1). A blank agent's dry run on a host without artifacts or threads produced both files; an independent review found seven gaps, six fixed and one reported (D10). A second dry run on the shortened text made both files and was stopped before its final report.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Scope and consent | closed | Every brainstorm the owner asks for runs in its own thread and ends in a visual page plus a file in the repo; extends `loop-orchestrate`, `spec-research-problem` and `spec-ideate-directions`, no new skill | owner (board card `backlog--brainstorm-thread`: "Yes, build it in", 2027-01-01) | The card's answer also approves the changes to those three skills. Read on the board by this lap |
+| D2 | Home of the procedure | closed | `spec-ideate-directions/references/brainstorm.md`; the orchestrator gets one bullet that points there | loop-refine | The steps also hold where no orchestrator exists. considered: the steps inside `loop-orchestrate` |
+| D3 | Where the files live | closed | `documentation/brainstorms/<date>-<slug>.md`, the same folder in the template and in every project | loop-refine | The whitelist already allows it, HTML included. `documentation/jobs/` allows no HTML and holds lap work that gets cleaned up; `jobs/harness/` would be wrong for a fork's product ideas. considered: those two, `documentation/temp/`. The first example stays in `jobs/harness/` because open tasks cite that path |
+| D4 | Page without publishing | closed | The same HTML is saved next to the markdown file, self-contained | loop-refine | Where pages can be published only the markdown goes into the repo |
+| D5 | Privacy of the saved file | closed | Treated as public in every project, whatever the repo's visibility | loop-refine | A private repo can be opened later with its history. Narrowing it to this template would need a visibility check per project |
+| D6 | When the file lands | closed | Straight away, as an XS docs lap with no owner test; the pick lives in the tasks it creates | loop-check | The review found that holding the PR for the pick had no trigger and dead-ended under Model B. considered: a draft PR until the pick |
+| D7 | The pick's card | closed | A plain decision card with the page link, recommended first; the page shows the recommendation in the open. The away switch doesn't pick | loop-refine | The owner asked for a recommendation on the page; the folded one (research-ideate D5) stays for directions cards inside a lap. `owner-board.md` needs no change |
+| D8 | Options and unknowns | closed | Side-by-side ideas are allowed past the card's limit of three, best first, still without padding; an open `Could not find` line is shown on the page and doesn't stop the brainstorm | loop-refine / loop-check | The first brainstorm had eight useful ideas; the dry run hit an unknown only the owner could settle |
+| D9 | Size of the instructions | closed | One short reference, no fixed file template, no ledger or release steps of its own | owner (relayed by the orchestrator, 2027-01-01: avoid needless complexity) | Cut after the dry run worked with a longer version |
+| D10 | Known gap | closed | A brainstorm asked in a fresh chat is routed by the skill descriptions; `router` and `loop-map.md` don't name it | loop-check | Both are outside this lap's approval; reported to the orchestrator |
+
+## system-skills — claude/system-skills
+
+A large system of an app gets a skill that explains how it works; agents write it, read it before a change and keep it true. Home: [`loop-check/references/system-skill.md`](../.agents/skills/loop-check/references/system-skill.md).
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Name and registration | closed | `system-<name>` in `.agents/skills/`, registered by its own § Covers, not in the catalog | loop-plan | clear-winner; considered: catalog row, separate folder. The catalog controls agents and stays protected |
+| D2 | When a system needs a skill | closed | More than 25 files or 2,500 lines, or app plus server plus database, or many files read to understand it | owner, relayed by the orchestrator | Three places, because a feature with its own table is ordinary |
+| D3 | How a system is found | closed | The agent passes the system's folders; the script measures | loop-plan | considered: a repo-wide search by feature, function and table names. That was built first and dropped as needless complexity |
+| D4 | Keeping the exception narrow | closed | Fixed sections, only `name` and `description`, only markdown in its own folder, no references to files that control agents | loop-plan | A script can't judge prose; the reviewer of the diff does |
+| D5 | Existing projects | closed | Each large system gets its skill in the first lap that touches it | loop-plan | considered: a backlog task per system |
+| D6 | Protected edits | closed | Applied by the orchestrator in `22bf527`, which holds the owner's board answer (card `backlog--system-skills`) | orchestrator | The approval reached this thread only as a relayed message, so the thread did not apply them. `agent-behavior` § Protected Files was also reworded to fit the size limit, without a change in meaning |
+
+## card-guard — claude/card-guard
+
+Started as a check that stops a broken owner-board card before the owner sees it; ended as a correction of the board instructions, which named tools that no longer exist and a page template that lost its phone layout.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | No card guard | closed | The script, hook and page fallback that would refuse a broken card are not built; only the board instructions are corrected | owner (chat, 2027-01-01: left the choice to the agent's best estimate) | board-links already made a decision answerable in any state the agent isn't acting on. The hook would depend on tool names that change and would recognise the board by guesswork. Still possible: a decision without options shows nothing to pick, and a card without `lap` isn't shown; neither has been seen. Reopen when one is. |
+| D2 | Brief, and how the board instructions name tools | closed | Building: board steps that name actions, with the tool names as a dated example, and a page template that is a complete HTML document. Not: a card guard. Size: XS. | loop-refine | clear-winner; considered: swapping in the new tool names only. Success check: no step depends on a tool name, and the template opens at phone width when served as is · Owner test: none: nothing shows in the app · Edge: owner board skill — ride · Research: rung 1, no signal · Consent for `owner-board.md` and `owner-board-page.md`: the same owner message as D1 |
+| D3 | Page layout on a phone | closed | A plain `width=device-width` viewport, no `viewport-fit=cover` | loop-plan | clear-winner; considered: `viewport-fit=cover` with safe-area padding. Without `cover` the browser keeps the page inside the safe area, so no padding is needed. |
+
+## approve-once — claude/log-approve-once
+
+Idea 2 of `documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md`: one owner approval that covers a whole job.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | One approval per job | closed | Dropped; the approval rules stay as they are | owner (chat, 2027-01-01) | Claude Code never accepts a yes relayed by another session (§ thread-consent). Building around that took about seven protected files, a script and a CI step for one recorded case. Owner's reason: no needless complexity for a hyper-specific problem that a later Claude version may solve. |
+
+## board-links — claude/board-links
+
+URLs in owner-board cards were dead text. The page template never linked free text, no test ran the page, and the rule said a published board is never published again, so each page fix depended on someone remembering to republish.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Links in card text | closed | Every free-text field renders https URLs as links in a new tab, built as DOM nodes | owner (chat, 2027-01-01) | Home: `owner-board-page.md` (`txt()`). Links inside a visual decision's sandboxed frame are unchanged. |
+| D2 | URLs in an option | closed | The button shows `[link 1]`; the link sits under the button | agent | A link inside a button is invalid, and two taps on a URL there would send that choice. Rejected: a separate Choose button (undoes #100). |
+| D3 | Page fixes reach existing boards | closed | The page carries `owner-board-version`; `board/page` in the board's database records what runs; a session that finds an older board republishes the default branch's page to the same URL | owner (chat, 2027-01-01) | Supersedes the "published once and never again" part of standing-board D2. Checked on this repo's board: cards and comments older than its last republish are still there. Rejected: a content hash (can't tell older from newer, so an old branch could downgrade a board). |
+| D4 | Card in an unexpected state | closed | A decision or job is answerable unless `changing`, `merging` or `done`, so its label and buttons agree | owner (chat, 2027-01-01) | A card in another state said "Needs your answer" without options. |
+
+Lessons: Lesson-scope: harness — check `scripts/owner-board-page.test.cjs` in `pnpm test:classify`: runs the page template against a stubbed database and fails when the page changes without a version bump.
 
 ## platform-agnostic — claude/platform-agnostic
 

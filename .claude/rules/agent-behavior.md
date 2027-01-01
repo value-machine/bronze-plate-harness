@@ -48,36 +48,22 @@ Say what was verified (commands run, behavior observed) and what was not; never 
 
 ## Protected Files
 
-**CRITICAL: STOP and ASK the owner before modifying any of these files:**
+**CRITICAL: STOP and ASK the owner before modifying these files:**
 
-**Configuration Files:**
-- `.gitignore`, `.gitattributes`
-- `projectStructure.config.cjs`
-- `eslint.config.js`, `eslint.ignores.js`
-- `.dependency-cruiser.cjs`, `.dependency-cruiser-baseline.json`
-- `.prettierrc.json`, `.prettierrc.js`
-- `.editorconfig`
-- `tsconfig*.json`
+- `.gitignore`, `.gitattributes`, `projectStructure.config.cjs`, `eslint.{config,ignores}.js`, `.dependency-cruiser.cjs`, `.dependency-cruiser-baseline.json`, `.prettierrc.{json,js}`, `.editorconfig`, `tsconfig*.json`
+- `.claude/rules/**`, `.agents/skills/**`, `.husky/**`, `.github/workflows/**`
 
-**Cursor Rules and Skills:**
-- `.claude/rules/**`
-- `.agents/skills/**`
+### Exception: system skills
 
-**Git Hooks:**
-- `.husky/**`
-
-**CI/CD:**
-- `.github/workflows/**`
+Agents create and update `.agents/skills/system-*/` without asking and tell the owner in one line of the result. These only describe a large app system and must pass `pnpm validate:skills`. All other skills and rules stay protected.
 
 ### Exception: mechanism-rename references
 
-When `.claude/rules/code-style.md` § Naming requires a rename or extraction, updating references to the old name in `.claude/rules/**`, `.agents/skills/**`, and `AGENTS.md` in that same change does not need a separate approval. Any other edit to those files still stops for approval. This exception does not allow weakening an unrelated rule.
+When `.claude/rules/code-style.md` § Naming requires a rename or extraction, updating references to the old name in `.claude/rules/**`, `.agents/skills/**`, and `AGENTS.md` in that same change needs no separate approval. Any other edit to those files still stops for approval, and no unrelated rule may be weakened.
 
-**Required Behavior:**
+**Required:**
 
-1. **When a violation or issue would need a protected file changed:** stop, and ask (§ How to ask): "This requires modifying [file]", with the options. Wait for the owner's explicit approval of that specific change, then make the change yourself.
-
-2. **Consent is one yes/no decision:** a rule or skill change a lap wants to carry (for example lessons from `meta-learn-lessons`) is asked with a one-line why, before it is committed (§ How to ask). A Pass or a merge never approves a protected-file change; a declined change becomes a backlog task (merge-is-pass D3).
-
-3. **Never assume consent**, for any protected file: not when the fix seems obvious, and not inside the autonomous loop stages.
+1. **When a violation or issue needs a protected file changed:** stop and ask (§ How to ask): "This requires modifying [file]", with the options. Wait for the owner's explicit approval of that specific change, then make it yourself.
+2. **Consent is one yes/no decision:** a rule or skill change a lap wants to carry (such as a lesson) is asked with a one-line why, before it is committed. A Pass or merge never approves a protected-file change; a declined change becomes a backlog task (merge-is-pass D3).
+3. **Never assume consent**: not when the fix seems obvious, not inside the autonomous loop stages.
 

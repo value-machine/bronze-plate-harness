@@ -1,9 +1,16 @@
 # Owner board page
 
-The page [`owner-board.md`](owner-board.md) § Steps 1 publishes once. Open this file only to copy the page below into `<scratchpad>/owner-board/index.html`; a shell copy keeps it out of context (`awk '/^```html/{f=1;next}/^```$/{f=0}f' <this file> > index.html`). Copy as-is; the page fills itself from the database and carries the `TBPick` script it injects into visual decisions.
+The page [`owner-board.md`](owner-board.md) § Steps 1 publishes, and publishes again when the version below is higher than the board's. **Any change to the page raises the number in its `owner-board-version` tag**; `scripts/owner-board-page.test.cjs` fails until it does. Open this file only to copy the page below into `<scratchpad>/owner-board/index.html`; a shell copy keeps it out of context (`awk '/^```html/{f=1;next}/^```$/{f=0}f' <this file> > index.html`). Copy as-is: it is a complete HTML document, because hosts may serve the file without adding anything (card-guard D3). The page fills itself from the database and carries the `TBPick` script it injects into visual decisions.
 
 ```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Owner board</title>
+<meta name="claude:search" content="Board of everything a repo's owner still has to do: decisions to answer, jobs to finish and tests to try. The owner answers on the cards, and the agents pick the answers up.">
+<meta name="owner-board-version" content="2">
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--text:#1d1d1b;--muted:#6b6b66;--line:#e3e2dc;--ok:#1f7a3f;--fail:#b3261e;--accent:#2f5fd0;--chip:#efeee9;--new:#fff4d6}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161614;--card:#1f1f1c;--text:#ecebe6;--muted:#a3a29c;--line:#34332f;--ok:#5cc184;--fail:#f08a82;--accent:#8aa9ff;--chip:#2a2a26;--new:#3a3220}}
@@ -37,10 +44,12 @@ textarea,input{font:inherit;width:100%;box-sizing:border-box;border:1px solid va
 .tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
 .badge{display:inline-block;min-width:20px;border-radius:99px;background:var(--accent);color:var(--bg);font-size:12px;padding:0 6px;margin-left:4px}
 .badge:empty{display:none}
-.opts{list-style:none;padding:0}.card>p,.opts .see,.fold p{white-space:pre-line}.fold{margin:0 0 10px}.fold summary{cursor:pointer;color:var(--muted)}.opts li{margin:0 0 8px}.opt{display:block;width:100%;text-align:left;padding:10px 12px}.opt .row{margin:0 0 2px}.opt.armed{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.opt .tap{color:var(--accent);font-weight:600}
+.opts{list-style:none;padding:0}.txt,.opts .see{white-space:pre-line}.txt,.opt{overflow-wrap:anywhere}.optlinks{padding:6px 12px 0}.fold{margin:0 0 10px}.fold summary{cursor:pointer;color:var(--muted)}.opts li{margin:0 0 8px}.opt{display:block;width:100%;text-align:left;padding:10px 12px}.opt .row{margin:0 0 2px}.opt.armed{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.opt .tap{color:var(--accent);font-weight:600}
 .visual{display:block;width:100%;height:480px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:8px 0}
 select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
 </style>
+</head>
+<body>
 <main>
   <h1>Owner board</h1>
   <div class="sub" id="sub">Loading…</div>
@@ -106,11 +115,22 @@ select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8
   const cid = (c) => c.id || c.lap;
   const ver = (c) => cid(c) + "#" + c.round;
   const tabOf = (c) => (c.kind ? "decisions" : "tests");
-  const isOpen = (c) => c.state === "ready";
+  // A decision or job stays answerable unless the agent is acting on it, so its label and its buttons always agree.
+  const isOpen = (c) => (c.kind ? !["changing", "merging", "done"].includes(c.state) : c.state === "ready");
   const tickKey = (c) => "ob-ticks:" + ver(c);
   const draftKey = (c) => "ob-draft:" + ver(c);
+  const msgKey = (c) => "ob-msg:" + cid(c);
   const https = (u) => /^https:\/\//.test(u || "");
   const link = (href, text) => (https(href) ? el("a", { href, target: "_blank", rel: "noopener", textContent: text }) : "");
+  // Card text is untrusted and may hold URLs: show it through txt(), which builds text and link nodes, never markup.
+  const trimUrl = (u) => { for (;;) { const c = u.slice(-1); if (/[.,;:!?'*`…»”’]/.test(c) || (c === ")" && u.split(")").length > u.split("(").length) || (c === "]" && u.split("]").length > u.split("[").length)) u = u.slice(0, -1); else return u; } };
+  const rich = (text, show = (u) => link(u, u)) => {
+    const s = String(text || ""), out = [];
+    let at = 0;
+    for (const m of s.matchAll(/https:\/\/[^\s<>"]+/g)) { const u = trimUrl(m[0]); if (u.length > 8) { out.push(s.slice(at, m.index), show(u)); at = m.index + u.length; } }
+    return out.concat(s.slice(at));
+  };
+  const txt = (tag, text, cls) => el(tag, { className: "txt" + (cls ? " " + cls : "") }, rich(text));
   const banner = (t) => $("banner").replaceChildren(t ? el("div", { className: "banner", textContent: t }) : "");
   const chatHint = (p) => "Type it in chat instead (for example: " + (p.kind === "verdict" ? "pass " : "answer for ") + p.card + ").";
 
@@ -160,7 +180,7 @@ select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8
     const persist = () => store.set(tickKey(card), ticks);
     const mark = (val, label, cls) => el("button", { className: cls, textContent: label, ariaPressed: String(t.result === val), onclick: () => { t.result = t.result === val ? null : val; persist(); render(); } });
     const s = card.steps[i];
-    return el("li", {}, [el("div", { textContent: s.try }), el("div", { className: "see", textContent: "You should see: " + s.see }), el("div", { className: "row" }, [mark("ok", "✓ Works", "ok"), mark("fail", "✗ Not right", "fail")]), el("input", { placeholder: "Note (optional)", value: t.note, oninput: (e) => { t.note = e.target.value; persist(); } })]);
+    return el("li", {}, [txt("div", s.try), txt("div", "You should see: " + s.see, "see"), el("div", { className: "row" }, [mark("ok", "✓ Works", "ok"), mark("fail", "✗ Not right", "fail")]), el("input", { placeholder: "Note (optional)", value: t.note, oninput: (e) => { t.note = e.target.value; persist(); } })]);
   }
 
   function verdictRow(card, ticks, box, sec) {
@@ -175,30 +195,36 @@ select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8
 
   const ordered = (opts) => (opts || []).slice().sort((a, b) => (b.recommended ? 1 : 0) - (a.recommended ? 1 : 0));
   function decisionBody(card, sec, kids) {
-    if (card.context) kids.push(el("p", { textContent: card.context }));
-    if (card.question) kids.push(el("p", { textContent: card.question }));
+    if (card.context) kids.push(txt("p", card.context));
+    if (card.question) kids.push(txt("p", card.question));
     const opts = ordered(card.options);
     const box = noteBox(card);
     const k = ver(card) + "|";
-    const optBtn = (o) => el("button", { className: "opt" + (armed[k + o.label] ? " armed" : ""), disabled: saving, onclick: () => { if (armed[k + o.label]) { armed[k + o.label] = null; queue(card, { kind: "answer", answer: o.label, text: box.value.trim() }, sec); } else { Object.keys(armed).forEach((a) => a.startsWith(k) && (armed[a] = null)); armed[k + o.label] = 1; render(); } } }, [
-      el("div", { className: "row" }, [el("b", { textContent: o.label }), o.recommended ? el("span", { className: "chip rec", textContent: "Recommended" }) : ""]),
-      o.description ? el("div", { className: "see", textContent: o.description }) : "",
+    // A link can't sit inside a button, and tapping it would pick the option: the button says [link 1], the link is under it.
+    const optItem = (o) => {
+      const urls = [], mark = (u) => "[link " + (urls.includes(u) ? urls.indexOf(u) + 1 : urls.push(u)) + "]";
+      const btn = optBtn(o, rich(o.label, mark), rich(o.description, mark));
+      return el("li", {}, [btn, ...urls.map((u, i) => el("div", { className: "optlinks txt" }, ["Link " + (i + 1) + ": ", link(u, u)]))]);
+    };
+    const optBtn = (o, label, description) => el("button", { className: "opt" + (armed[k + o.label] ? " armed" : ""), disabled: saving, onclick: () => { if (armed[k + o.label]) { armed[k + o.label] = null; queue(card, { kind: "answer", answer: o.label, text: box.value.trim() }, sec); } else { Object.keys(armed).forEach((a) => a.startsWith(k) && (armed[a] = null)); armed[k + o.label] = 1; render(); } } }, [
+      el("div", { className: "row" }, [el("b", {}, label), o.recommended ? el("span", { className: "chip rec", textContent: "Recommended" }) : ""]),
+      o.description ? el("div", { className: "see" }, description) : "",
       armed[k + o.label] ? el("div", { className: "tap", textContent: "Tap again to choose this" }) : "",
     ]);
-    kids.push(el("ul", { className: "opts" }, opts.map((o) => el("li", {}, [optBtn(o)]))));
-    if (card.recommendation) kids.push(el("details", { className: "fold" }, [el("summary", { textContent: "Agent's recommendation" }), el("p", { textContent: card.recommendation })]));
+    kids.push(el("ul", { className: "opts" }, opts.map(optItem)));
+    if (card.recommendation) kids.push(el("details", { className: "fold" }, [el("summary", { textContent: "Agent's recommendation" }), txt("p", card.recommendation)]));
     kids.push(box);
   }
 
   function jobBody(card, sec, kids) {
-    if (card.why) kids.push(el("p", { textContent: card.why }));
+    if (card.why) kids.push(txt("p", card.why));
     kids.push(el("ol", {}, (card.steps || []).map((s) => {
       const copy = s.value ? el("button", { textContent: "Copy", onclick: (e) => { try { navigator.clipboard.writeText(s.value).then(() => (e.target.textContent = "Copied"), () => {}); } catch {} } }) : "";
       return el("li", {}, [
-        el("div", { textContent: s.do || "" }),
+        txt("div", s.do),
         https(s.link) ? el("div", {}, [link(s.link, s.link)]) : "",
         s.value ? el("div", { className: "row" }, [el("span", { className: "muted", textContent: "Enter:" }), el("code", { textContent: s.value }), copy]) : "",
-        s.expect ? el("div", { className: "see", textContent: "You should see: " + s.expect }) : "",
+        s.expect ? txt("div", "You should see: " + s.expect, "see") : "",
       ]);
     })));
     const box = noteBox(card, "Note (optional, e.g. what went wrong)");
@@ -245,35 +271,35 @@ select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8
     const handled = new Set(card.handled || []);
     const mine = entries.concat(pend.get()).filter((e, i, a) => (e.card ? e.card === cid(card) : !card.kind && e.lap === card.lap) && a.findIndex((x) => x.id === e.id) === i);
     const waiting = mine.some((e) => !handled.has(e.id) && (e.kind === "message" || e.round === card.round));
-    const label = waiting ? "Waiting for the agent" : card.kind === "job" ? "Your job" : card.kind ? "Needs your answer" : { ready: "Ready to test", changing: "Change in progress", merging: "Merging" }[card.state] || card.state;
+    const label = waiting ? "Waiting for the agent" : card.kind && isOpen(card) ? (card.kind === "job" ? "Your job" : "Needs your answer") : { ready: "Ready to test", changing: "Change in progress", merging: "Merging" }[card.state] || card.state;
     const v = card.kind && card.visual ? visualCard(card) : null;
     const isTest = !card.kind;
     const sec = v ? v.sec : el(isTest ? "details" : "section", { className: "card" });
     if (isTest) { sec.open = openTests.has(cid(card)); sec.addEventListener("toggle", () => (sec.open ? openTests.add(cid(card)) : openTests.delete(cid(card)))); }
     const open = isOpen(card) && !waiting;
-    const headRow = el("div", { className: "row" }, [el("h2", { textContent: card.title }), el("span", { className: "chip", textContent: label }), isNew ? el("span", { className: "chip new", textContent: "New" }) : ""]);
+    const headRow = el("div", { className: "row" }, [txt("h2", card.title), el("span", { className: "chip", textContent: label }), isNew ? el("span", { className: "chip new", textContent: "New" }) : ""]);
     const kids = [isTest ? el("summary", {}, [headRow]) : headRow];
     if (v) {
-      if (card.context) kids.push(el("p", { textContent: card.context }));
+      if (card.context) kids.push(txt("p", card.context));
       v.frame.style.display = v.box.style.display = v.fallback.style.display = open ? "" : "none";
-    } else if (card.kind === "job") { if (open) jobBody(card, sec, kids); else if (card.why) kids.push(el("p", { textContent: card.why })); }
-    else if (card.kind) { if (open) decisionBody(card, sec, kids); else if (card.context) kids.push(el("p", { textContent: card.context })); }
+    } else if (card.kind === "job") { if (open) jobBody(card, sec, kids); else if (card.why) kids.push(txt("p", card.why)); }
+    else if (card.kind) { if (open) decisionBody(card, sec, kids); else if (card.context) kids.push(txt("p", card.context)); }
     else {
       kids.push(el("div", { className: "row" }, [link(card.preview, "Open preview"), link(card.pr, "PR")]));
       if (open) {
         const ticks = store.get(tickKey(card), []);
         kids.push(el("ol", {}, (card.steps || []).map((_, i) => stepItem(card, i, ticks))));
-        if (card.uncovered) kids.push(el("p", { className: "muted", textContent: "Checks couldn't cover: " + card.uncovered }));
-        if (card.picked) kids.push(el("p", { className: "muted", textContent: "I picked: " + card.picked }));
+        if (card.uncovered) kids.push(txt("p", "Checks couldn't cover: " + card.uncovered, "muted"));
+        if (card.picked) kids.push(txt("p", "I picked: " + card.picked, "muted"));
         const box = noteBox(card, "What should change? (needed for Change or Drop)");
         kids.push(box, verdictRow(card, ticks, box, sec));
       }
     }
     const said = (e) => e.kind === "verdict" ? e.verdict.toUpperCase() + (e.text ? ": " + e.text : "") : e.kind === "answer" ? "ANSWER: " + e.answer + (e.text ? " — " + e.text : "") : e.kind === "done" ? "DONE" + (e.text ? ": " + e.text : "") : e.text;
     const thread = mine.map((e) => ({ at: e.at, who: "You", text: said(e) })).concat((card.replies || []).map((r) => ({ at: r.at, who: "Agent", text: r.text }))).sort((a, b) => String(a.at).localeCompare(String(b.at)));
-    kids.push(el("div", { className: "msgs" }, thread.map((m) => el("p", {}, [el("b", { textContent: m.who + ": " }), String(m.text || "")]))));
-    const ask = el("input", { placeholder: "Message the agent about this card" });
-    kids.push(el("div", { className: "row" }, [ask, el("button", { textContent: "Send", disabled: saving, onclick: () => { const t = ask.value.trim(); if (t) queue(card, { kind: "message", text: t }, sec); } })]));
+    kids.push(el("div", { className: "msgs" }, thread.map((m) => el("p", { className: "txt" }, [el("b", { textContent: m.who + ": " }), ...rich(m.text)]))));
+    const ask = el("input", { placeholder: "Message the agent about this card", value: store.get(msgKey(card), ""), oninput: () => store.set(msgKey(card), ask.value) });
+    kids.push(el("div", { className: "row" }, [ask, el("button", { textContent: "Send", disabled: saving, onclick: () => { const t = ask.value.trim(); if (!t) return; store.del(msgKey(card)); ask.value = ""; queue(card, { kind: "message", text: t }, sec); } })]));
     if (v) { const at = kids.length - 2; v.head.replaceChildren(...kids.slice(0, at)); v.tail.replaceChildren(...kids.slice(at)); }
     else sec.replaceChildren(...kids);
     return sec;
@@ -281,8 +307,8 @@ select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8
 
   function summaryNode(sm) {
     const list = (head, items) => items.length ? [el("h3", { textContent: head + " (" + items.length + ")" }), el("ul", {}, items)] : [];
-    const merged = (sm.merged || []).map((m) => el("li", {}, [https(m.pr) ? link(m.pr, m.title) : String(m.title || ""), m.watch ? " · watch for: " + m.watch : ""]));
-    return el("section", { className: "card" }, [el("h2", { textContent: "Run finished" + (sm.run ? " · " + sm.run : "") }), el("p", { className: "muted", textContent: (sm.built || 0) + " laps built" + (sm.at ? " · " + new Date(sm.at).toLocaleString() : "") }), ...list("Merged without a test", merged)]);
+    const merged = (sm.merged || []).map((m) => el("li", {}, [https(m.pr) ? link(m.pr, m.title) : el("span", {}, rich(m.title)), ...rich(m.watch ? " · watch for: " + m.watch : "")]));
+    return el("section", { className: "card" }, [txt("h2", "Run finished" + (sm.run ? " · " + sm.run : "")), el("p", { className: "muted", textContent: (sm.built || 0) + " laps built" + (sm.at ? " · " + new Date(sm.at).toLocaleString() : "") }), ...list("Merged without a test", merged)]);
   }
 
   function exportTests(tests) {
@@ -346,4 +372,6 @@ select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8
   boot();
 })();
 </script>
+</body>
+</html>
 ```

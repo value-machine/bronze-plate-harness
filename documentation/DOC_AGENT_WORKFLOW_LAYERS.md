@@ -10,6 +10,7 @@ How **skills**, **rules**, **documentation**, and **scripts/hooks** fit together
 | **Loop skill** | `.agents/skills/router/` + `.agents/skills/loop-*/SKILL.md` | The product-owner loop: one stage each (SSOT for *how*) |
 | **Specialist** | `.agents/skills/<name>/SKILL.md` (`spec-*` after batch 3 of the rework) | Called by two or more loop stages when a condition fires; the owner may also call one directly |
 | **Meta skill** | `.agents/skills/<name>/SKILL.md` (`meta-*` after batch 4) | Harness maintenance, outside the loop; called directly |
+| **System skill** | `.agents/skills/system-*/SKILL.md` | How one large system of the app works; describes the app, never agents. Not in the catalog; `pnpm validate:skills` checks its shape and paths |
 | **Human doc** | `documentation/DOC_*.md` | Product and process narrative for people and agents |
 | **Enforcement** | `.husky/*`, `scripts/*`, `.github/workflows/*` | Machine checks; shared helpers in `scripts/*.cjs` |
 
@@ -41,7 +42,7 @@ Always-on rules fire the guards; the loop stages call the procedure when a rule 
 | External API research | `api-integration` rule | [`loop-plan/references/research-api.md`](../.agents/skills/loop-plan/references/research-api.md) |
 | Foundation cleanup (deep modules, duplication, placement) | `loop-plan` § Steps 2 | [`loop-plan/references/deepen-modules.md`](../.agents/skills/loop-plan/references/deepen-modules.md) |
 
-How deep any of these looks goes, and how deep a lap looks before its brief, has one home: [`spec-research-problem`](../.agents/skills/spec-research-problem/SKILL.md). Options for an open "how do we solve this" are devised in one place: [`spec-ideate-directions`](../.agents/skills/spec-ideate-directions/SKILL.md).
+How deep any of these looks goes, and how deep a lap looks before its brief, has one home: [`spec-research-problem`](../.agents/skills/spec-research-problem/SKILL.md). Options for an open "how do we solve this" are devised in one place: [`spec-ideate-directions`](../.agents/skills/spec-ideate-directions/SKILL.md). A brainstorm the owner asks for uses both, in its own thread, and ends in a visual page plus a saved file ([`brainstorm.md`](../.agents/skills/spec-ideate-directions/references/brainstorm.md)).
 
 On-demand, outside the loop: should-we-align with industry practice → [`spec-simplify-flow`](../.agents/skills/spec-simplify-flow/SKILL.md); simplify one flow → [`spec-simplify-flow`](../.agents/skills/spec-simplify-flow/SKILL.md).
 

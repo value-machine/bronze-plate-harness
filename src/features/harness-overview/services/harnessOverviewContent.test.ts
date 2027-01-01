@@ -14,7 +14,9 @@ describe("harnessOverviewContent", () => {
   it("should list every skill folder in .agents/skills when the content is read", () => {
     const folders = readdirSync(SKILLS_DIR, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name);
+      .map((entry) => entry.name)
+      // system-* skills describe this app's own systems, not the harness (system-skills D1).
+      .filter((name) => !name.startsWith("system-"));
 
     const listed = new Set(listHarnessSkillNames());
     const missing = folders.filter((name) => !listed.has(name));
