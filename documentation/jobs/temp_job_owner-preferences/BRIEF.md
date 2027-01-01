@@ -22,6 +22,7 @@ none — skills and documentation only. Watch for: the second time you correct t
 ## Out of scope
 - Will NOT do: any assistant memory feature, a per-session load of the list, a new skill or rule, a new validator — excluded
 - Will NOT do: moving board answers into the repo ("Keep owner questions and answers in the repo too") — deferred
+- Will NOT do: make directions cards visual — the separate lap brainstorm-thread owns that; the list only points to its result
 - Will NOT touch: `.claude/rules/**`, byte limits, `src/config/app-tasks.json`
 
 ## Edges
@@ -30,7 +31,6 @@ none — skills and documentation only. Watch for: the second time you correct t
 | `meta-learn-lessons` | mistake → reverse audit → home ladder → owner's yes → edit | a second job beside refresh, `references/preferences.md` | ride — same ladder and consent |
 | `documentation/` | permanent docs `DOC_*.md` | `DOC_OWNER_PREFERENCES.md` | new — the vision is about the product and ships as a placeholder; the decision log is history and too long to compare a remark with |
 | Entry files | `AGENTS.md` § Defaults "The repo is the memory" | extend that line | ride |
-| `spec-ideate-directions` | a sketch makes the directions card visual | `directions-card.md`, the sketch sentence | ride |
 | `loop-ship` | PR opened in step 5 | one sentence on existing projects | ride |
 | Onboarding | vision gate | one bullet: inherited list | ride |
 
@@ -49,5 +49,5 @@ Claim check: 10 confirmed · 0 refuted · 1 unverifiable (narrowed: corrections 
 ## Plan
 Acceptance test: two fresh read-only agents get the repo and one owner remark each (first remark / second remark in other words) and say what they would do; before the change neither finds a place to look.
 1. Proposal to the orchestrator; wait for the yes — gate: owner's answer
-2. Apply the protected edits with one script, then the unprotected files — gate: sync, validate:docs, validate:skills, validate:structure, test:classify
+2. Apply the protected edits with the script in `PROTECTED_EDITS.md`, then the unprotected files — gate: sync, validate:docs, validate:skills, validate:structure, test:classify
 3. Acceptance run, rule check, ship — gate: green CI
