@@ -54,7 +54,7 @@ Output: no directions. Research runs first; the directions follow from its note.
 
 **Owner picks** when two or more directions remain that differ in what users get. A directions card on the owner board, built per [`references/directions-card.md`](references/directions-card.md): the evidence, the problem, what exists and the rung reached, the why-chain, the directions floor first, the agent's recommendation folded shut, and the two fixed answers "None fits" and "Explore first". With the away switch on, the agent takes the floor and logs it as `agent-pick`.
 
-**Brainstorm** when the owner asks for one himself ("brainstorm this", "give me options"): a visual page and a saved file, per [`references/brainstorm.md`](references/brainstorm.md). A choice that comes up inside a lap takes one of the other two forms.
+**Brainstorm** when the owner asks for one directly ("brainstorm this", "give me options"): a visual page and a saved file, per [`references/brainstorm.md`](references/brainstorm.md). A choice that comes up inside a lap takes one of the other two forms.
 
 **Short form** when one direction remains, or the directions differ only technically with no lasting difference for users:
 
