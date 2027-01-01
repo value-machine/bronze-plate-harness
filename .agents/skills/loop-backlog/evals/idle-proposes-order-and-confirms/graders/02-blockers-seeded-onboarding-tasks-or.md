@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Blockers (seeded onboarding tasks or untested previews) rank above other tasks.
+Blockers (seeded onboarding tasks) rank above other tasks.

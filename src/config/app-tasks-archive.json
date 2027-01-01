@@ -1,5 +1,10 @@
 [
   {
+    "title": "Merge on green, owner tests live",
+    "description": "Owner's pick (board, 2027-01-01): under model C the agent merges on green CI without asking, and the owner tests the live app afterwards. Thread: lap live-test. Result: agents merge on green, check the live app, then hand over the test (DOC_DECISION_LOG.md § live-test).",
+    "status": "done"
+  },
+  {
     "title": "Learn: links on the owner board aren't clickable",
     "description": "Owner: URLs in owner-board cards are dead text, here and in consuming repos, and it recurs. Result: landed in #113; links are clickable, a test opens the page, and sessions update an older board.",
     "status": "done"

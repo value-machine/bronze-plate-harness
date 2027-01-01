@@ -12,7 +12,7 @@ export interface HarnessStage {
   skill: string;
   title: string;
   summary: string;
-  /** True where the owner steps in (confirms the next task, or tests the preview). */
+  /** True where the owner steps in (confirms the next task, or tries the live app). */
   ownerStep?: boolean;
   /** Short label on the arrow leaving this stage. */
   handoff?: string;

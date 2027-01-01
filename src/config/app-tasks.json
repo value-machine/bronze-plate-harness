@@ -1,10 +1,5 @@
 [
   {
-    "title": "Merge on green, owner tests live",
-    "description": "Owner's pick (board, 2027-01-01): under model C the agent merges on green CI without asking, and the owner tests the live app afterwards. Thread: lap live-test.",
-    "status": "in-progress"
-  },
-  {
     "title": "Bring the next less-steering ideas to the owner",
     "description": "Card guard is dropped and Memory has landed, so this can start, ask the owner about Project post, Tester and Undo. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md ideas 4-6.",
     "status": "to-do"
@@ -92,6 +87,11 @@
   {
     "title": "Name brainstorms and system skills in the routing skills",
     "description": "Small text gaps found in #116 and #117: router/SKILL.md Calls and loop-map.md don't name a brainstorm, so in a fresh chat only the skill descriptions route it; meta-write-skill still says every skill needs a catalog row, which system skills don't. Protected files: ask the owner once for all three.",
+    "status": "to-do"
+  },
+  {
+    "title": "Remove the finished lap folders on main",
+    "description": "Folders documentation/jobs/temp_job_* of laps that landed before the live-test change would be listed as untested. All of them passed or had no owner test: remove them in the next catch-up. Also fix one pointer: modes-ab.md § Branch invariants points to push-safety § Branch detail, which lives in modes-ab.md itself (protected: ask the owner).",
     "status": "to-do"
   }
 ]

@@ -14,7 +14,7 @@ const TEMPLATE = path.join(__dirname, "..", ".agents/skills/loop-verdict/referen
 const PAGE = /^```html\n([\s\S]*?)^```$/m.exec(fs.readFileSync(TEMPLATE, "utf8"))[1];
 
 /** Changed the page? Raise `owner-board-version` in the template, then update both values here. */
-const PUBLISHED = { version: 2, sha: "47ec86fae080be5a" };
+const PUBLISHED = { version: 3, sha: "e232fa0b6fe52978" };
 
 const opened = [];
 // The page keeps timers running; closing its window ends them.

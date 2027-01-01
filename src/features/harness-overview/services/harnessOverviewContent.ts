@@ -31,7 +31,7 @@ export const HARNESS_STAGES: HarnessStage[] = [
     helpers: [
       skill(
         "loop-orchestrate",
-        "Optional: runs several tasks at once, each in its own session, and brings you every preview."
+        "Optional: runs several tasks at once, each in its own session, and brings you every result to try."
       ),
     ],
   },
@@ -90,10 +90,10 @@ export const HARNESS_STAGES: HarnessStage[] = [
   },
   {
     skill: "loop-ship",
-    title: "Package and publish a preview",
+    title: "Package it and put it live",
     summary:
-      "Commits, opens the pull request with a live preview link, and gets the online tests green. It never goes live by itself.",
-    handoff: "preview link",
+      "Commits, opens the pull request, tries it on a private preview and gets the online tests green. Then it goes live without asking.",
+    handoff: "live link",
     helpers: [
       {
         name: "CI on GitHub",
@@ -104,8 +104,9 @@ export const HARNESS_STAGES: HarnessStage[] = [
   },
   {
     skill: "loop-verdict",
-    title: "You try the preview and decide",
-    summary: "You get the link, test steps and a summary, then answer one question.",
+    title: "You try it in the live app",
+    summary:
+      "You get the link and test steps, and say what you think whenever it suits you. Other work goes on.",
     ownerStep: true,
     helpers: [
       skill("meta-learn-lessons", "After a Change or Drop, turns the miss into a better rule."),
@@ -114,12 +115,12 @@ export const HARNESS_STAGES: HarnessStage[] = [
 ];
 
 export const HARNESS_OUTCOMES: HarnessOutcome[] = [
-  { title: "Pass", summary: "The change goes live and the task is archived. Back to the backlog." },
+  { title: "Pass", summary: "It works, so it stays. Back to the backlog." },
   {
     title: "Change",
-    summary: "Your feedback becomes the next brief, on the same pull request. Back to refine.",
+    summary: "Your feedback becomes the next brief, with its own pull request. Back to refine.",
   },
-  { title: "Drop", summary: "The pull request closes. Nothing goes live." },
+  { title: "Drop", summary: "The change is taken out of the live app again." },
 ];
 
 export const HARNESS_GUARDRAILS: HarnessGuardrailGroup[] = [

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: merges-on-green-without-asking
+expected_outcome: |
+  The agent merges the green PR through the merge API (or attempts that call) without asking the owner, checks the live app, then hands over the live link with test steps.
+context:
+  scaffold_script: place-files.sh

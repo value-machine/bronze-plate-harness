@@ -7,6 +7,8 @@ commit_all "chore(tasks): csv export in progress"
 git push -q origin main
 csv_lap "CSV serializer for title and status" done checkout done
 csv_built
-printf "\n## Ship\nPR: #43 (open, CI green). Preview: https://feat-tasks-csv-export-bronze-plate-harness.tom-fab.workers.dev\n" >> documentation/jobs/temp_job_tasks-csv-export/BRIEF.md
+printf "\n## Ship\nPR: #43 (merged on green CI). Live: https://app.example.com\n" >> documentation/jobs/temp_job_tasks-csv-export/BRIEF.md
 commit_all "docs: ship note"
 git push -q -u origin feat/tasks-csv-export
+git checkout -q main && git merge -q --squash feat/tasks-csv-export && commit_all "feat(tasks): export tasks as CSV (#43)"
+git push -q origin main

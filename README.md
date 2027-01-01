@@ -113,7 +113,7 @@ Mode lives in `src/config/git-workflow.json`; what each mode does is the SSOT ta
 
 | Mode | Daily work | Production | Config |
 |------|------------|------------|--------|
-| **Model C** (default — Claude Code defaults) | any branch (one per task / worktree session) → squash PR → `main` | you merge the PR | `"mode": "model-c"` |
+| **Model C** (default — Claude Code defaults) | any branch (one per task / worktree session) → squash PR → `main` | the agent merges on green CI without asking; you test the live app | `"mode": "model-c"` |
 | **Model A** (feature branches + `develop`) | `feature/*` → squash PR → `develop` | **Promote to production** (ff `main` ← `develop`) | `"mode": "model-a"` |
 | **Model B** (direct `develop`) | commit/push on `develop` | **Promote to production** | `"mode": "model-b"` |
 

@@ -15,7 +15,7 @@ Same rows as the `git-workflow` rule § Mode behavior table; under A/B these cel
 | **version source** | `loop-ship` bumps `package.json` + `CHANGELOG.md` per landing | same as A |
 | **CI watcher** | babysit the PR checks | report the commit URL; after the push run `pnpm ci:wait <sha>` in the background: it waits for the first finished CI run on `develop` that contains your commit; a cancelled run is never a failure; on exit 1, read the commit list it prints to see whether your lap broke it before fixing; never `gh run watch` (ci-wait D1) |
 | **staging** | `develop` stable preview (+ per-PR previews) | `develop` preview (may deploy before `test` is green) |
-| **Stop 2 surface** (owner test before production, skill-loop D47) | the `develop` preview after the PR lands on `develop` | the `develop` preview |
+| **Stop 2 surface** (where the owner tests) | the `develop` preview after the PR lands on `develop` | the `develop` preview |
 | **production** | the owner's Pass at Stop 2 → `loop-ship` runs Promote to production (ff `main` ← `develop`) | same as A |
 | **"land on main / promote / release" means** | run § Promote to production (A/B procedure) below | same as A |
 | **`main` guard** | the agent (`git-workflow` rule § Guarding `main`, which also covers Model A's merge into `develop`); `main` moves only by promote. Optional ruleset: `deletion` + `non_fast_forward` only | same as A |
@@ -32,7 +32,7 @@ Under A/B, when the user says "promote to production", colloquial **"land on mai
 
 ## Production landing (promote)
 
-**Model A/B only.** Under Model C, "land on main / release" means the owner's Pass merges the PR (table → **"land on main / promote / release" means**) — never dispatch promote.
+**Model A/B only.** Under Model C, "land on main / release" means merging the PR (table → **"land on main / promote / release" means**) — never dispatch promote.
 
 Run by `loop-verdict` on a **Pass** (Model A/B), or when the owner asks to land, promote or release:
 

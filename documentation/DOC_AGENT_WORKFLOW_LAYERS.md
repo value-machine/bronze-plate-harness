@@ -23,7 +23,7 @@ How **skills**, **rules**, **documentation**, and **scripts/hooks** fit together
 ```text
 STOP 1  loop-backlog → loop-refine          (owner: pick / confirm the top task; answer scope gaps)
         loop-plan → loop-build → loop-check → loop-ship   (autonomous)
-STOP 2  loop-verdict on the preview          (owner: Pass / Change / Drop; none with no owner test)
+STOP 2  loop-verdict on the live app (A/B: develop)   (owner: Pass / Change / Drop; none with no owner test)
 ```
 
 Between the stops the agent asks only per `.claude/rules/agent-behavior.md` § When to ask (the stop list). Full map, sizes and how a lap is located: [`loop-map.md`](../.agents/skills/router/references/loop-map.md).

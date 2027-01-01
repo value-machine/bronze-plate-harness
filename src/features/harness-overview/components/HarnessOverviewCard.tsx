@@ -22,14 +22,14 @@ export const HarnessOverviewCard = () => {
     >
       <img
         src={HARNESS_OVERVIEW_PREVIEW_PATH}
-        alt="Flowchart of how work moves through the harness, from request to preview to your verdict"
+        alt="Flowchart of how work moves through the harness, from request to live app to your verdict"
         loading="lazy"
         className="h-24 w-full border-b object-cover object-top"
       />
       <CardContent className="flex flex-col gap-2 pb-4">
         <CardTitle>New here?</CardTitle>
         <CardDescription>
-          See how requests move from idea to a preview you can test, and where you step in.
+          See how requests move from idea to a live change you can try, and where you step in.
         </CardDescription>
         <Button asChild variant="outline" size="sm" className="w-full sm:w-auto sm:self-start">
           <Link to={HARNESS_OVERVIEW_PAGE_PATH}>See how the harness works</Link>

@@ -130,7 +130,7 @@ The agent sets up most of this repo itself, through connections to the services 
 **Fork:** ask once as one decision (`.claude/rules/agent-behavior.md` § How to ask), in plain words, with the recommended option first:
 
 > How should finished changes reach your live app?
-> - **Through a pull request, one per change (recommended)** — each change gets its own preview link to try; merging it puts it live. (Model C)
+> - **Through a pull request, one per change (recommended)** — each change goes live on its own as soon as its checks are green, and you try it in the live app. (Model C)
 > - **Through a shared test branch** — changes collect on a `develop` branch you can try as a whole, then you release them together. (Model A)
 > - **Straight to the test branch, no pull requests** — fastest, but nothing checks a change before it lands. (Model B)
 
@@ -204,7 +204,7 @@ Gate: a sign-in that starts on a preview returns to that preview, and one on pro
 | Requirement | Why | Verify | Who acts |
 |---|---|---|---|
 | A Cloudflare account, and a Worker whose name equals `name` in `wrangler.jsonc` | Workers Builds fails when the names differ | Compare `wrangler.jsonc` with the Worker list (Cloudflare connector, or the owner reads it off) | Owner creates or connects; agent aligns `wrangler.jsonc` |
-| The repo is connected to Workers Builds; production branch `main`; non-production branch builds on for all branches | Per-PR previews are the Stop 2 surface | A PR gets the Cloudflare bot comment with a preview URL | Owner |
+| The repo is connected to Workers Builds; production branch `main`; non-production branch builds on for all branches | `main` is the live app the owner tests; previews let the agent try a PR before it merges | A PR gets the Cloudflare bot comment with a preview URL | Owner |
 | Build variables: `VITE_SUPABASE_*` set once for production builds and once for preview builds (Cloudflare keeps one set per kind, not one per branch; the same values until staging is isolated, then production vs staging values); no `NODE_VERSION` variable | Previews must reach the right backend; `.node-version` must pick Node | Preview build log shows Node from `.node-version`; the preview signs in | Owner sets; agent verifies |
 | Optional custom domain, `account_id` | Fork-specific; the template omits them | `routes` / `account_id` in `wrangler.jsonc` when the owner wants them | Owner decides; agent edits |
 

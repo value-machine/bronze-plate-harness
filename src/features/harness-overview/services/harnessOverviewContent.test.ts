@@ -2,6 +2,7 @@ import { readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, it, expect } from "vitest";
 import {
+  HARNESS_OUTCOMES,
   HARNESS_STAGES,
   HARNESS_UPKEEP_SKILLS,
   listHarnessSkillNames,
@@ -39,5 +40,17 @@ describe("harnessOverviewContent", () => {
 
     expect(stops).toEqual(["loop-backlog", "loop-verdict"]);
     expect(HARNESS_UPKEEP_SKILLS.length).toBeGreaterThan(0);
+  });
+
+  it("should put the change live before the owner tries it when the last two stages are read", () => {
+    const [ship, verdict] = HARNESS_STAGES.slice(-2);
+
+    expect([ship.skill, verdict.skill]).toEqual(["loop-ship", "loop-verdict"]);
+    expect(ship.summary).toMatch(/goes live without asking/i);
+    expect(verdict.title).toMatch(/live app/i);
+    const verdictTexts = [verdict, ...HARNESS_OUTCOMES].map(
+      (item) => `${item.title} ${item.summary}`
+    );
+    expect(verdictTexts.join(" ")).not.toMatch(/preview/i);
   });
 });

@@ -9,7 +9,7 @@ Deploy this Vite + React SPA to **Cloudflare Workers** with static assets, using
 | System | Responsibility |
 |--------|----------------|
 | **GitHub (this repo)** | Source + `wrangler.jsonc`. `ci.yml` runs type-check / lint / related tests / build on every PR and push to `develop`, and the full test suite nightly. No repo setting or ruleset is required; the agent guards `main` (`.claude/rules/git-workflow.md` § Guarding `main`). **No deploy workflow. No `CLOUDFLARE_API_TOKEN` secret.** Production per `.claude/rules/git-workflow.md` § Mode behavior table → **production** (C: merging the PR; A/B: Promote workflow fast-forwards `main` to `develop`). |
-| **Cloudflare Workers Builds** | Builds and deploys on push. `main` → production; every other branch → its own preview (Model C relies on these per-PR previews; A/B also use `develop` as the stable staging preview). Account, build command, and `VITE_*`/`CLOUDFLARE_ACCOUNT_ID` env live in the dashboard connection. |
+| **Cloudflare Workers Builds** | Builds and deploys on push. `main` → production; every other branch → its own preview (under Model C the agent tries a PR there before it merges; A/B also use `develop` as the stable staging preview). Account, build command, and `VITE_*`/`CLOUDFLARE_ACCOUNT_ID` env live in the dashboard connection. |
 | **Supabase** | One project by default: local dev, previews and production share it, so a preview can read and write live data. Rows carry an `environment` tag (`local`, `staging`, `production`). Isolate staging before real users arrive (§ Staging backend). Auth URLs include every deployed origin. |
 
 Push → Cloudflare builds & deploys. GitHub blocks bad merges. There is no GitHub → Cloudflare deploy step.
