@@ -373,3 +373,9 @@ See [documentation/DOC_CONTRIBUTING.md](./documentation/DOC_CONTRIBUTING.md) for
 4. Ensure all checks pass (`pnpm lint`, `pnpm format:check`, `pnpm test:classify`, `pnpm test:run`, `pnpm validate:version-sync`)
 5. Update CHANGELOG.md for significant changes
 
+
+## License
+
+The template is available under the [MIT License](./LICENSE). Parts taken from other projects name their source in the file and keep their own license.
+
+An app you make from it can have any license, or none. Replace the text in `LICENSE` with your own choice and keep the MIT notice for the template's parts below it.
