@@ -1,5 +1,23 @@
 [
   {
+    "title": "Project post 1/3: a project can take over a template update",
+    "description": "Outcome: template fixes reach projects and project fixes reach the template without the owner carrying them · Done when: a fix merged in the template reaches a project the next time work starts there, without the owner mentioning it, and the project's own changes are still there. Each copy records its template commit, and one written procedure takes over an update while the project keeps its own changes (Down 1). Source: documentation/brainstorms/2027-01-01-project-post.md, picked by the owner on 2027-01-01.",
+    "status": "in-progress",
+    "outcome": "project-post"
+  },
+  {
+    "title": "Project post 2/3: each new piece of work checks for a template update",
+    "description": "Outcome: template fixes reach projects and project fixes reach the template without the owner carrying them · Done when: a fix merged in the template reaches a project the next time work starts there, without the owner mentioning it, and the project's own changes are still there. At the start of a lap the agent compares the recorded commit with the template and makes the update first, as its own pull request with one yes (Down 2). Source: documentation/brainstorms/2027-01-01-project-post.md, picked by the owner on 2027-01-01.",
+    "status": "to-do",
+    "outcome": "project-post"
+  },
+  {
+    "title": "Project post 3/3: the template collects fixes from projects",
+    "description": "Outcome: template fixes reach projects and project fixes reach the template without the owner carrying them · Done when: a fix merged in the template reaches a project the next time work starts there, without the owner mentioning it, and the project's own changes are still there. When template work starts, the agent reads what the owner's projects changed in shared files and proposes what others could use. Private details stay out of this public repo (Up 1). Source: documentation/brainstorms/2027-01-01-project-post.md, picked by the owner on 2027-01-01.",
+    "status": "to-do",
+    "outcome": "project-post"
+  },
+  {
     "title": "Bring the next less-steering ideas to the owner",
     "description": "Ask the owner about Tester and Undo (ideas 5 and 6 in documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md). The live-test change already covers part of both: the agent tries the test steps before the merge and checks that the change is live. Project post has its own brainstorm: documentation/brainstorms/2027-01-01-project-post.md.",
     "status": "to-do"
