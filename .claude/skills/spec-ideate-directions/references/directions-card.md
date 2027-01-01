@@ -1,6 +1,6 @@
 # Directions card
 
-Read by [`spec-ideate-directions`](../SKILL.md) § Output when the owner picks. It is a decision card on the [owner board](../../loop-verdict/references/owner-board.md), not a second page type. A sketch that helps makes it a visual decision (same file § Visual decisions); the board shows no fold there, so the recommendation is left off that card. Card mechanics, ids and the answer loop stay in that file.
+Read by [`spec-ideate-directions`](../SKILL.md) § Output when the owner picks. It is a decision card on the [owner board](../../loop-verdict/references/owner-board.md), not a second page type. A brainstorm the owner asked for has its own page and a plain decision card: [`brainstorm.md`](brainstorm.md). A sketch that helps makes it a visual decision (same file § Visual decisions); the board shows no fold there, so the recommendation is left off that card. Card mechanics, ids and the answer loop stay in that file.
 
 ## Order
 

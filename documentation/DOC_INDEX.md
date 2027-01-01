@@ -17,6 +17,7 @@ Central navigation for plate-harness documentation. For authoritative rules and 
 | **Agent: write adoption guides** | [`.agents/skills/meta-write-adoption-guide/SKILL.md`](../.agents/skills/meta-write-adoption-guide/SKILL.md) |
 | **Agent workflow layers (skills vs rules)** | [DOC_AGENT_WORKFLOW_LAYERS.md](./DOC_AGENT_WORKFLOW_LAYERS.md) — includes **The product-owner loop** |
 | **Handoffs (portable notes)** | [handoffs/README.md](./handoffs/README.md) |
+| **Brainstorm results** (one dated file per brainstorm, in `documentation/brainstorms/`) | [`spec-ideate-directions/references/brainstorm.md`](../.agents/skills/spec-ideate-directions/references/brainstorm.md) |
 | **Agent skill: persist lessons** | [`.agents/skills/meta-learn-lessons/SKILL.md`](../.agents/skills/meta-learn-lessons/SKILL.md) |
 | **Harness overview (designed flowchart for non-technical readers; route `/harness`)** | [`src/features/harness-overview/README.md`](../src/features/harness-overview/README.md) · [preview image](../public/harness-overview.png) |
 | **Architecture** | [ARCHITECTURE.md](../ARCHITECTURE.md) |

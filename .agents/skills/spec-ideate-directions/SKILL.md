@@ -4,7 +4,8 @@ description: >-
   Devises the directions for solving a researched problem: a why-chain from what the user notices
   to the need behind it, then directions from the shallowest one that removes the cause to one
   step deeper each time, existing things before new mechanisms, only real choices. Ends in an
-  owner pick on the owner board or, when one direction remains, a one-line short form. Use when a
+  owner pick on the owner board or, when one direction remains, a one-line short form. A brainstorm
+  the owner asks for ends in a visual page plus a file saved in the repo. Use when a
   problem, tester note or signal has a research note and the solution is open — "what are our
   options", "how could we solve this", "give me directions", "brainstorm". Not for looking into
   the problem (use spec-research-problem) or a change the owner already chose (use loop-refine).
@@ -19,10 +20,10 @@ The one home for devising options to a "how do we solve this" question. When thi
 | Field | Value |
 |---|---|
 | In | The problem in one or two sentences in the user's words; the evidence, verbatim; a research note ([`spec-research-problem`](../spec-research-problem/SKILL.md) § Output) with no open `Could not find` line |
-| Out | A directions card on the owner board, or the short form (§ Output); the owner's pick in the lap's `DECISIONS.md` |
-| Calls | if the problem, the evidence or the note is missing, a `Could not find` line is open, or the owner answers "explore first" → [`spec-research-problem`](../spec-research-problem/SKILL.md) · when the owner must pick → [`references/directions-card.md`](references/directions-card.md) |
-| Called by | [`loop-refine`](../loop-refine/SKILL.md) (the solution is open), [`loop-plan`](../loop-plan/SKILL.md) (a fork on how to solve it), [`spec-simplify-flow`](../spec-simplify-flow/SKILL.md) (how to simplify), [`spec-research-problem`](../spec-research-problem/SKILL.md) (a problem with the solution open) · owner |
-| Next | Back to the caller: the pick, or the single direction, becomes the brief's In scope or the plan's approach |
+| Out | A directions card on the owner board, or the short form (§ Output); the owner's pick in the lap's `DECISIONS.md`. For a brainstorm: a visual page and `documentation/brainstorms/<date>-<slug>.md` |
+| Calls | if the problem, the evidence or the note is missing, a `Could not find` line is open, or the owner answers "explore first" → [`spec-research-problem`](../spec-research-problem/SKILL.md) · when the owner must pick → [`references/directions-card.md`](references/directions-card.md) · when the owner asked for a brainstorm → [`references/brainstorm.md`](references/brainstorm.md) |
+| Called by | [`loop-refine`](../loop-refine/SKILL.md) (the solution is open), [`loop-plan`](../loop-plan/SKILL.md) (a fork on how to solve it), [`spec-simplify-flow`](../spec-simplify-flow/SKILL.md) (how to simplify), [`spec-research-problem`](../spec-research-problem/SKILL.md) (a problem with the solution open), [`loop-orchestrate`](../loop-orchestrate/SKILL.md) (a brainstorm, in its own thread) · owner |
+| Next | Back to the caller: the pick, or the single direction, becomes the brief's In scope or the plan's approach. A brainstorm's pick becomes one or more backlog tasks |
 | Owner stops | The pick, when two or more directions remain (a true tie: each deeper one solves more and costs more); a direction that itself needs an owner decision ([`agent-behavior` rule § When to ask](../../../.claude/rules/agent-behavior.md)) |
 
 ## Steps
@@ -46,12 +47,14 @@ Input: tester note "With a long backlog I scroll the whole list to find one task
 Output: chain: scrolls the whole list ← no way to narrow by name ← (assumed) the list holds finished tasks too. Floor: a name filter on the list. The next link is an assumed fact that more looking could settle, so nothing deeper is offered. `Built: name filter on the task list. No choice because the deeper link is an unchecked assumption. Research rung 2.`
 
 **Example 2 — refuses without a note**
-Input: owner-direct "give me options for making export faster to reach". No research note.
+Input: a caller asks for directions on making export faster to reach. No research note.
 Output: no directions. Research runs first; the directions follow from its note.
 
 ## Output
 
 **Owner picks** when two or more directions remain that differ in what users get. A directions card on the owner board, built per [`references/directions-card.md`](references/directions-card.md): the evidence, the problem, what exists and the rung reached, the why-chain, the directions floor first, the agent's recommendation folded shut, and the two fixed answers "None fits" and "Explore first". With the away switch on, the agent takes the floor and logs it as `agent-pick`.
+
+**Brainstorm** when the owner asks for one himself ("brainstorm this", "give me options"): a visual page and a saved file, per [`references/brainstorm.md`](references/brainstorm.md). A choice that comes up inside a lap takes one of the other two forms.
 
 **Short form** when one direction remains, or the directions differ only technically with no lasting difference for users:
 
