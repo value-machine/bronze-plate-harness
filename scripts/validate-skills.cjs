@@ -7,6 +7,12 @@
  *
  * Usage:
  *   node scripts/validate-skills.cjs → "validate-skills: OK (…)", exit 0 | errors, exit 1
+ *   node scripts/validate-skills.cjs --system <path…> → for the folders of one app system: the system
+ *     skill to read and keep true, or its size and whether it needs one. Always exit 0
+ *
+ * `system-*` skills describe one large system of the app. Agents write them without asking
+ * (.claude/rules/agent-behavior.md § Protected Files), so checkSystemSkill keeps them to a fixed
+ * shape that can't steer how agents work. How to write one: loop-check/references/system-skill.md.
  */
 
 const fs = require("fs");
@@ -18,6 +24,16 @@ const NAME_PATTERN = /^(router|(loop|spec|meta)-[a-z]+(-[a-z]+)*)$/;
 const SECTIONS = ["Edges", "Steps", "Examples", "Output", "Not for"];
 const EDGE_FIELDS = ["In", "Out", "Calls", "Called by", "Next", "Owner stops"];
 const MAX_DESCRIPTION = 1024;
+const SYSTEM_NAME = /^system-[a-z0-9]+(-[a-z0-9]+)*$/;
+const SYSTEM_SECTIONS = ["Covers", "Map", "How it works", "Never break", "Common changes", "Traps"];
+/** Every session loads every description, so these stay far below MAX_DESCRIPTION. */
+const MAX_SYSTEM_DESCRIPTION = 250;
+/** Over one of these, a system needs a skill (owner's starting estimates, system-skills D2). */
+const LARGE_FILES = 25;
+const LARGE_LINES = 2500;
+const PLACES = { app: /^src\//, server: /^(supabase\/functions|cloud-functions)\//, database: /^supabase\/migrations\// };
+const REPO_PATH = /(?<![\w@.-]|[\w@-]\/)(?:src|supabase|cloud-functions|public|tests|scripts|documentation)\/[^\s`"'()|,;[\]]*/g;
+const AGENT_CONTROL = /\.agents\/|\.\.\/(router|(loop|spec|meta)-[a-z-]+)\/|\.(claude|cursor|husky|github)\/|AGENTS\.md|CLAUDE\.md/;
 const SKILL_LINK = /\]\(\.\.\/([a-z0-9-]+)\/SKILL\.md\)/g;
 
 /** @param {string} text */
@@ -201,13 +217,89 @@ function checkAdmission(folders, catalog) {
   const errors = [];
   for (const folder of folders) {
     const row = catalog.get(folder);
-    if (!row) errors.push(`${folder}: not in catalog — add it via meta-write-skill (skill-loop D37)`);
+    if (folder.startsWith("system-")) {
+      if (row) errors.push(`${folder}: system skills stay out of the catalog`);
+    } else if (!row) errors.push(`${folder}: not in catalog — add it via meta-write-skill (skill-loop D37)`);
     else if (row.status !== "built") errors.push(`${folder}: folder exists but catalog status is "${row.status}"`);
   }
   for (const [name, row] of catalog) {
     if (row.status === "built" && !folders.includes(name)) errors.push(`${name}: catalog says built, folder missing`);
   }
   return errors;
+}
+
+/** Files under a folder, or the file itself; `*` in a file name matches. @param {string} rootDir @param {string} rel */
+function filesAt(rootDir, rel) {
+  const clean = rel.replace(/\\/g, "/").replace(/^\.\/|\/$/g, "");
+  if (clean.includes("*")) {
+    const pattern = new RegExp(`^${clean.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*")}$`);
+    return filesAt(rootDir, path.posix.dirname(clean)).filter((file) => pattern.test(file));
+  }
+  const stat = fs.lstatSync(path.join(rootDir, clean), { throwIfNoEntry: false });
+  if (!stat?.isDirectory()) return stat ? [clean] : [];
+  return fs.readdirSync(path.join(rootDir, clean)).flatMap((name) => filesAt(rootDir, `${clean}/${name}`));
+}
+
+/** The paths listed in § Covers. @param {string} text SKILL.md contents */
+function coveredPaths(text) {
+  return [...section(text, "Covers").matchAll(/^\s*- `([^`]+)`/gm)].map((m) => m[1]);
+}
+
+/**
+ * A system skill describes the app and nothing else, and points only to files that exist.
+ * @param {string} rootDir
+ * @param {string} name
+ * @returns {string[]}
+ */
+function checkSystemSkill(rootDir, name) {
+  const dir = `.agents/skills/${name}`;
+  const text = readIfExists(path.join(rootDir, dir, "SKILL.md"));
+  const meta = text && frontmatter(text);
+  if (!meta) return [`${name}: SKILL.md or its frontmatter is missing`];
+  const description = meta.description || "";
+  const covers = coveredPaths(text);
+  const extraKeys = /^---\n([\s\S]*?)\n---/.exec(text)[1].split("\n").filter((l) => /^\S/.test(l) && !/^(name|description):/.test(l));
+  const sections = headings(text).filter((h) => h.startsWith("## ")).map((h) => h.slice(3));
+  const files = filesAt(rootDir, dir);
+  const problems = [
+    [!SYSTEM_NAME.test(name) || meta.name !== name, "name must be system-<name>, the same in folder and frontmatter"],
+    [extraKeys.length > 0, "frontmatter allows only name and description"],
+    [!/use when/i.test(description) || description.length > MAX_SYSTEM_DESCRIPTION, `description needs "Use when" and at most ${MAX_SYSTEM_DESCRIPTION} characters`],
+    [sections.join() !== SYSTEM_SECTIONS.join(), `sections must be exactly ${SYSTEM_SECTIONS.join(" → ")}`],
+    [!covers.length || covers.some((c) => c.includes("..") || !/^(src|supabase|cloud-functions)\/./.test(c)), "§ Covers must list folders or files of the app (- `src/…/`)"],
+  ];
+  for (const file of files) {
+    const body = readIfExists(path.join(rootDir, file)) || "";
+    const plainFile = /\/(SKILL|references\/[^/]+)\.md$/.test(file) && !fs.lstatSync(path.join(rootDir, file)).isSymbolicLink();
+    problems.push([!plainFile, `${file}: only SKILL.md and references/*.md, as real files`]);
+    problems.push([AGENT_CONTROL.test(body) || body.includes("!`"), `${file}: refers to or runs something that controls agents`]);
+    for (const [match] of body.matchAll(REPO_PATH)) {
+      const target = match.replace(/#.*$|:\d.*$/, "").replace(/[.:]+$/, "");
+      if (!/[<>{}…]/.test(target)) problems.push([!filesAt(rootDir, target).length, `${file} points to ${target}, which does not exist`]);
+    }
+  }
+  return problems.filter(([bad]) => bad).map(([, message]) => `${name}: ${message}`);
+}
+
+/**
+ * One line for the folders of one app system: which skill covers it, or whether it needs one.
+ * @param {string} rootDir
+ * @param {string[]} paths
+ */
+function describeSystem(rootDir, paths) {
+  const files = [...new Set(paths.flatMap((p) => filesAt(rootDir, p)))].filter((f) => !/\.(md|json)$|\.(test|spec)\./.test(f));
+  const skills = fs
+    .readdirSync(path.join(rootDir, SKILLS_DIR))
+    .filter((name) => name.startsWith("system-"))
+    .filter((name) => {
+      const covered = coveredPaths(readIfExists(path.join(rootDir, SKILLS_DIR, name, "SKILL.md")) || "");
+      return covered.flatMap((c) => filesAt(rootDir, c)).some((file) => files.includes(file));
+    });
+  if (skills.length) return `Covered: read and keep true ${skills.map((s) => `.agents/skills/${s}/SKILL.md`).join(", ")}`;
+  const lines = files.reduce((sum, f) => sum + (readIfExists(path.join(rootDir, f)) || "").split("\n").length - 1, 0);
+  const places = Object.keys(PLACES).filter((place) => files.some((f) => PLACES[place].test(f)));
+  const large = files.length > LARGE_FILES || lines > LARGE_LINES || places.length > 2;
+  return `${large ? "Needs a system skill" : "No system skill needed"}: ${files.length} files, ${lines} lines, in ${places.join(" + ") || "no app code"}`;
 }
 
 /**
@@ -222,6 +314,7 @@ function validateSkills(rootDir = path.resolve(__dirname, "..")) {
   const errors = checkAdmission(folders, catalog);
   const edgesBySkill = new Map();
   for (const name of folders) {
+    if (name.startsWith("system-")) errors.push(...checkSystemSkill(rootDir, name));
     if (catalog.get(name)?.status !== "built") continue;
     const dir = path.join(skillsRoot, name);
     const text = readIfExists(path.join(dir, "SKILL.md"));
@@ -238,6 +331,11 @@ function validateSkills(rootDir = path.resolve(__dirname, "..")) {
 
 /** @returns {number} exit code */
 function runCli() {
+  const [mode, ...paths] = process.argv.slice(2);
+  if (mode === "--system") {
+    console.log(describeSystem(path.resolve(__dirname, ".."), paths));
+    return 0;
+  }
   const result = validateSkills(path.resolve(__dirname, ".."));
   if (!result.ok) {
     console.error("validate-skills: FAILED");
@@ -250,4 +348,4 @@ function runCli() {
 
 if (require.main === module) process.exit(runCli());
 
-module.exports = { validateSkills, runCli, frontmatter, headings, tableRows };
+module.exports = { validateSkills, describeSystem, runCli, frontmatter, headings, tableRows };

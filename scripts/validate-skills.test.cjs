@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { validateSkills, headings, frontmatter } = require("./validate-skills.cjs");
+const { validateSkills, describeSystem, headings, frontmatter } = require("./validate-skills.cjs");
 
 const REFS = path.join(".agents", "skills", "router", "references");
 
@@ -122,5 +122,78 @@ describe("validate-skills", () => {
   test("headings skips code fences; frontmatter folds >- blocks", () => {
     assert.deepEqual(headings("## A\n```\n## Not\n```\n### B"), ["## A", "### B"]);
     assert.equal(frontmatter("---\nname: x\ndescription: >-\n  one\n  two\n---").description, "one two");
+  });
+
+  describe("system skills", () => {
+    const SKILL = ".agents/skills/system-world/SKILL.md";
+
+    /** @param {string} dir @param {number} count @param {number} [lines] */
+    function code(dir, count, lines = 3) {
+      for (let i = 0; i < count; i += 1) write(`${dir}/part${i}.ts`, "x\n".repeat(lines));
+    }
+
+    /** @param {{covers?: string, map?: string, keys?: string, more?: string}} [o] */
+    function systemSkill(o = {}) {
+      const covers = o.covers || "- `src/features/world/`";
+      const map = o.map || "Starts in `src/features/world/part0.ts:1`.";
+      const rest = ["How it works", "Never break", "Common changes", "Traps"].map((s) => `## ${s}\n\ntext\n`).join("\n");
+      const head = `---\nname: system-world\ndescription: How the world works. Use when changing the world.\n${o.keys || ""}---\n`;
+      write(SKILL, `${head}\n# system-world\n\n## Covers\n\n${covers}\n\n## Map\n\n${map}\n\n${rest}${o.more || ""}`);
+      return validateSkills(root).errors.join("\n");
+    }
+
+    beforeEach(() => {
+      catalog([]);
+      code("src/features/world", 26);
+    });
+
+    test("should need a skill when a system has more than 25 files or 2,500 lines", () => {
+      assert.match(describeSystem(root, ["src/features/world/"]), /^Needs a system skill: 26 files, 78 lines, in app$/);
+      code("src/features/story", 5, 501);
+      assert.match(describeSystem(root, ["src/features/story"]), /^Needs a system skill: 5 files, 2505 lines/);
+    });
+
+    test("should need a skill when a small system is spread over app, server and database", () => {
+      code("src/features/chat", 2);
+      code("supabase/functions/send", 1);
+      write("supabase/migrations/1_chat.sql", "create table chat ();\n");
+      const paths = ["src/features/chat", "supabase/functions/send", "supabase/migrations/*_chat.sql"];
+      assert.match(describeSystem(root, paths), /^Needs a system skill: 4 files, 10 lines, in app \+ server \+ database$/);
+    });
+
+    test("should not need a skill when a system is small and in one or two places", () => {
+      code("src/features/notes", 25);
+      write("src/features/notes/part0.test.ts", "x\n".repeat(3000));
+      assert.match(describeSystem(root, ["src/features/notes"]), /^No system skill needed: 25 files/);
+    });
+
+    test("should name the skill to read when one covers the system", () => {
+      assert.equal(systemSkill(), "");
+      assert.equal(describeSystem(root, ["src/features/world/part3.ts"]), `Covered: read and keep true ${SKILL}`);
+      assert.match(describeSystem(root, ["src/features/other"]), /^No system skill needed/);
+    });
+
+    test("should fail when a skill points to a path that does not exist", () => {
+      assert.match(systemSkill({ map: "`src/gone.ts:12` and [b](../../../src/old/b.ts)" }), /points to src\/gone\.ts,[^]*points to src\/old\/b\.ts,/);
+      assert.match(systemSkill({ covers: "- `src/features/world/`\n- `supabase/migrations/*_world.sql`" }), /points to supabase\/migrations\/\*_world\.sql,/);
+    });
+
+    test("should fail when a system skill reaches into how agents work", () => {
+      assert.match(systemSkill({ more: "\n## Steps\n" }), /sections must be exactly/);
+      assert.match(systemSkill({ keys: "allowed-tools: Bash\n" }), /only name and description/);
+      assert.match(systemSkill({ covers: "- `.agents/skills/router/`" }), /§ Covers must list/);
+      for (const map of ["See `AGENTS.md`.", "`.claude/rules/testing.md`", "[x](../router/SKILL.md)", "!`node x.js`"]) {
+        assert.match(systemSkill({ map }), /controls agents/);
+      }
+      write(".agents/skills/system-world/scripts/run.cjs", "");
+      fs.symlinkSync("../router/SKILL.md", path.join(root, ".agents/skills/system-world/references.md"));
+      assert.match(systemSkill(), /run\.cjs: only SKILL[^]*references\.md: only|references\.md: only[^]*run\.cjs: only/);
+    });
+
+    test("should fail when a control skill is renamed to a system skill", () => {
+      catalog([["meta-new", "built"]]);
+      skill("system-new", skillText("system-new"));
+      assert.match(validateSkills(root).errors.join("\n"), /meta-new: catalog says built, folder missing[^]*system-new: sections must be exactly/);
+    });
   });
 });
