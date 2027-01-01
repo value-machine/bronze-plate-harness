@@ -1,5 +1,30 @@
 [
   {
+    "title": "Learn: links on the owner board aren't clickable",
+    "description": "Owner: URLs in owner-board cards are dead text, here and in consuming repos, and it recurs. Run meta-learn-lessons, make the links clickable, and let page fixes reach boards that already exist. Thread: lap board-links.",
+    "status": "in-progress"
+  },
+  {
+    "title": "Card guard",
+    "description": "A question card is checked before the owner sees it; a broken card goes back to the agent. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md idea 1. Waits on lap board-links. Thread: lap card-guard.",
+    "status": "in-progress"
+  },
+  {
+    "title": "Approve once: one yes covers a whole job",
+    "description": "One owner approval covers a job within clear limits. Design and exact limits go to the owner before building. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md idea 2. Thread: lap approve-once.",
+    "status": "in-progress"
+  },
+  {
+    "title": "Memory: repeated corrections become preferences",
+    "description": "A correction given twice is proposed as a standing preference, kept in the repo. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md idea 3. Thread: lap owner-preferences.",
+    "status": "in-progress"
+  },
+  {
+    "title": "Bring the next less-steering ideas to the owner",
+    "description": "When Card guard, Approve once and Memory have landed, ask the owner about Project post, Tester and Undo. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md ideas 4-6.",
+    "status": "to-do"
+  },
+  {
     "title": "Harness audit leftovers: one home for debug cleanup, lesson ladder and absorbed tasks",
     "description": "Advisory rows the 2026-11-24 coherence audit left for later (DOC_DECISION_LOG.md § harness-audit-recent-laps D2): debug-leftover cleanup is stated in loop-ship step 1, loop-check step 6 and greenfield-sweep.md (keep it in greenfield-sweep.md, link from the others); meta-learn-lessons SKILL.md restates the whole lesson home ladder (keep a link to lesson-procedure.md § 3); loop-check's check summary has no field for sweep results (greenfield-sweep.md rule 4); debt-signals.md lists absorbed Foundation tasks under In scope while brief-template.md has an Absorbed: line (pick one). Protected files: owner consent.",
     "status": "to-do"
