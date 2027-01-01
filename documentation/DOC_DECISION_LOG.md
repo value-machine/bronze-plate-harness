@@ -13,7 +13,7 @@ The harness must let the owner switch agent platform without losing anything. Ow
 
 | id | topic | status | choice | source | notes |
 |----|-------|--------|--------|--------|-------|
-| D1 | Where knowledge lives | closed | In the repo, as plain files any agent can read; platform stores are a view or an input, never the only copy | owner (chat, 2027-01-01) | Home: `AGENTS.md` § Defaults. Already true for rules, skills, closed decisions, lessons and the backlog. |
+| D1 | Where knowledge lives | closed | In the repo, as plain files any agent can read (decisions, preferences, lessons, system knowledge, research and brainstorm results); platform stores are a view or an input, never the only copy | owner (chat, 2027-01-01) | Home: `AGENTS.md` § Defaults. Already true for rules, skills, closed decisions, lessons and the backlog. |
 | D2 | Known gap | closed | Open owner-board cards and their answers live only in the artifact until a lap logs them; queued as a backlog task ("Keep owner questions and answers in the repo too") | agent | Until then owner-board D1 and standing-board D2 describe how the board works. |
 
 ## less-waiting — claude/less-waiting
