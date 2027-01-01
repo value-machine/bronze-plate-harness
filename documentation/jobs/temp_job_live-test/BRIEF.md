@@ -44,7 +44,7 @@ Claim check: 3 confirmed on the live repo (production build check run on 752e5c9
 
 ## Plan
 Acceptance test: `src/features/harness-overview/services/harnessOverviewContent.test.ts` ("should put the change live before the owner's test …") plus the sweep in the last gate.
-1. Protected edits as one script, `protected-edits.yaml` (exact-match replacements, fails on any miss) — gate: clean run on a scratch copy of `main`.
+1. Protected edits as one script, the applied script (removed after use) (exact-match replacements, fails on any miss) — gate: clean run on a scratch copy of `main`.
 2. Unprotected docs, `/harness` content, screenshot, decision log — gate: Vitest for the feature, `pnpm validate:docs`.
 3. Update from `main` once the orchestrator says so, run the script, sync mirrors — gate: `pnpm validate:skills`, `test:classify` (size ratchets), `validate:docs`, lint, type-check, `test:run`, structure, arch, feature docs and size.
 4. Sweep: every remaining "Pass" / "preview" / "merge" line outside A/B text read against the success check.

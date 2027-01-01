@@ -6,17 +6,18 @@ The product-owner loop (skill-loop D10). It replaces `dev-cycle-matrix.md` and `
 STOP 1 ── loop-backlog ──► loop-refine ── "Building: X. Not: Y. Size: S." (no wait)
                                │
 AUTONOMOUS                     ▼
-   loop-plan ──► loop-build ──► loop-check ──► loop-ship ──► PR + preview
+   loop-plan ──► loop-build ──► loop-check ──► loop-ship ──► live (C) / develop (A/B)
                     ▲               │ blockers                   │
                     └───────────────┘                            ▼
 STOP 2 ──────────────────────────────────────────────── loop-verdict
-     no owner test (brief: none) → merge on green, one "Watch for:" line, no question
-     Pass   → greenfield sweep → loop-ship merges (C) / promotes (A/B) → loop-backlog
-     Change → lessons on the same PR → feedback = top task → loop-backlog → loop-refine
-     Drop   → PR closed → lessons as a backlog task → loop-backlog
+     C: merged on green without asking; the owner tests the live app, and the loop goes on meanwhile
+     no owner test (brief: none) → one "Watch for:" line, no question
+     Pass   → C: nothing left to land · A/B: greenfield sweep → loop-ship promotes → loop-backlog
+     Change → lessons → feedback = top task → loop-backlog → loop-refine → a new PR
+     Drop   → revert PR (landed) or PR closed → lessons as a backlog task → loop-backlog
 ```
 
-- **Owner stops:** Stop 1 (confirm the top task; answer refine questions), Stop 2 (Pass / Change / Drop; skipped for laps with no owner test, owner-test D1), and anything on the stop list (`agent-behavior` rule § When to ask) at any stage.
+- **Owner stops:** Stop 1 (confirm the top task; answer refine questions), Stop 2 (Pass / Change / Drop, under Model C after the merge, live-test D1; skipped for laps with no owner test, owner-test D1), and anything on the stop list (`agent-behavior` rule § When to ask) at any stage.
 - **Waiting on owner** is one state (skill-loop D45, D46): a lap at Stop 2 (no verdict in chat and no unhandled board entry for it), or parked on a stop-list question (an Open row in its `DECISIONS.md` and, where artifacts exist, an open card on the [owner board](../../loop-verdict/references/owner-board.md)). Every owner ask lives there, and sessions read its new entries at the start of each turn. Waiting laps don't block the next task; only one lap is in the build stages at a time, unless [`loop-orchestrate`](../../loop-orchestrate/SKILL.md) runs: then each thread holds one lap, and the orchestrator owns the backlog and talks to the owner (orchestrator-parallel-laps D1–D4).
 - **Sizes:** XS / S / M. Larger work is cut into laps of ≤ M (skill-loop D44).
 - **XS lane:** an XS lap keeps its branch, lap folder and PR, but has no `BRIEF.md` and no claim-check subagent: its brief is the restatement line plus a `brief` row in `DECISIONS.md`, and its plan is `DECISIONS.md` § Plan ([`loop-refine`](../../loop-refine/SKILL.md) § XS lane, xs-fast-lane D1–D2).
@@ -30,8 +31,8 @@ STOP 2 ────────────────────────�
 | The owner's message names something to do now | `loop-backlog` step 1 (top of the backlog, skill-loop D26; on a fork without hosting, its gates run first) |
 | A fork whose onboarding is still open ([`onboarding.md`](../../loop-backlog/references/onboarding.md) § Still open on a fork), including a bare "initialize", "set up" or "next" | `loop-backlog` → onboarding from the first gate that hasn't passed (onboarding-first-lap D1) |
 | A lap has an Open row in `DECISIONS.md` (parked question) | Ask that question ([`loop-refine/references/asking.md`](../../loop-refine/references/asking.md)), then resume the lap's stage |
-| A lap's PR was merged with no verdict in chat (the owner merged it) | Pass: `loop-verdict` step 3.1, then `loop-backlog` (merge-is-pass D2) |
-| A lap's PR is open, CI green, preview present, no verdict in chat and no unhandled board entry for the lap | `loop-verdict` |
+| This session's lap has landed, or the owner merged a lap's PR, and its test was never handed over (where artifacts exist: no card for it) | C: `loop-ship` step 7.3 first; then `loop-verdict` and on to `loop-backlog` |
+| A lap's PR is open with CI green | `loop-ship` step 7 (C: merge it) |
 | A lap's PR is open with CI red or pending | `loop-ship` step 6 |
 | Lap branch: every plan phase is `Done`, but there is no PR and no check summary | `loop-check` |
 | Lap branch: the plan (XS: `DECISIONS.md` § Plan) exists, with phases `Pending` | `loop-build` (first pending phase) |
@@ -39,7 +40,7 @@ STOP 2 ────────────────────────�
 | A task is `in-progress` with no lap folder | `loop-refine` |
 | Nothing in progress | `loop-backlog` |
 
-Find laps by listing `documentation/jobs/temp_job_*/BRIEF.md` and, for XS laps, `temp_job_*/DECISIONS.md` on local and remote branches (`git branch -a`, `gh pr list`). The branch name carries the slug.
+Find laps by listing `documentation/jobs/temp_job_*/BRIEF.md` and, for XS laps, `temp_job_*/DECISIONS.md` on local and remote branches (`git branch -a`, `gh pr list`). The branch name carries the slug. A folder on the default branch is a landed lap: at most it waits for its owner test (`loop-backlog` step 3), never for a build stage.
 
 ## Outside the loop
 

@@ -2,7 +2,7 @@
 name: router
 description: >-
   Single entry point of the product-owner loop. Finds where the current work stands — a request
-  to start, a parked question, a preview waiting at Stop 2, red CI, a half-built lap, a brief
+  to start, a parked question, a lap waiting at Stop 2, red CI, a half-built lap, a brief
   without a plan, or nothing in progress — and runs that loop stage in the same turn. Answers
   questions that need no repo change directly. Use when a new chat starts, on bare "/router", "next",
   "continue", "what now", "initialize the repo", "set up", "get started", after an interruption or restart, or whenever it's unclear which skill
@@ -19,7 +19,7 @@ When this skill is done, the right loop stage is running, and the owner never ha
 |---|---|
 | In | The owner's message; `git status`, `git branch -a`, open PRs and their CI (`gh pr list`); `src/config/app-tasks.json`; lap folders `documentation/jobs/temp_job_*/` (`BRIEF.md`, `DECISIONS.md` — an XS lap's brief and plan live there — plan status) |
 | Out | One line `Next: <stage> — <why>`, then that stage runs |
-| Calls | if new chat or unfamiliar repo → [`spec-load-context`](../spec-load-context/SKILL.md) · if a task is requested or nothing is in progress → [`loop-backlog`](../loop-backlog/SKILL.md) · if the owner asks to run several tasks at once, or an orchestrator run is in flight → [`loop-orchestrate`](../loop-orchestrate/SKILL.md) · if a task is in progress with no brief → [`loop-refine`](../loop-refine/SKILL.md) · if a brief has no plan → [`loop-plan`](../loop-plan/SKILL.md) · if plan phases are pending → [`loop-build`](../loop-build/SKILL.md) · if phases are done with no PR → [`loop-check`](../loop-check/SKILL.md) · if the PR's CI is red or pending → [`loop-ship`](../loop-ship/SKILL.md) · if the PR is green with a preview and no verdict → [`loop-verdict`](../loop-verdict/SKILL.md) |
+| Calls | if new chat or unfamiliar repo → [`spec-load-context`](../spec-load-context/SKILL.md) · if a task is requested or nothing is in progress → [`loop-backlog`](../loop-backlog/SKILL.md) · if the owner asks to run several tasks at once, or an orchestrator run is in flight → [`loop-orchestrate`](../loop-orchestrate/SKILL.md) · if a task is in progress with no brief → [`loop-refine`](../loop-refine/SKILL.md) · if a brief has no plan → [`loop-plan`](../loop-plan/SKILL.md) · if plan phases are pending → [`loop-build`](../loop-build/SKILL.md) · if phases are done with no PR → [`loop-check`](../loop-check/SKILL.md) · if the PR is open, whatever its CI says → [`loop-ship`](../loop-ship/SKILL.md) · if a lap has landed and its test was never handed over → [`loop-verdict`](../loop-verdict/SKILL.md), under Model C after `loop-ship`'s live check |
 | Called by | Owner, [`loop-orchestrate`](../loop-orchestrate/SKILL.md) |
 | Next | The stage it found ([`references/loop-map.md`](references/loop-map.md) § Where a lap stands) |
 | Owner stops | None of its own; a parked lap question is asked per [`loop-refine/references/asking.md`](../loop-refine/references/asking.md) |

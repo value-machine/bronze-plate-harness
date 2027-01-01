@@ -43,13 +43,15 @@ The push step never stages, commits or amends. If it finds anything uncommitted 
 
 ## Production landing (promote)
 
-**Model A/B only:** [`modes-ab.md`](modes-ab.md) § Promote triggers and § Promote to production (A/B procedure). Under Model C, "land on main / release" means the owner's Pass merges the PR (`git-workflow` rule § Mode behavior table → **"land on main / promote / release" means**) — never dispatch promote.
+**Model A/B only:** [`modes-ab.md`](modes-ab.md) § Promote triggers and § Promote to production (A/B procedure). Under Model C, "land on main / release" means merging the PR (`git-workflow` rule § Mode behavior table → **"land on main / promote / release" means**) — never dispatch promote.
 
 ## Pull request
 
 Policy (title, preview link, who reads the PR body, no task lists): `git-workflow` rule § Pull requests. This section is the procedure.
 
 **Preview link:** take it from the `cloudflare-workers-and-pages[bot]` comment on the PR ("Preview URL: …", the branch alias URL, not the per-commit one). If that comment is missing, the URL is `https://<alias>-<worker name>.<workers.dev subdomain>.workers.dev` (alias = branch name lowercased, `/` and other non-alphanumerics → `-`; this repo: `https://<alias>-bronze-plate-harness.tom-fab.workers.dev`); verify it before writing it (HTTP 200, page loads `/assets/*.js`). Until then, write `Preview: pending (Workers Builds)` and edit the PR body to the real link when it appears.
+
+**Live link** (Model C's **Stop 2 surface**): the custom domain in `wrangler.jsonc` `routes` when there is one, otherwise `https://<worker name>.<workers.dev subdomain>.workers.dev`: `name` from `wrangler.jsonc`, the subdomain from the bot comment's preview URL. On another host: its production URL.
 
 **PR body template (all modes):**
 
@@ -76,3 +78,9 @@ Policy (title, preview link, who reads the PR body, no task lists): `git-workflo
 3. **Title:** `gh api repos/OWNER/REPO/pulls/N --jq .title` matches `^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^)]+\))?!?: \S` (the default types of `amannn/action-semantic-pull-request`, which `pr-title` runs). No match: retitle the PR first.
 4. **Merge:** `gh api -X PUT repos/OWNER/REPO/pulls/N/merge -f merge_method=squash -f sha="$SHA" -f commit_title="<title> (#N)" -f commit_message="https://github.com/OWNER/REPO/pull/N"`. `409`: the head moved, start again at 1. `405`: not mergeable (a conflict: merge `main` into the branch; or a ruleset the repo has is still waiting on a check).
 5. **Branch:** local session: `git push origin --delete BRANCH` ("remote ref does not exist" means GitHub already removed it). A cloud session can't delete branches (its proxy refuses the API and `git push --delete`): leave it, it is harmless. Either way the next lap uses a new branch name; never force-push (no-github-clicks D5, D7).
+
+## Live check
+Model C, after every merge, before the owner is asked to try it (live-test D3):
+1. **Build:** the host's production build on the merge commit (`gh api repos/OWNER/REPO/pulls/N --jq .merge_commit_sha`, then its check runs as in § Merge step 2; here `Workers Builds: <worker name>`) is `success`. A successful build on a later `main` commit counts too. With no owner test, stop here.
+2. **Page:** the live link shows the change: walk the first test step, or find a text the lap added in the page's `/assets/*.js`.
+3. **Not live:** fix it on a new PR, or revert, before handing over. No hosting yet, or no way to read the version: hand over and say so under "Checks couldn't cover".

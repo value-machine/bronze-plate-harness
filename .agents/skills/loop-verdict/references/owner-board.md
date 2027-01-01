@@ -1,6 +1,6 @@
 # Owner board
 
-One standing private artifact per repo, titled `Owner board · <repo>`, that holds everything the owner owes: **decisions**, **jobs** only the owner can do, and **tests** (every PR at Stop 2), from any session, plain lap or [`loop-orchestrate`](../../loop-orchestrate/SKILL.md) run, away switch on or off (standing-board D1, owner-board D1). Chat carries status only: an ask on the board is never repeated in chat.
+One standing private artifact per repo, titled `Owner board · <repo>`, that holds everything the owner owes: **decisions**, **jobs** only the owner can do, and **tests** (every lap at Stop 2), from any session, plain lap or [`loop-orchestrate`](../../loop-orchestrate/SKILL.md) run, away switch on or off (standing-board D1, owner-board D1). Chat carries status only: an ask on the board is never repeated in chat.
 
 **Surface.** Only where the host publishes artifacts (Claude app, claude.ai/code). Elsewhere (Cursor, a terminal) decisions use the question tool, jobs and Stop 2 stay in chat in the [`loop-verdict`](../SKILL.md) format. An answer, verdict or "done" typed in chat always counts, on either surface: finish the card with `outcome: "answered in chat: <label>"`.
 
@@ -8,7 +8,7 @@ One standing private artifact per repo, titled `Owner board · <repo>`, that hol
 
 | `kind` | Tab | Used for | Owner answers with |
 |---|---|---|---|
-| absent (PR card) | Tests | Stop 2: a green PR with its preview | ✓ / ✗ and a note per step, then **Pass / Change / Drop** |
+| absent (PR card) | Tests | Stop 2: a lap to try on its **Stop 2 surface** (Model C: merged and live) | ✓ / ✗ and a note per step, then **Pass / Change / Drop** |
 | `decision` | Decisions | every owner decision: Stop 1 scoping and backlog order, true ties, each stop-list item ([`agent-behavior` rule § When to ask](../../../../.claude/rules/agent-behavior.md)), protected-file consent (yes / no), the lessons gate; a visual decision (§ Visual decisions) | one option, plus an optional note |
 | `job` | Decisions | something only the owner can do: set a key, change a setting, grant access | **Done**, or a message when stuck |
 
@@ -43,12 +43,12 @@ Card ids: `<lap>` for a PR card; `<lap>--<what>` for a decision or job (`csv-exp
   "round": 2,
   "title": "Export tasks as CSV",
   "pr": "https://github.com/<owner>/<repo>/pull/42",
-  "preview": "https://<preview-host>/",
+  "preview": "https://<app-host>/",
   "state": "ready",
   "steps": [{ "try": "Open Tasks, tap Export", "see": "a CSV downloads with every task" }],
   "uncovered": "Large backlogs (over 1,000 tasks) not tried",
   "picked": "",
-  "replies": [{ "text": "New preview with due dates.", "at": "2026-11-23T10:00:00Z" }],
+  "replies": [{ "text": "Due dates are live.", "at": "2026-11-23T10:00:00Z" }],
   "handled": ["e-1732350000000-a1b2"],
   "at": "2026-11-23T10:00:00Z"
 }
@@ -63,8 +63,9 @@ Card ids: `<lap>` for a PR card; `<lap>--<what>` for a decision or job (`csv-exp
   "replies": [], "handled": [], "at": "…" }
 ```
 
-- `state`: `ready` (waiting on the owner) · `changing` while a Change is being built · `merging` after a Pass · `done` (then `outcome`: `merged`, `dropped`, `answered: <label>`, `done`, `answered in chat: <label>` or `moot: <one line>`, and `watch` when merged without a test). The page hides done cards.
-- `round` goes up with every new preview, question or step list. An entry for an older round is stale.
+- `preview`: the link to test, under Model C the live link (`loop-ship` [`push-safety.md`](../../loop-ship/references/push-safety.md) § Pull request); the field keeps its name because existing cards use it (live-test D8).
+- `state`: `ready` (waiting on the owner, for as long as it takes; a test of a live change holds nothing up) · `changing` while a Change is being built · `merging` after a Pass that still has to be promoted (A/B) · `done` (then `outcome`: `passed`, `merged` (no owner test), `dropped`, `answered: <label>`, `done`, `answered in chat: <label>` or `moot: <one line>`, and `watch` when merged without a test). The page hides done cards.
+- `round` goes up with every new version to test, question or step list. An entry for an older round is stale.
 - `entries/<id>`: `{card, lap, round, kind, at}` plus, by `kind`: `verdict` (`verdict`: `pass` · `change` · `drop`; `text`; `results`: the step ticks), `answer` (`answer`: the option's label or a visual pick's summary; `choice` for a visual pick; `text`), `done` (`text`) or `message` (`text`).
 - `board/summary`: `{run, at, built, toTest: [titles], questions: [titles], merged: [{title, pr, watch}]}`.
 - **Doorbell.** A database write wakes no session, but a comment sent to Claude wakes every session watching the board. With each entry the page sends one comment on that card (`comments.sendToClaude`) carrying the card, kind, round, entry `id` and note (test-board D10).
@@ -76,15 +77,15 @@ Card ids: `<lap>` for a PR card; `<lap>--<what>` for a decision or job (`csv-exp
 1. **Find** the board: list the artifacts, title `Owner board · <repo>` (the GitHub repo name); the URL is not stored in the repo (owner-board D2). None: copy the page from [`owner-board-page.md`](owner-board-page.md) with the shell command there into `<scratchpad>/owner-board/index.html`, set its `<title>` to that title, and publish the file from disk with that title and icon `checklist`, with the capabilities `{db: {}, comments: {}, downloads: true}` (declared right after, when publishing can't set them). List again; if two exist, use the older. The creating session offers once to pin it to the sidebar.
    **Keep its page current**, each time you find the board: compare its `board/page` `version` with the default branch's (`git fetch -q origin main && git show origin/main:.agents/skills/loop-verdict/references/owner-board-page.md | grep -o 'owner-board-version" content="[0-9]*'`). Board lower, or no record: copy that merged page out the same way and publish it to the board's existing artifact with the same title, icon and capabilities (check that they are still declared). Equal or higher: leave it. After any publish, `set` `board/page`. Cards, answers and the board's URL stay (board-links D3); never create a second board for a new page.
 2. **Watch** it while you have an open card: watch its comments; stop when your last card is done, if the host lets you.
-3. **Write a card:** `set` `cards/<id>` in the database (with the record's current version once it exists). A new preview, question or step list raises `round`, replaces the content and sets `state: "ready"`. When the facts behind an open card change, `update` it in place (a new round if the options change). A card made moot is finished with `outcome: "moot: <why>"`. Under `loop-orchestrate`, threads send their asks to the orchestrator, which writes the cards.
+3. **Write a card:** `set` `cards/<id>` in the database (with the record's current version once it exists). A new version to test, question or step list raises `round`, replaces the content and sets `state: "ready"`. When the facts behind an open card change, `update` it in place (a new round if the options change). A card made moot is finished with `outcome: "moot: <why>"`. Under `loop-orchestrate`, threads send their asks to the orchestrator, which writes the cards.
 4. **Read answers at the start of every turn or wake-up**, doorbell or not, while you have open cards: query `entries` with `card` in your open card ids. A doorbell for someone else's card: end the turn. For each entry whose `id` isn't in its card's `handled`:
-   - **Verdict for the current round:** act as in chat (`loop-verdict` steps 3–5; under `loop-orchestrate`, its step 4). A Change, or a ✗ on any step, becomes a fix round on the same PR or a backlog task.
+   - **Verdict for the current round:** act as in chat (`loop-verdict` steps 3–5; under `loop-orchestrate`, its step 4). A Change, or a ✗ on any step, becomes a fix (its `loop-verdict` step 4; the card turns `changing` and returns under the same id as the next round with the fix's `pr`, so the fix gets no second card) or a backlog task.
    - **Verdict or answer for an older round:** don't act; reply that it was for an earlier version.
    - **Answer:** on a visual card, check `choice` first (§ Visual decisions); an invalid one gets a reply asking again. Otherwise act as on the same answer in chat, and log it in the lap's `DECISIONS.md` with the board URL.
    - **Done** on a job: verify the end state the card names; on success finish the card, otherwise reply with what you saw and keep it open.
    - **Message:** answer with a reply, relaying to the thread when only it can answer.
    Then one `update` of the card: `state`, a one-line reply, the `id`s added to `handled`. Reply to the doorbell thread in one line and resolve it.
-5. **Finish the card** on merge, drop, answer or done: `state: "done"` with `outcome`, and delete its handled `entries`.
+5. **Finish the card** on a Pass, drop, answer or done, never on the merge alone while a test is open: `state: "done"` with `outcome`, and delete its handled `entries`.
 6. **Summarize** (orchestrator run or away stretch, when nothing is left to build): `set` `board/summary`.
 
 ## Open line
@@ -99,7 +100,7 @@ A finished orchestrator run or away stretch puts `Run finished · Merged: <n> ·
 
 ## Export
 
-The Tests tab has **Export open tests (.md)** (`downloads` capability). The file starts with `Run each test; report per test passed/failed with what you saw.`, then per open PR card its title, preview link and numbered steps with what to see, so the owner can hand it to a browser agent. The results come back like any answer: the owner ticks them on the board or pastes the report in chat.
+The Tests tab has **Export open tests (.md)** (`downloads` capability). The file starts with `Run each test; report per test passed/failed with what you saw.`, then per open PR card its title, link and numbered steps with what to see, so the owner can hand it to a browser agent. The results come back like any answer: the owner ticks them on the board or pastes the report in chat.
 
 ## Visual decisions
 

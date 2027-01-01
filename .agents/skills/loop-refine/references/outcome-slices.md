@@ -27,13 +27,13 @@ A **size cut** of one outcome: the work is larger than M, or the plan grows past
 - **Re-scope** it (rewrite its own part) when that keeps the goal.
 - **Ask the owner** only when neither keeps the goal: the outcome line is a recorded decision (the cutting lap settled it), so this is a conflict with it ([`agent-behavior` rule § When to ask](../../../../.claude/rules/agent-behavior.md)). One question, per [`asking.md`](asking.md): new goal, drop the remaining slices, or keep them as they are. With the away switch on, it parks as an Open row.
 - A changed goal is rewritten in every remaining slice in the same edit, so the lines never differ.
-- **Drop:** slices that exist only on the closed PR's branch (the slices the dropped lap cut) are written with the Drop archive change ([`loop-verdict`](../../loop-verdict/SKILL.md) step 5.2), so the kept ones reach the default branch with it.
+- **Drop:** slices the dropped lap cut go with its closed or reverted PR; the kept ones are written with the Drop archive change ([`loop-verdict`](../../loop-verdict/SKILL.md) step 5.2), so they reach the default branch with it.
 
 Same rule as a dropped blocker under the orchestrator (orchestrator-parallel-laps D12).
 
 ## Done
 
-When the outcome's last open slice lands (a Pass, an owner merge, or a merge on green with no owner test, [`loop-verdict`](../../loop-verdict/SKILL.md) step 0), check the done-when line against the merged code. If it fails, add one task with the same `outcome` for the gap, right after the current top task, and say so in the verdict line.
+When the outcome's last open slice lands (C: the merge; A/B: the Pass), check the done-when line against the merged code. If it fails, add one task with the same `outcome` for the gap, right after the current top task, and say so in the verdict line.
 
 ## Under loop-orchestrate
 

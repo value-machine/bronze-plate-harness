@@ -30,7 +30,7 @@ Every owner ask has one home. **Where the host publishes artifacts** (Claude app
 
 - One decision at a time, 2–4 options, the recommended one first and labelled; implementation approaches from lightest to strongest.
 - Optional: a UX-impact research option when the user-facing consequences are unclear; if picked, research, explain, ask again.
-- **The owner decides on the board, in chat, or by merging the PR, nothing else.** An answer typed in chat always counts. Never make a decision depend on reading a PR body, a doc or a diff: the card or chat message holds what they need, as short as it can be (merge-is-pass D4, test-board D2).
+- **The owner decides on the board or in chat, nothing else.** An answer typed in chat always counts. Never make a decision depend on reading a PR body, a doc or a diff: the card or chat message holds what they need, as short as it can be (merge-is-pass D4, test-board D2).
 
 ### Turn ending
 

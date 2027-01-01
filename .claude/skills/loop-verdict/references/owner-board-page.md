@@ -10,7 +10,7 @@ The page [`owner-board.md`](owner-board.md) § Steps 1 publishes, and publishes 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Owner board</title>
 <meta name="claude:search" content="Board of everything a repo's owner still has to do: decisions to answer, jobs to finish and tests to try. The owner answers on the cards, and the agents pick the answers up.">
-<meta name="owner-board-version" content="2">
+<meta name="owner-board-version" content="3">
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--text:#1d1d1b;--muted:#6b6b66;--line:#e3e2dc;--ok:#1f7a3f;--fail:#b3261e;--accent:#2f5fd0;--chip:#efeee9;--new:#fff4d6}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161614;--card:#1f1f1c;--text:#ecebe6;--muted:#a3a29c;--line:#34332f;--ok:#5cc184;--fail:#f08a82;--accent:#8aa9ff;--chip:#2a2a26;--new:#3a3220}}
@@ -187,9 +187,9 @@ select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8
     const send = (v) => { const text = box.value.trim(); if (v !== "pass" && !text && !ticks.some((t) => t && t.result === "fail")) { banner("Say what should change: mark a step ✗ or write a note."); box.focus(); return; } queue(card, { kind: "verdict", verdict: v, text, results: ticks }, sec); };
     const k = ver(card) + "|";
     return el("div", { className: "row" }, [
-      twoTap(k + "pass", "Pass", "Tap again to merge", "primary", () => send("pass")),
+      twoTap(k + "pass", "Pass", "Tap again: it works", "primary", () => send("pass")),
       twoTap(k + "change", "Change", "Tap again to send", "", () => send("change")),
-      twoTap(k + "drop", "Drop", "Tap again to close the PR", "", () => send("drop")),
+      twoTap(k + "drop", "Drop", "Tap again to remove it", "", () => send("drop")),
     ]);
   }
 
@@ -271,7 +271,7 @@ select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8
     const handled = new Set(card.handled || []);
     const mine = entries.concat(pend.get()).filter((e, i, a) => (e.card ? e.card === cid(card) : !card.kind && e.lap === card.lap) && a.findIndex((x) => x.id === e.id) === i);
     const waiting = mine.some((e) => !handled.has(e.id) && (e.kind === "message" || e.round === card.round));
-    const label = waiting ? "Waiting for the agent" : card.kind && isOpen(card) ? (card.kind === "job" ? "Your job" : "Needs your answer") : { ready: "Ready to test", changing: "Change in progress", merging: "Merging" }[card.state] || card.state;
+    const label = waiting ? "Waiting for the agent" : card.kind && isOpen(card) ? (card.kind === "job" ? "Your job" : "Needs your answer") : { ready: "Ready to test", changing: "Change in progress", merging: "Going live" }[card.state] || card.state;
     const v = card.kind && card.visual ? visualCard(card) : null;
     const isTest = !card.kind;
     const sec = v ? v.sec : el(isTest ? "details" : "section", { className: "card" });
@@ -285,7 +285,7 @@ select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8
     } else if (card.kind === "job") { if (open) jobBody(card, sec, kids); else if (card.why) kids.push(txt("p", card.why)); }
     else if (card.kind) { if (open) decisionBody(card, sec, kids); else if (card.context) kids.push(txt("p", card.context)); }
     else {
-      kids.push(el("div", { className: "row" }, [link(card.preview, "Open preview"), link(card.pr, "PR")]));
+      kids.push(el("div", { className: "row" }, [link(card.preview, "Open the app"), link(card.pr, "PR")]));
       if (open) {
         const ticks = store.get(tickKey(card), []);
         kids.push(el("ol", {}, (card.steps || []).map((_, i) => stepItem(card, i, ticks))));
@@ -315,7 +315,7 @@ select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8
     const lines = ["Run each test; report per test passed/failed with what you saw.", ""];
     tests.forEach((c, n) => {
       lines.push("## Test " + (n + 1) + ": " + c.title, "");
-      if (https(c.preview)) lines.push("Preview: " + c.preview);
+      if (https(c.preview)) lines.push("Link: " + c.preview);
       if (https(c.pr)) lines.push("PR: " + c.pr);
       lines.push("");
       (c.steps || []).forEach((s, i) => lines.push(i + 1 + ". " + s.try + " — expected: " + s.see));
