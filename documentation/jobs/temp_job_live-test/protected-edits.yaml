@@ -82,15 +82,12 @@ script: |
        """it is harmless. Either way the next lap uses a new branch name; never force-push (no-github-clicks D5, D7).
   
   ## Live check
-  
-  Model C, after every merge: prove the live app is the merged version before the owner is asked to try it (live-test D3). A lap with no owner test needs step 1 only.
-  
-  1. **Build:** take the merge commit (`gh api repos/OWNER/REPO/pulls/N --jq .merge_commit_sha`) and read `gh api "repos/OWNER/REPO/commits/<sha>/check-runs?per_page=100" --jq '.check_runs[] | [.name,.status,.conclusion] | @tsv'` until the host's production build (here `Workers Builds: <worker name>`) is `completed` / `success`. Overtaken by a later merge: a successful build on a later `main` commit counts. A host that reports nothing to GitHub: its own deployment list.
-  2. **Backend:** with isolated staging, the lap's migrations and Edge Functions are now on production too (`database` rule § Environments and migrations, `cloud-functions` rule § Deployment model).
-  3. **Page:** open the live link (HTTP 200) and find the change itself: walk the first test step, or find a text the lap added in the page's `/assets/*.js`. Reload past the cache before deciding it isn't there.
-  4. **Not live:** a red build leaves the previous version up. Fix it on a new PR, or revert, before handing over. When the version can't be read at all, hand over and say so under "Checks couldn't cover".
-  
-  **No hosting yet** (the owner chose to build without it, `loop-backlog` step 1): skip this check and hand over the steps to run the app locally instead of a live link.""")
+
+  Model C, after every merge, before the owner is asked to try it (live-test D3):
+
+  1. **Build:** the host's production build on the merge commit (`gh api repos/OWNER/REPO/pulls/N --jq .merge_commit_sha`, then its check runs as in § Merge step 2; here `Workers Builds: <worker name>`) is `success`. A successful build on a later `main` commit counts too. With no owner test, stop here.
+  2. **Page:** the live link shows the change: walk the first test step, or find a text the lap added in the page's `/assets/*.js`.
+  3. **Not live:** fix it on a new PR, or revert, before handing over. No hosting yet, or no way to read the version: hand over and say so under "Checks couldn't cover".""")
   
   f = S + "loop-ship/references/modes-ab.md"
   e(f, "| **Stop 2 surface** (owner test before production, skill-loop D47) |", "| **Stop 2 surface** (where the owner tests) |")
@@ -125,7 +122,7 @@ script: |
   e(f, "A verdict from the board, in chat or by a merge ends, in steps 3–5, with the lap's card finished (§ Steps 5). Otherwise ask one question",
        "A verdict from the board or in chat ends, in steps 3–5, with the lap's card finished (§ Steps 5). Without artifacts: under Model C post the handoff, ask nothing and go on with [`loop-backlog`](../loop-backlog/SKILL.md), which keeps listing the lap until its verdict (its step 3, live-test D4); under A/B ask one question")
   e(f, "so a Pass needs no bookkeeping commit (merge-is-pass D1). It does start cleanup mode (greenfield-cleanup D1).",
-       "so a Pass needs no bookkeeping commit (merge-is-pass D1). Under Model C record it as a comment on the merged PR, `Verdict: pass`, so any later session on any platform can read it (live-test D4).")
+       "so a Pass needs no bookkeeping commit (merge-is-pass D1).")
   e(f, "   1. **The owner merged it** without a verdict in chat: that merge is the Pass (merge-is-pass D2). Stop watching the PR and say in one line that the merge was read as a Pass. Debugging logs kept for the owner's test become a backlog task to remove them.",
        "   1. **Model C:** it is already live, so there is nothing to land. Debugging logs kept for the owner's test become a backlog task to remove them. A merge by the owner is not a verdict: the lap still gets its live check and its test (live-test D7).")
   e(f, "   2. **Otherwise** run the post-Pass [greenfield sweep](../loop-check/references/greenfield-sweep.md) first. Commit what it finds to the lap (Model C: the same PR; A: a follow-up PR to `develop`; B: a push to `develop`) and wait for green CI; then run [`loop-ship`](../loop-ship/SKILL.md) step 8 (merge on Model C, promote on A/B).",
@@ -198,7 +195,7 @@ script: |
   e(f, "A Change verdict counts as one; it stays linked to its lap branch and PR.", "A Change verdict counts as one; it stays linked to its lap.")
   e(f, "open PRs with previews, and signals", "open PRs, and signals")
   e(f, "on the default branch is a leftover once its slug's section is in `documentation/DOC_DECISION_LOG.md` or its PR is merged: remove it with the catch-up commit (onboarding-first-lap D4, lean-pass D2).",
-       "on the default branch belongs to a landed lap. Remove it with the catch-up commit once the lap has its verdict (`Verdict: pass` on its merged PR, or a Change or Drop task) or needed none (owner test `none`) (onboarding-first-lap D4). Until then it marks a live change the owner hasn't tested: name it in `To test` (§ Output) with its live link, after the live check if none is known to have run. It never holds up other work (live-test D4).")
+       "on the default branch belongs to a landed lap. Remove it with the catch-up commit once the lap has its verdict or needed none (owner test `none`) (onboarding-first-lap D4). Until then it marks a live change the owner hasn't tested: name it in `To test` (§ Output) with its live link. It never holds up other work (live-test D4).")
   e(f, "An open PR whose preview the owner hasn't tested is **waiting on the owner**, not landed.",
        "An open PR hasn't landed. Under Model A/B a lap on `develop` is **waiting on the owner** until its Pass.")
   e(f, "**Blockers and prerequisites**: untested previews on a surface without artifacts (Stop 2 waiting, skill-loop D45; where artifacts exist they wait on the owner board, outside the order and with no Stop 1 question, lean-pass D1), seeded",
