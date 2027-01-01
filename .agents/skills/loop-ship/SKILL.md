@@ -34,6 +34,8 @@ When this skill is done, the lap is committed, pushed, open as a PR with a worki
 
    **Open question?** If the lap's `DECISIONS.md` still has an Open row, ask it now (its decision card, or chat without artifacts) and keep the change unmergeable until the owner answers: under C open the PR as a draft and mark it ready after the answer; under A don't merge to `develop`; under B don't push. An open question reaches the owner as a board card or, without artifacts, by the question tool (`agent-behavior` rule § How to ask), so a mergeable PR must hold nothing still waiting on them (merge-is-pass D4).
 
+   In the template repo, a fix to something its projects already copied is made in the source they copy, and the PR body says how existing projects get it.
+
    Take the preview URL from the Cloudflare bot comment (`documentation/DOC_CLOUDFLARE_WORKERS.md`).
 6. **Drive CI to green.** Watch per the mode table's **CI watcher** row (`git-workflow` rule § Mode behavior table). If no check starts on the PR head within minutes, dispatch CI yourself ([`references/push-safety.md`](references/push-safety.md) § Merge, step 2). A red check is this lap's to fix once you've confirmed your lap broke it (Model B: the commit list `ci:wait` prints on exit 1). Re-run once only for a pre-test failure (checkout, install, runner loss).
 7. **Hand off.** With CI green and a preview link, run [`loop-verdict`](../loop-verdict/SKILL.md).

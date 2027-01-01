@@ -1,32 +1,12 @@
 [
   {
-    "title": "Build in: brainstorm threads with a visual page",
-    "description": "Owner's pick (board, 2027-01-01): a brainstorm request starts a thread that researches, works out options and returns a visual page; the result is also saved in the repo. Thread: lap brainstorm-thread.",
-    "status": "in-progress"
-  },
-  {
     "title": "Merge on green, owner tests live",
     "description": "Owner's pick (board, 2027-01-01): under model C the agent merges on green CI without asking, and the owner tests the live app afterwards. Thread: lap live-test.",
     "status": "in-progress"
   },
   {
-    "title": "System skills: each big system explains itself",
-    "description": "Owner's pick (board, 2027-01-01): agents create and update a skill for each large or spread-out app system by themselves. Thread: lap system-skills.",
-    "status": "in-progress"
-  },
-  {
-    "title": "Card guard",
-    "description": "A question card is checked before the owner sees it; a broken card goes back to the agent. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md idea 1. Waits on lap board-links. Thread: lap card-guard.",
-    "status": "in-progress"
-  },
-  {
-    "title": "Memory: repeated corrections become preferences",
-    "description": "A correction given twice is proposed as a standing preference, kept in the repo. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md idea 3. Thread: lap owner-preferences.",
-    "status": "in-progress"
-  },
-  {
     "title": "Bring the next less-steering ideas to the owner",
-    "description": "When Card guard and Memory are settled, ask the owner about Project post, Tester and Undo. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md ideas 4-6.",
+    "description": "Card guard is dropped and Memory has landed, so this can start, ask the owner about Project post, Tester and Undo. documentation/jobs/harness/2027-01-01-LESS_STEERING_IDEAS.md ideas 4-6.",
     "status": "to-do"
   },
   {
@@ -107,6 +87,11 @@
   {
     "title": "Add the agent-control files to the Protected Files list",
     "description": "Found in lap approve-once: .claude/settings.json, AGENTS.md, CLAUDE.md and the guard scripts (deny-git-write-on-main) steer agents but are not on the Protected Files list in agent-behavior. Ask the owner whether to add them. Protected rule: owner consent.",
+    "status": "to-do"
+  },
+  {
+    "title": "Name brainstorms and system skills in the routing skills",
+    "description": "Small text gaps found in #116 and #117: router/SKILL.md Calls and loop-map.md don't name a brainstorm, so in a fresh chat only the skill descriptions route it; meta-write-skill still says every skill needs a catalog row, which system skills don't. Protected files: ask the owner once for all three.",
     "status": "to-do"
   }
 ]
