@@ -113,7 +113,7 @@ Options: `{ withRouter: false }`, `{ withQueryClient: false }`, `{ initialEntrie
 |------|----------|
 | Full E2E / browser flows | Manual or add Playwright later — not in this harness |
 | Supabase Edge Functions | Manual deploy + test — see `.claude/rules/cloud-functions.md` |
-| UI layout polish | DevTools / device — the owner's Stop 2 test on the preview (`loop-verdict`) |
+| UI layout polish | DevTools / device — the agent's check on the PR preview, then the owner's Stop 2 test (`loop-verdict`) |
 
 ---
 

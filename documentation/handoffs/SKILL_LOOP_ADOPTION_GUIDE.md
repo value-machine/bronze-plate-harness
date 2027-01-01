@@ -78,7 +78,7 @@ During the port each replacement skill carried `references/PORT_MAP.md`, a list 
 
 ## 4. Portable substance
 
-- **Two stops:** the owner confirms what is built (end of refine) and judges the preview (verdict: Pass / Change / Drop). Between them the agent works alone and asks only on a short stop list (conflict with a recorded decision, true tie, new dependency, patch on top vs structural fix, data or irreversible change, cost).
+- **Two stops:** the owner confirms what is built (end of refine) and judges the result (verdict: Pass / Change / Drop; here on the live app after the merge, in a repo with a test branch before the release). Between them the agent works alone and asks only on a short stop list (conflict with a recorded decision, true tie, new dependency, patch on top vs structural fix, data or irreversible change, cost).
 - **The agent sizes the work** (XS / S / M) and cuts larger work into laps; one lap is one branch.
 - **Decisions live with what they govern** (feature READMEs, the vision, rules), not in session notes.
 - **Edges are links:** every skill lists In, Out, Calls, Called by, Next and Owner stops, and Calls ⇄ Called by must agree.
@@ -92,7 +92,7 @@ A merge of two debugging skills into `spec-debug-runtime` moved both bodies into
 
 ## 6. Workflow (human and agent)
 
-The owner says what they want or "next"; the router finds the stage; the loop runs to the preview; the owner answers Pass, Change or Drop. Harness upkeep runs through the `meta-*` skills, called directly.
+The owner says what they want or "next"; the router finds the stage; the loop runs until the change is live; the owner answers Pass, Change or Drop. Harness upkeep runs through the `meta-*` skills, called directly.
 
 ## 7. How to adopt in another repository
 

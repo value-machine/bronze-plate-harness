@@ -51,7 +51,7 @@ See **[DOC_TESTING.md](./DOC_TESTING.md)** — runner choice, colocated file pla
 
 Read mode from `src/config/git-workflow.json`; behavior per `.claude/rules/git-workflow.md` § Mode behavior table (rows **how work lands**, **staging**, **production**):
 
-- **Model C:** per-task branch → squash PR → `main`; each PR has a preview URL; the user merging the PR ships production; release-please handles versions
+- **Model C:** per-task branch → squash PR → `main`; each PR has a preview URL for the agent's own check; the agent merges on green CI, which ships production, and the owner tests the live app; release-please handles versions
 - **Model A:** `feature/*` → `develop` via squash PR; **Promote to production** ff `main` ← `develop`
 - **Model B:** commit and push directly to `develop`; promote as in A. Workers Builds may deploy a `develop` push before CI `test` is green
 - Every mode: agents never push to `main`; no squash PR `develop` → `main`, no back-merge
