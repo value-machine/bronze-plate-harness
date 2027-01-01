@@ -21,7 +21,7 @@ When this skill is done, the change has passed every check the repo can run, and
 |---|---|
 | In | Lap branch diff against its base, plan + Review contract + Amendments, lap `DECISIONS.md`, rules |
 | Out | `impl`: fixes (via `loop-build`) and the check summary for Stop 2 (§ Output); `gate`: applied XS fixes, backlog tasks, questions and the gate summary (step 5, § Output) |
-| Calls | always → [`references/rule-audit.md`](references/rule-audit.md) (mode `impl`, or `gate` when there's no plan) · always → [`references/greenfield-sweep.md`](references/greenfield-sweep.md) · if UI components were added or changed → [`references/component-lens.md`](references/component-lens.md) · if a heavy operation is involved (`architecture` rule § Performance cost risk) → [`spec-optimize-performance`](../spec-optimize-performance/SKILL.md) · `impl` with blocking findings → [`loop-build`](../loop-build/SKILL.md) · `impl` clean → [`loop-ship`](../loop-ship/SKILL.md) · `gate` → none (ends at the gate summary) |
+| Calls | always → [`references/rule-audit.md`](references/rule-audit.md) (mode `impl`, or `gate` when there's no plan) · always → [`references/greenfield-sweep.md`](references/greenfield-sweep.md) · `impl`, always → [`references/system-skill.md`](references/system-skill.md) · if UI components were added or changed → [`references/component-lens.md`](references/component-lens.md) · if a heavy operation is involved (`architecture` rule § Performance cost risk) → [`spec-optimize-performance`](../spec-optimize-performance/SKILL.md) · `impl` with blocking findings → [`loop-build`](../loop-build/SKILL.md) · `impl` clean → [`loop-ship`](../loop-ship/SKILL.md) · `gate` → none (ends at the gate summary) |
 | Called by | [`router`](../router/SKILL.md), [`loop-build`](../loop-build/SKILL.md) |
 | Next | [`loop-ship`](../loop-ship/SKILL.md) (`impl`); none (`gate`) |
 | Owner stops | None, unless resolving a finding hits the stop list ([`agent-behavior` rule § When to ask](../../../.claude/rules/agent-behavior.md)) |
@@ -43,9 +43,10 @@ When this skill is done, the change has passed every check the repo can run, and
    - every other fixable finding becomes one backlog task in `src/config/app-tasks.json` (in a `loop-orchestrate` thread, report the rows to the orchestrator instead);
    - a finding that hits the stop list is asked as a decision, one at a time (`agent-behavior` rule § How to ask).
 
-   Gate mode then skips steps 6–7: it ends with the gate summary (§ Output), and the applied fixes stay uncommitted for the owner to keep or ship.
-6. **Hand-off:** no leftover debug code; debugging logs stay until the owner confirms they can go (`debugging` rule).
-7. **Write the check summary** and run [`loop-ship`](../loop-ship/SKILL.md).
+   Gate mode then skips steps 6–8: it ends with the gate summary (§ Output), and the applied fixes stay uncommitted for the owner to keep or ship.
+6. **System skills:** for each system the diff touches, write, update or confirm its skill ([`references/system-skill.md`](references/system-skill.md)), then run `pnpm validate:skills`.
+7. **Hand-off:** no leftover debug code; debugging logs stay until the owner confirms they can go (`debugging` rule).
+8. **Write the check summary** and run [`loop-ship`](../loop-ship/SKILL.md).
 
 ## Examples
 
@@ -67,7 +68,10 @@ The check summary (it goes to Stop 2):
 
 ```text
 Check (<mode>, <size>): <n> blockers fixed · <n> warnings fixed · drift / advisory <n> (listed) · not audited <rules | none> · verified: <checks> · not verified: <what the owner should test>
+System skill: <name> <written | updated: what changed | still holds>
 ```
+
+The second line is there only when the lap touched such a system; the handoff to the owner repeats it.
 
 In gate mode, list each applied fix and each new task in one line, then:
 

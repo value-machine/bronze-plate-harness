@@ -27,7 +27,7 @@ First autonomous stage. When this skill is done, a failing test encodes the brie
 
 ## Steps
 
-1. **Load the lap.** Read `BRIEF.md` and `DECISIONS.md` (XS: no `BRIEF.md`; the brief is the `brief` row, [`loop-refine/references/decisions-template.md`](../loop-refine/references/decisions-template.md) § XS brief row). The brief's size sets the depth: XS → short plan in `DECISIONS.md` § Plan; S → short plan in `BRIEF.md`; M → full plan + review ([`references/complexity-rubric.md`](references/complexity-rubric.md)).
+1. **Load the lap.** Read `BRIEF.md` and `DECISIONS.md` (XS: no `BRIEF.md`; the brief is the `brief` row, [`loop-refine/references/decisions-template.md`](../loop-refine/references/decisions-template.md) § XS brief row). Then run `node scripts/validate-skills.cjs --system <path…>` on the folders in the brief's edges and read each skill it names before planning. The brief's size sets the depth: XS → short plan in `DECISIONS.md` § Plan; S → short plan in `BRIEF.md`; M → full plan + review ([`references/complexity-rubric.md`](references/complexity-rubric.md)).
 2. **Investigate** what exists before designing. Start from the brief's research note; how much further to look is [`spec-research-problem`](../spec-research-problem/SKILL.md)'s call (a signal climbs, nothing else does), and the items below are what the plan needs from that looking:
    - Reuse: existing features, `src/shared/`, `src/components/common/`.
    - Feature decomposition: list the domain concepts; more than one, or over the `featureBudgets.config.cjs` budgets → split features in the plan (`app-code` rule § Feature granularity).
