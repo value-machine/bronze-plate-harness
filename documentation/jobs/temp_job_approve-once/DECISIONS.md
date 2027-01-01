@@ -19,3 +19,5 @@ Updated: 2027-01-01
 | D5  | Build this at all?                                         | open   | don't build (agent's advice) / one line in `loop-orchestrate`: work that mainly changes rules or skills runs in the orchestrator's session / full design | build         |
 
 D5: the owner asked in this thread (2027-01-01) what is lost by not doing it, and wants no complexity for a fix that is hyper-specific or may be solved by a later Claude version. Recorded cost of the problem: one incident (decision log § thread-consent). D1 and D2 lapse if the answer is "don't build".
+
+**Outcome:** D5 closed by the owner in this thread, 2027-01-01: "Drop approve-once". Nothing is built; D1 and D2 lapse; thread-consent D1 and merge-is-pass D3 stay as they are.

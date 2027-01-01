@@ -1,6 +1,6 @@
 # Brief — Approve once: one yes covers a whole job
 
-Lap: temp_job_approve-once · Harness: v0.44.0 · State: **on hold, agent advises not to build it (DECISIONS D5)**
+Lap: temp_job_approve-once · Harness: v0.44.0 · State: **dropped by the owner, 2027-01-01 (DECISIONS D5)**
 
 ## Problem
 
