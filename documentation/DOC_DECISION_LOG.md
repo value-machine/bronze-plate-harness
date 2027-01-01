@@ -7,6 +7,15 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## platform-agnostic — claude/platform-agnostic
+
+The harness must let the owner switch agent platform without losing anything. Owner's reason: platforms lock users in by keeping their data inside their own app, and memory features are the clearest example.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | Where knowledge lives | closed | In the repo, as plain files any agent can read (decisions, preferences, lessons, system knowledge, research and brainstorm results); platform stores are a view or an input, never the only copy | owner (chat, 2027-01-01) | Home: `AGENTS.md` § Defaults. Already true for rules, skills, closed decisions, lessons and the backlog. |
+| D2 | Known gap | closed | Open owner-board cards and their answers live only in the artifact until a lap logs them; queued as a backlog task ("Keep owner questions and answers in the repo too") | agent | Until then owner-board D1 and standing-board D2 describe how the board works. |
+
 ## less-waiting — claude/less-waiting
 
 Adoption of a fork's "less waiting in agent-driven development" guide (Merantau3). Already covered here: TypeScript 7 type-check, release-please versioning, one branch per task, nightly full suite, the permission allowlist. Skipped: a shared `node_modules` across worktrees, a queue for heavy commands on one PC, the Vitest module cache (experimental, small gain at this size).

@@ -68,5 +68,10 @@
     "title": "Keep a row edit that races a done-archive on /tasks",
     "description": "Dev task backlog: typing in a row while its 'done' archive request is in flight drops the edit and leaves the save indicator on 'pending' (before #105 the debounced save brought the archived task back). Both are wrong: rebase pending edits onto the archive result. Found in the tooling-overhead lap (useAppTasksBacklog split).",
     "status": "to-do"
+  },
+  {
+    "title": "Keep owner questions and answers in the repo too",
+    "description": "Platform-agnostic follow-up (DOC_DECISION_LOG.md § platform-agnostic D2): open owner-board cards, their context and the owner's answers live only in a claude.ai artifact until a lap logs them. Make plain files in the repo the source and the board a view of them, so another agent platform can pick up every open question. Keep private details out on public repos, and avoid a PR per card. Protected skill files: owner consent.",
+    "status": "to-do"
   }
 ]
