@@ -34,6 +34,7 @@ none — skills only; nothing shows in the app
 - The update as the next lap, with its pull request as a draft until the owner answers.
 - Three answers (take it, skip this one, stop following) and where a no is remembered.
 - A project too far apart: one backlog task instead of an update.
+- § Shared files: a failing check never changes what users notice without saying so, and the preferences page arrives empty.
 - README § Getting later improvements: what happens by itself after the first update, and that the update waits as a draft.
 
 ## Out of scope
@@ -58,7 +59,7 @@ none — skills only; nothing shows in the app
 S — one procedure and two callers, skills only.
 
 ## Decisions
-DECISIONS.md rows D1–D8.
+DECISIONS.md rows D1–D10.
 Claim check: 8 confirmed · 1 refuted (corrected) · 0 unverifiable
 
 ## Plan
@@ -74,6 +75,7 @@ Acceptance test (manual, throwaway copies only): fresh agents in copies of A and
 | A: the answer is "skip this one" | the prepared change to `main` is three lines in `package.json` (`skipped`, `answered`); stopped before the commit, so landing it was not tried |
 | C: no recorded commit, own changes, 75 template commits behind | starting point found exactly; 8 files collided; own changes kept; its own checks green; asked once |
 | C: the check on the updated branch | the recorded commit is the newest: silent |
+| A again, after D9 and D10 | the same three checks failed and were fixed; anonymous sign-in and its open decision untouched; the preferences page arrived empty; all checks green |
 | 16 states read by a fresh agent (no, offline, under a week, open draft, too far apart, the template itself, …) | each gave the intended answer; five unclear sentences corrected after it |
 
 Not tried: real GitHub pull requests, a run under `loop-orchestrate`, Models A and B.

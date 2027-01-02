@@ -48,6 +48,14 @@ The commands are bash.`,
    - **Skip this one:** revert the update on its branch, so that only \`template.skipped\` (the full \`NEW\`) and \`template.answered\` (today) change in \`package.json\`, and land that as \`chore: Skip template <short NEW>\` without asking again.
    - **Stop following the template:** the same, with \`template.follow\` set to \`false\` instead. "Update the harness" still works, and turns the check on again.`,
     ],
+    [
+      "- A check can fail because the harness now expects something newer in an app file. Where the project never changed that feature folder or page, take the template's version of it (`git restore --source=$NEW --staged --worktree -- <path>`); otherwise adapt the project's file.",
+      "- A check can fail because the harness now expects something newer in an app file. Adapt the project's file with the smallest change that passes. Take the template's version (`git restore --source=$NEW --staged --worktree -- <path>`) only of files the project never changed and when no user can notice the difference. A difference they can notice is named in the question, and never goes against what the project has decided or left open.",
+    ],
+    [
+      "- A document that shared files link to and the project doesn't have (`DOC_OWNER_PREFERENCES.md`) is taken the same way, once.",
+      "- A document that shared files link to and the project doesn't have is taken from the template, once. Of `DOC_OWNER_PREFERENCES.md` take only the headings and explanation, with empty lists: the preferences in it are the template owner's.",
+    ],
     ["is part of the question in step 7.", "is part of the question in step 8."],
   ],
   [INTAKE]: [

@@ -15,6 +15,8 @@ Updated: 2027-01-02
 | D6 | A stranger's copy | closed | No separate question: each update question also offers "stop following the template" | loop-refine | clear-winner: one question instead of two, and nothing changes in a project before its owner's yes. considered: a question before the first update |
 | D7 | A project too far apart | closed | More than 20 collided files, or a starting point that is only an estimate: undo, stop checking, one backlog task "Catch up with the template" | loop-refine | clear-winner: in the brainstorm's table the projects that need a catch-up had 41 or more, the others 13 or fewer. considered: try it anyway, ask the owner |
 | D8 | Can't reach the template | closed | Say nothing; the next lap checks again | loop-refine | clear-winner. considered: one line in chat |
+| D9 | A failing check on an app file | closed | The smallest change to the project's file; the template's version only where no user can notice a difference; a noticeable one is named in the question | orchestrator (2027-01-02) | Replaces "take the template's folder when the project never changed it" from slice 1, which ended anonymous sign-in in one trial. considered: a separate question per behavior change |
+| D10 | The preferences page in an existing project | closed | Only headings and explanation, with empty lists | orchestrator (2027-01-02) | A project that lacks the page would otherwise get another owner's preferences marked as confirmed. A new "Use this template" copy still gets them, as owner-preferences D5 chose. considered: take it whole, skip it |
 
 ## Log
 
