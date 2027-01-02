@@ -19,6 +19,11 @@ const edits = [
   [UPDATE, "- this repo is the template, or `template.follow` is `false`;", "- `template.follow` is `false`;"],
   [
     UPDATE,
+    "or the owner closed the one for this commit.\n",
+    "or the owner closed the one for this commit;\n- no shared file changed: after steps 1–2 without the new branch, `git diff --quiet <template.skipped, otherwise $OLD> $NEW -- <the paths of step 3>` finds nothing. Look at this one last. Nothing is recorded; the next lap compares again.\n",
+  ],
+  [
+    UPDATE,
     "\n## Shared files\n",
     `
 ## Look at the projects

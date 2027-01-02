@@ -22,6 +22,7 @@ Slice 3 of `project-post`: the template collects fixes from the projects made fr
 | D7 | Where the date and a no are kept | closed | One entry per look in the task archive, with its date and the declined finds; it travels with the next pull request | loop-refine | clear-winner: no new file or field, and it stays out of projects. considered: `template` in `package.json` (shared, so it would collide in every project's update), the decision log (agents don't act on it), the owner board (not on every platform) |
 | D8 | Privacy | closed | The repo gets a general description only; the question to the owner is the one place with a project's name; the lap that builds a find copies nothing. A security hole never goes on the task list: after a yes it is fixed first and described after | owner (task text) + loop-refine | considered: scrubbing names afterwards |
 | D9 | One file or a new one | closed | A section in `template-update.md` | loop-refine | clear-winner: it reuses steps 1–3 there. considered: a separate reference |
+| D10 | A template commit that changes no shared file | closed | No update is due: the check compares the shared paths since the recorded or skipped commit, and records nothing | orchestrator (2027-01-02) | It saves the owner an empty question; amends the check of project-post-check. considered: recording the newest commit as seen (a commit in the project for nothing) |
 
 ## project-post-check — feat/project-post-check
 
