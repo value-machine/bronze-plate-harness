@@ -46,17 +46,17 @@
   },
   {
     "title": "Trim skill descriptions with trigger tests",
-    "description": "Context-cost audit follow-up (R11): shorten the .agents/skills/*/SKILL.md descriptions that are listed in every session (about 3.5k tokens; target about -0.8k) and verify with meta-write-skill trigger tests that the right skill still triggers. Protected files: owner consent.",
+    "description": "Context-cost audit follow-up (R11): shorten the .agents/skills/*/SKILL.md descriptions that are listed in every session (about 3.5k tokens; target about -0.8k) and verify with meta-write-skill trigger tests that the right skill still triggers. Protected files: owner consent. Collected from a project on 2027-01-02 and accepted by the owner (source: owner board, card project-post-collect--first-finds). A project saved about 800 tokens per session by its own count, with 24 of 24 trigger tests right; repeat the test here, because the descriptions differ.",
     "status": "to-do"
   },
   {
     "title": "Let loop skills call Claude Code built-in review skills",
-    "description": "Context-cost audit follow-up (R12): have loop-check call the built-in /code-review and loop-build or spec-optimize-performance call /simplify instead of duplicating their checks; /loop and /batch do not overlap loop-orchestrate. Protected files: owner consent.",
+    "description": "Context-cost audit follow-up (R12): have loop-check call the built-in /code-review and loop-build or spec-optimize-performance call /simplify instead of duplicating their checks; /loop and /batch do not overlap loop-orchestrate. Protected files: owner consent. Collected from a project on 2027-01-02 and accepted by the owner (source: owner board, card project-post-collect--first-finds). A project has this wording already; rewrite it for the current skills and keep a fallback for other agents.",
     "status": "to-do"
   },
   {
     "title": "Port feedback hooks to Cursor",
-    "description": "Feedback-hooks follow-up: check the current Cursor hooks docs (afterFileEdit, stop) and port the Claude Code PostToolUse lint/format hook and Stop type-check hook where Cursor supports equivalent behavior; document gaps.",
+    "description": "Feedback-hooks follow-up: check the current Cursor hooks docs (afterFileEdit, stop) and port the Claude Code PostToolUse lint/format hook and Stop type-check hook where Cursor supports equivalent behavior; document gaps. Collected from a project on 2027-01-02 and accepted by the owner (source: owner board, card project-post-collect--first-finds). A project has working versions of these hooks plus a guard against writing to main; they need adapting to the current files, and were never tried in a live Cursor session, so do that here.",
     "status": "to-do"
   },
   {
@@ -107,6 +107,11 @@
   {
     "title": "Leave projects room for their own always-on rules",
     "description": "The template's always-on rules leave a project about 90 bytes under the size limit, so a template update forces it to shorten nearly every rule line of its own (seen in project-post-check, project C). Never raise the limit; make the template's own rules smaller. Files: .claude/rules/ without paths:. Protected files: owner consent.",
+    "status": "to-do"
+  },
+  {
+    "title": "Parallel threads use only pre-approved commands",
+    "description": "Collected from a project on 2027-01-02 and accepted by the owner (source: owner board, card project-post-collect--first-finds). Work handed to a thread names the commands that are already allowed, so the owner gets fewer permission prompts. Not measured yet: first count which commands prompted in recent threads, and drop this if it saves little. Files: .agents/skills/loop-orchestrate. Protected files: owner consent.",
     "status": "to-do"
   }
 ]
