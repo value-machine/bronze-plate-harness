@@ -45,7 +45,7 @@ Is the file under src/** or tests/** (except scripts)?
 | Unit test (default) | **Colocated** beside source | `authService.ts` → `authService.test.ts` |
 | Shared test helpers | `tests/test-utils.tsx` | `renderWithProviders` |
 | Global Vitest setup | `tests/setup.ts` | RTL cleanup |
-| Integration tests (future) | `tests/integration/` | — |
+| Integration tests | `tests/integration/` | `userChange.test.tsx` |
 | E2E tests (future) | `tests/e2e/` | — |
 
 **Do not** create a mirrored `tests/src/...` tree for unit tests. Colocation is the default.

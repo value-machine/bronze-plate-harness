@@ -143,7 +143,7 @@ onError: (_err, _vars, context) => {
 
 ## Auth Boundary
 
-On logout: `queryClient.clear()` in `authService.logout`, before `signOut()`. Prevents user A's data from being visible after user B logs in.
+When the signed-in person changes for any reason, `AuthProvider` remounts everything below it and `QueryProvider` starts with a new, empty `QueryClient`. Get the client with `useQueryClient()`; there is no app-wide instance to import. Details: `src/features/auth/README.md` § When the signed-in person changes.
 
 ## User-Specific Data (RLS + Cache)
 
@@ -151,7 +151,7 @@ Supabase uses Row Level Security (RLS). Always include `userId` in the query key
 
 - **Rule:** `userId` must be part of the query key for any RLS-protected data.
 - **Example:** `sharedQueryKeys.user.profile(userId)` – already correct.
-- **Cache clear on logout** (Auth Boundary) handles switching users; correct keys prevent cache collisions.
+- **A new cache per person** (Auth Boundary) handles switching users; correct keys prevent cache collisions.
 
 ## Stale/gc Times
 
@@ -196,13 +196,13 @@ render(<ProfileMenu />, {
 
 ### Service tests
 
-Mock `queryClient` in service tests when the service uses it (e.g. invalidation on logout).
+Services do not touch the query client; hooks do, through `useQueryClient()`.
 
 ### Not covered by automated tests
 
 Unit tests cover hooks and services. The following require **manual verification**:
 
-- Login/logout flow and cache clear on logout
+- Login/logout flow against a real Supabase project
 - Cached data when navigating back
 
 ## Lazy loading + Suspense
@@ -333,6 +333,6 @@ This repo uses **TanStack Query** for server state (`@tanstack/react-query`). Th
 ### Related implementation in this repo
 
 - Mutation pattern: § Example mutation above (not shipped; mutations get their own category name in the owning feature). Prefer `setQueryData` from the mutation result over invalidation for the same key.
-- `src/shared/utils/queryClient.ts` — shared `QueryClient` defaults (`createQueryClient`, app singleton).
+- `src/shared/utils/queryClient.ts` — shared `QueryClient` defaults (`createQueryClient`).
 - `src/shared/utils/queryKeys.ts` — shared key helpers; per-feature keys follow the factory pattern above (e.g. `features/<feature>/api/keys.ts` when a feature adds queries).
 - `src/features/auth/services/userProfileService.ts` — example of a **canonical return**: `updateUserProfile` uses `.select(...)` so the caller can patch cache without an extra round-trip.

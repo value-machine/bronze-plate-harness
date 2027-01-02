@@ -7,6 +7,17 @@ History of the decisions jobs made: what was chosen, what was rejected, and why.
 - **Who writes it:** `loop-ship` appends the lap's closed rows from its scratch `DECISIONS.md` in the ship commit ([`loop-ship`](../.agents/skills/loop-ship/SKILL.md)). Earlier job logs were deleted in #16; only the ones still cited are restored below from `a920c0d^`.
 - **`Lessons:` lines:** a lesson persisted during a job adds `Lessons: Lesson-scope: <repo|harness> — <file § section>` to that job's section ([`meta-learn-lessons`](../.agents/skills/meta-learn-lessons/references/lesson-procedure.md) § 4). `harness` marks a lesson any fork of the harness could use; adoption guides gather those lines.
 
+## clear-on-user-change — claude/clear-on-user-change
+
+A new person gets a new query cache.
+
+| id | topic | status | choice | source | notes |
+|----|-------|--------|--------|--------|-------|
+| D1 | How the previous person's data goes | closed | Everything below `AuthProvider` remounts with a new query client | loop-refine | clear-winner: it also covers open screens, unsaved input and late saves. considered: `clear()` in the auth subscription, `resetQueries()` |
+| D2 | What counts as another person | closed | A different Supabase user id after a previous one; anonymous users count by their id | loop-refine | clear-winner: a first sign-in, a token refresh and an anonymous sign-up keep everything. considered: the app's `user`, which is null for anonymous users |
+| D3 | The exported `queryClient` | closed | Removed; `useQueryClient()` reaches the client | loop-refine | clear-winner: a module-level client would outlive its person, and a project that still imports it gets a type error instead of a silent gap. considered: keeping it next to the new one |
+| D4 | A sign-up that waits for e-mail confirmation | closed | The user that `login` and `signUp` return counts as the person too | loop-check | clear-winner: this state sends no auth event, so the later sign-out would otherwise keep everything. considered: only the auth event |
+
 ## project-post-collect — feat/project-post-collect
 
 Slice 3 of `project-post`: the template collects fixes from the projects made from it.

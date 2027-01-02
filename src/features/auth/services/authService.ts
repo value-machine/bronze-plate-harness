@@ -4,7 +4,6 @@ import {
   type SupabaseAuth,
   type SupabaseUser,
 } from "@/shared/services/supabaseService";
-import { queryClient } from "@/shared/utils/queryClient";
 import { getAppUrl } from "@/shared/utils/appOrigin";
 import type { User, LoginCredentials, SignUpCredentials } from "@/features/auth/types/auth.types";
 import { mapProviderUserToAppUser } from "@/shared/utils/userUtils";
@@ -73,13 +72,7 @@ export const signUp = (credentials: SignUpCredentials): Promise<AuthUserResult> 
   );
 
 export const logout = (): Promise<AuthResult> =>
-  runAuth(
-    (auth) => {
-      queryClient.clear();
-      return auth.signOut();
-    },
-    { requireConfig: false }
-  );
+  runAuth((auth) => auth.signOut(), { requireConfig: false });
 
 /**
  * The return address ends with "/" so allow-list patterns like `https://host/**` match it

@@ -15,7 +15,7 @@ User authentication and session management via Supabase.
 | Layer      | Path          | Purpose                                                                                                               |
 | ---------- | ------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Hooks      | `hooks/`      | `useAuth`, `useAuthSession`, `useAuthRedirect`, `useAuthCallbackHandler`, `useUserProfileQuery`, `usePasswordRecovery` (reset-password link check)                       |
-| Services   | `services/`   | `authService`, `authCallbackService`, `authErrorMessages`, `authValidation`, `userProfileService`, `authHandlerUtils` |
+| Services   | `services/`   | `authService`, `authCallbackService`, `authErrorMessages`, `authValidation`, `userProfileService`, `authHandlerUtils`, `personScope` |
 | Components | `components/` | `SignInPanel`, `EmailAuthForm`                                                                                        |
 | Types      | `types/`      | `User`, `UserProfile`, `AuthContextValue`, credentials types                                                          |
 
@@ -33,6 +33,15 @@ Returns:
 - Anonymous Supabase users are treated as logged out (`user === null`).
 - Session is initialized on mount and kept in sync via `useAuthStateSubscription`.
 - Context value and auth handlers are memoized so consumers re-render only when `user`, `loading`, `error`, or handler identity changes.
+
+### When the signed-in person changes
+
+- `useAuthStateSubscription` sees every user change: sign-in, sign-out, an expired session, and changes made in another tab. When a previous person leaves, `nextPersonScope` changes the key on everything below `AuthProvider`, which remounts with a new, empty query cache. This is the only place that does it, so `logout()` clears nothing itself.
+- A sign-up that still waits for e-mail confirmation sends no auth event, so the user that `login` and `signUp` return counts as well.
+- The comparison uses the Supabase user id, also for anonymous users. A first sign-in, a token refresh, and an anonymous user who signs up (same id) keep the cache and unsaved input.
+- `QueryProvider` must stay inside `AuthProvider`, and the query client is reached with `useQueryClient()`, never from a module-level variable. An answer that arrives late for the previous person then lands in the old client, which no screen reads.
+- Personal data kept outside React and the query cache (browser storage, module variables) is not covered: key it by user id or clear it there.
+- The `onAuthStateChange` callback must not await other Supabase calls: Supabase warns that this can deadlock.
 
 ### User feedback policy
 
@@ -66,7 +75,7 @@ Returns:
 
 ## Testing
 
-Colocated `*.test.ts(x)` under this feature; shared wrappers in `tests/test-utils.tsx`. See `documentation/DOC_TESTING.md`.
+Colocated `*.test.ts(x)` under this feature; the user-change behavior is tested on the whole app in `tests/integration/userChange.test.tsx`; shared wrappers in `tests/test-utils.tsx`. See `documentation/DOC_TESTING.md`.
 
 ## Related
 
