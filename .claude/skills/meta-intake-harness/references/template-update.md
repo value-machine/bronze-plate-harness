@@ -8,12 +8,13 @@ The template is `template.repository` in `package.json`, or `https://github.com/
 
 ## Check after each lap
 
-[`loop-ship`](../../loop-ship/SKILL.md) step 8 runs this, so the owner never has to mention updates. Read the template's newest commit: `git ls-remote <template repository> refs/heads/main`. An update is due when `template` in the `package.json` that just landed names that commit neither as `commit` nor as `skipped`. Say nothing and go on when:
+[`loop-ship`](../../loop-ship/SKILL.md) step 8 runs this, so the owner never has to mention updates. In the template itself (`origin` is the repository in `template.repository`), follow § Look at the projects instead. Read the template's newest commit: `git ls-remote <template repository> refs/heads/main`. An update is due when `template` in the `package.json` that just landed names that commit neither as `commit` nor as `skipped`. Say nothing and go on when:
 
-- this repo is the template, or `template.follow` is `false`;
+- `template.follow` is `false`;
 - the template can't be reached;
 - the owner's last answer (`template.answered`; without one, the date of the project's first commit, after `git fetch --unshallow origin` in a shallow clone) is less than 7 days old;
-- the pull request of an earlier update is still open (it waits as it is; a newer template comes after its answer), or the owner closed the one for this commit.
+- the pull request of an earlier update is still open (it waits as it is; a newer template comes after its answer), or the owner closed the one for this commit;
+- no shared file changed: after steps 1–2 without the new branch, `git diff --quiet <template.skipped, otherwise $OLD> $NEW -- <the paths of step 3>` finds nothing. Look at this one last. Nothing is recorded; the next lap compares again.
 
 A due update is the next lap, with the steps below as its brief and plan. The owner first gets the test of the lap that landed; the update's question comes later and on its own.
 
@@ -70,6 +71,18 @@ The commands are bash. If your shell forgets variables between calls, write the 
    - **Take it over:** bring the branch up to date with the default branch (conflicts: § Collisions) and `answered` to today, and merge on green. This yes covers this update only.
    - **Skip this one:** revert the update on its branch, so that only `template.skipped` (the full `NEW`) and `template.answered` (today) change in `package.json`, and land that as `chore: Skip template <short NEW>` without asking again.
    - **Stop following the template:** the same, with `template.follow` set to `false` instead. "Update the harness" still works, and turns the check on again.
+
+## Look at the projects
+
+Only in the template itself: a fix one project made in the shared files can help the others. The last look is the newest `Collect fixes from projects` entry in `src/config/app-tasks-archive.json`. Say nothing and go on when it is less than 7 days old, when the question of an earlier look is still open, or when no project this session can read has commits since then. Otherwise the look is the next lap, with these steps as its brief and plan. When the owner asks for a look, or the last entry says finds were left, read everything again, not only what changed since.
+
+1. **Find the projects** among the repositories this session can read (the host's repository list, or `gh repo list`): they have a `.agents/skills/router/` and, after an earlier look, commits on the default branch since that day. Change nothing in them: work in a clone outside this repo.
+2. **Read what each changed itself:** in the clone, fetch the template and find `OLD` (§ Steps 1–2, no branch needed), then `git diff $OLD HEAD -- <the paths of step 3>`; after an earlier look, only for the files its commits touched since.
+3. **Keep** the fixes and rules any project could use. Drop what only that app needs, what the template already does in another form, and what is already a task or was declined in any entry. One exception: an open task that a project has solved is a find.
+4. **Ask the owner once** (`.claude/rules/agent-behavior.md` § How to ask) about the five strongest at most, one plain sentence each, with the project it comes from: take all, only the ones they name, or none. This question is the only place that names a project.
+5. **Write down the answer:** a task for each accepted find, or a line in the open task it solves; and the archive entry with the date of the look, the declined finds, and whether finds were left. It travels with the next pull request; after an answer, open one if none is under way. Nothing found: only the entry, without a question. Until it has landed, this session remembers that it has looked.
+
+**Nothing private in this repo.** Tasks, commits and pull requests describe a find in general words, the ones the owner saw in the question: no project's name, customer, code, texts or data. The lap that builds it may read the project again, and copies nothing from it. A security hole never becomes a task or an entry: after the owner's yes it is the next lap, and is described only once the fix is live.
 
 ## Shared files
 
