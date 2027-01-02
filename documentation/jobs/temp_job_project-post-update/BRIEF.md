@@ -63,7 +63,7 @@ Claim check: 6 confirmed · 2 refuted (corrected) · 0 unverifiable
 
 ## Plan
 Acceptance test (manual, scratch copies only): a fresh agent gets the README sentence and a copy of project C; A, E and a simulated fork are merged with the same commands.
-1. Protected edits as one script, `scripts/temp_project-post-protected-edits.mjs` (exact-match replacements, deleted after use) — gate: clean run on a scratch copy; validate:skills, validate:docs, validate:structure, mirror check, harness_scan.
+1. Protected edits as one script, one script (run and removed) (exact-match replacements, deleted after use) — gate: clean run on a scratch copy; validate:skills, validate:docs, validate:structure, mirror check, harness_scan.
 2. README, `AGENTS.md` pointer, `package.json` `template` — gate: format, docs, size ratchet.
 3. Run the acceptance test and correct the procedure from what it finds — gate: each project's own checks.
 
