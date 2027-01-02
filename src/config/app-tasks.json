@@ -113,5 +113,10 @@
     "title": "Parallel threads use only pre-approved commands",
     "description": "Collected from a project on 2027-01-02 and accepted by the owner (source: owner board, card project-post-collect--first-finds). Work handed to a thread names the commands that are already allowed, so the owner gets fewer permission prompts. Not measured yet: first count which commands prompted in recent threads, and drop this if it saves little. Files: .agents/skills/loop-orchestrate. Protected files: owner consent.",
     "status": "to-do"
+  },
+  {
+    "title": "After signing in, return to the page you came from",
+    "description": "Signing in through /login?redirect=/harness ends on / instead of /harness, because LoginPage also navigates to \"/\" itself. In the same change: clear the saved redirect path and a leftover sign-in error message when the signed-in person changes. Found while building clear-on-user-change (#127). Done when: after signing in, the page that asked for it opens.",
+    "status": "to-do"
   }
 ]
