@@ -4,14 +4,30 @@ import type { AuthContextValue, User } from "@/features/auth/types/auth.types";
 import { initializeSession } from "./useAuthSession";
 import { useAuthStateSubscription } from "./useAuthStateSubscription";
 import { useAuthHandlers } from "./useAuthHandlers";
+import { initialPersonScope, nextPersonScope } from "@/features/auth/services/personScope";
 
-export const useAuth = (): AuthContextValue => {
+interface UseAuthResult extends AuthContextValue {
+  /** Changes when the signed-in person is replaced; see `nextPersonScope`. */
+  personKey: number;
+}
+
+export const useAuth = (): UseAuthResult => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [personScope, setPersonScope] = useState(initialPersonScope);
 
-  const handleUserChange = useCallback((newUser: User | null) => {
+  const handleUserChange = useCallback((newUser: User | null, personId: string | null) => {
     setUser(newUser);
+    setPersonScope((scope) => nextPersonScope(scope, personId));
+  }, []);
+
+  /** A sign-up awaiting confirmation sends no auth event, so the returned user counts too. */
+  const handleReturnedUser = useCallback((newUser: User | null) => {
+    setUser(newUser);
+    if (newUser) {
+      setPersonScope((scope) => nextPersonScope(scope, newUser.id));
+    }
   }, []);
 
   const handleLoadingChange = useCallback((newLoading: boolean) => {
@@ -43,7 +59,7 @@ export const useAuth = (): AuthContextValue => {
   });
 
   const handlers = useAuthHandlers({
-    setUser,
+    setUser: handleReturnedUser,
     setLoading,
     setError,
   });
@@ -57,9 +73,10 @@ export const useAuth = (): AuthContextValue => {
       user,
       loading,
       error,
+      personKey: personScope.key,
       ...handlers,
       setAuthError,
     }),
-    [user, loading, error, handlers, setAuthError]
+    [user, loading, error, personScope.key, handlers, setAuthError]
   );
 };

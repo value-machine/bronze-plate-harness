@@ -61,13 +61,13 @@ function AppContent() {
 function App() {
   return (
     <ColorModeProvider>
-      <QueryProvider>
-        <AuthProvider>
+      <AuthProvider>
+        <QueryProvider>
           <BrowserRouter>
             <AppContent />
           </BrowserRouter>
-        </AuthProvider>
-      </QueryProvider>
+        </QueryProvider>
+      </AuthProvider>
     </ColorModeProvider>
   );
 }

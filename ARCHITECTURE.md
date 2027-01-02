@@ -40,12 +40,12 @@ src/
 
 Server state (user profiles, config, API data) is managed by **TanStack Query**. It provides caching, deduplication, and stale-while-revalidate. The app wraps content in `QueryProvider` (see `App.tsx`).
 
-**Provider hierarchy:** `QueryProvider` → `AuthProvider` → `BrowserRouter` → routes
+**Provider hierarchy:** `AuthProvider` → `QueryProvider` → `BrowserRouter` → routes
 
 **Key conventions:**
 
 - **Query keys:** Shared keys in `src/shared/utils/queryKeys.ts`; add per-feature `api/keys.ts` when a feature grows beyond shared keys
-- **Auth boundary:** On logout, `queryClient.clear()` in `authService.logout` (before `signOut()`)
+- **Auth boundary:** When the signed-in person changes, `AuthProvider` remounts everything below it with a new query cache (`src/features/auth/README.md` § When the signed-in person changes)
 - **Features:** `useUserProfileQuery` (auth); mutations follow the canonical-merge pattern (`setQueryData` on success) in `DOC_TANSTACK_QUERY.md`. `/tasks` dev backlog intentionally uses local state + fetch (not TanStack).
 
 See `documentation/DOC_TANSTACK_QUERY.md` for full reference.
