@@ -19,7 +19,7 @@ When this skill is done, the lap is committed, pushed, open as a PR with a worki
 |---|---|
 | In | Lap branch working tree, check summary, `src/config/git-workflow.json` mode, `git-workflow` rule § Mode behavior table |
 | Out | Commits, pushed branch, PR (title + body with the check summary), preview link, green CI; the merge and its live check (C); promote on Pass (A/B) |
-| Calls | always → [`references/commit-standards.md`](references/commit-standards.md), then [`references/push-safety.md`](references/push-safety.md) · if the mode is `model-a` or `model-b` → [`references/modes-ab.md`](references/modes-ab.md) · if the tree shows another thread's work → [`references/concurrency.md`](references/concurrency.md) · if CI fails → [`spec-debug-runtime`](../spec-debug-runtime/SKILL.md) · when CI is green → [`loop-verdict`](../loop-verdict/SKILL.md) |
+| Calls | always → [`references/commit-standards.md`](references/commit-standards.md), then [`references/push-safety.md`](references/push-safety.md) · if the mode is `model-a` or `model-b` → [`references/modes-ab.md`](references/modes-ab.md) · if the tree shows another thread's work → [`references/concurrency.md`](references/concurrency.md) · if CI fails → [`spec-debug-runtime`](../spec-debug-runtime/SKILL.md) · when CI is green → [`loop-verdict`](../loop-verdict/SKILL.md) · once the lap has landed → [`meta-intake-harness`](../meta-intake-harness/SKILL.md) (template check) |
 | Called by | [`router`](../router/SKILL.md), [`loop-check`](../loop-check/SKILL.md), [`loop-verdict`](../loop-verdict/SKILL.md), [`loop-orchestrate`](../loop-orchestrate/SKILL.md) |
 | Next | [`loop-verdict`](../loop-verdict/SKILL.md) |
 | Owner stops | None, except concurrency smoke ([`references/concurrency.md`](references/concurrency.md)), protected-file fixes for a failing hook, and an unplanned MAJOR bump |
@@ -43,6 +43,8 @@ When this skill is done, the lap is committed, pushed, open as a PR with a worki
    2. **Merge** on green CI per [`references/push-safety.md`](references/push-safety.md) § Merge, which also deletes the merged branch. What may still hold it: `git-workflow` rule § Guarding `main`. Nothing else is committed before the merge (the task was archived in step 3) and nothing to the merged branch afterwards. The next lap starts from `origin/main` and pushes with a plain push. If the merged branch could not be deleted, never force-push: use a new branch name (no-github-clicks D5).
    3. **Check that it is live** per [`references/push-safety.md`](references/push-safety.md) § Live check, also when the owner merged the PR. Until that passes, the owner isn't asked to test.
 8. **Hand off** to [`loop-verdict`](../loop-verdict/SKILL.md) with the link of the mode table's **Stop 2 surface**. **Model A/B:** called back on a Pass, promote per [`references/modes-ab.md`](references/modes-ab.md) § Production landing.
+
+   **Template check,** after the handoff: [`template-update.md`](../meta-intake-harness/references/template-update.md) § Check after each lap. A due update is the next lap, ahead of `loop-backlog`.
 
 
 ## Examples

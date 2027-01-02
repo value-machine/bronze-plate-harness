@@ -24,7 +24,7 @@ description: >-
 | In | `.agents/harness-inbox/` (with origin notes), or the template repo named in `package.json` § `template`; the harness corpus, the catalog |
 | Out | `documentation/jobs/harness/<date>-UPDATE_REPORT.md`; confirmed edits; a cleared inbox · template update: one pull request and the new `template.commit` in `package.json` |
 | Calls | template update → [`references/template-update.md`](references/template-update.md) · inbox → [`references/intake.md`](references/intake.md) · classify → [`references/disposition-rubric.md`](references/disposition-rubric.md) · if an item becomes a new or changed skill → [`meta-write-skill`](../meta-write-skill/SKILL.md) · after apply → [`meta-audit-harness`](../meta-audit-harness/SKILL.md) |
-| Called by | owner |
+| Called by | owner · [`loop-ship`](../loop-ship/SKILL.md) (template check after a lap) |
 | Next | [`meta-audit-harness`](../meta-audit-harness/SKILL.md) |
 | Owner stops | The whole report in one pass (harness-skills D15); per item only for a new file, a rejection or a protected-path write; a secret found in the inbox; one yes per template update |
 

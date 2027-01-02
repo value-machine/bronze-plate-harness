@@ -1,14 +1,8 @@
 [
   {
-    "title": "Project post 2/3: each new piece of work checks for a template update",
-    "description": "Outcome: template fixes reach projects and project fixes reach the template without the owner carrying them · Done when: a fix merged in the template reaches a project the next time work starts there, without the owner mentioning it, and the project's own changes are still there. At the start of a lap the agent compares the recorded commit with the template and makes the update first, as its own pull request with one yes (Down 2). Source: documentation/brainstorms/2027-01-01-project-post.md, picked by the owner on 2027-01-01. The recorded commit exists only after a first update, so the check falls back on the first-commit lookup (step 2 of template-update.md).",
-    "status": "in-progress",
-    "outcome": "project-post"
-  },
-  {
     "title": "Project post 3/3: the template collects fixes from projects",
     "description": "Outcome: template fixes reach projects and project fixes reach the template without the owner carrying them · Done when: a fix merged in the template reaches a project the next time work starts there, without the owner mentioning it, and the project's own changes are still there. When template work starts, the agent reads what the owner's projects changed in shared files and proposes what others could use. Private details stay out of this public repo (Up 1). Source: documentation/brainstorms/2027-01-01-project-post.md, picked by the owner on 2027-01-01.",
-    "status": "to-do",
+    "status": "in-progress",
     "outcome": "project-post"
   },
   {
@@ -109,6 +103,16 @@
   {
     "title": "Take names of private projects out of the public files",
     "description": "Two private projects of the owner are named in this public repo (decision log, a 2026-10 harness report, some skills, a handoff guide, a test). Replace each name with a neutral description where it isn't needed. The skills are protected: ask the owner. Git history keeps the old text.",
+    "status": "to-do"
+  },
+  {
+    "title": "New projects start with another owner's preferences",
+    "description": "A copy made with Use this template gets documentation/DOC_OWNER_PREFERENCES.md with the template owner's lines marked as confirmed by the owner. Template updates leave those lists empty (project-post-check D10). That a new project starts with the lines is a recorded decision (DOC_DECISION_LOG.md, owner-preferences D5), so ask the owner first: keep it, or let onboarding empty the lists or ask the new owner about them. Protected file if onboarding.md changes: owner consent.",
+    "status": "to-do"
+  },
+  {
+    "title": "Leave projects room for their own always-on rules",
+    "description": "The template's always-on rules leave a project about 90 bytes under the size limit, so a template update forces it to shorten nearly every rule line of its own (seen in project-post-check, project C). Never raise the limit; make the template's own rules smaller. Files: .claude/rules/ without paths:. Protected files: owner consent.",
     "status": "to-do"
   }
 ]

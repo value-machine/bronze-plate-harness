@@ -206,7 +206,9 @@ This template keeps improving after you copied it. To take the improvements over
 
 > Update the harness: fetch `main` of https://github.com/value-machine/bronze-plate-harness and follow `.agents/skills/meta-intake-harness/references/template-update.md` from that commit.
 
-It works for any copy, also one made before this instruction existed, and with any agent that can use git. Your agent merges the shared files (rules, skills, scripts, checks), keeps your own changes, and leaves your app, README, license, vision and task list alone. It prepares the update on a separate branch, tells you what changes and asks you once. Nothing is committed or sent before your yes; then the update arrives as one pull request. `template.commit` in `package.json` then records what you have; before the first update, the first commit of your repo tells it.
+It works for any copy, also one made before this instruction existed, and with any agent that can use git. Your agent merges the shared files (rules, skills, scripts, checks), keeps your own changes, and leaves your app, README, license, vision and task list alone. It prepares the update as one draft pull request, tells you what changes and asks you once. Nothing is merged before your yes. `template.commit` in `package.json` then records what you have; before the first update, the first commit of your repo tells it.
+
+You only have to say it once. After that first update your agent looks for a newer template each time a piece of work has landed, and asks you at most once a week. Each time you can take the update over, skip it, or stop following the template.
 
 ## Installation
 
