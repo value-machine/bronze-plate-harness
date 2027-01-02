@@ -210,6 +210,8 @@ It works for any copy, also one made before this instruction existed, and with a
 
 You only have to say it once. After that first update your agent looks for a newer template each time a piece of work has landed, and asks you at most once a week. Each time you can take the update over, skip it, or stop following the template.
 
+Do you keep your own template for several projects? In its `package.json`, let `template` hold only `repository`, with that template's address. After a piece of work there, your agent then looks at most once a week at what your projects changed in the shared files, and asks which fixes the others should get. It no longer looks for updates from this template by itself.
+
 ## Installation
 
 For detailed installation instructions, see the [Quick Start Guide](#quick-start-guide) above.

@@ -6,14 +6,14 @@ description: >-
   shared files that keeps the project's own changes), and files dropped in
   .agents/harness-inbox/ — skills, rules, docs, adoption notes (secret scan, analysis per item,
   one report with origin and license). Use when the owner says "update the harness", "take over
-  the template update", "ingest this skill", drops files in the inbox, or applies an adoption
-  guide from another repo. Not for in-repo drift (use meta-audit-harness) or authoring one skill
-  from scratch (use meta-write-skill).
+  the template update", "collect fixes from the projects", "ingest this skill", drops files in
+  the inbox, or applies an adoption guide from another repo. Not for in-repo drift (use
+  meta-audit-harness) or authoring one skill from scratch (use meta-write-skill).
 ---
 
 # meta-intake-harness
 
-**Template update:** follow [`references/template-update.md`](references/template-update.md) instead of the steps below. When it is done, the shared files match the newest template except for the project's own changes, and the project records the template commit it now has.
+**Template update:** follow [`references/template-update.md`](references/template-update.md) instead of the steps below. When it is done, the shared files match the newest template except for the project's own changes, and the project records the template commit it now has. In the template itself the same file collects fixes from the projects (§ Look at the projects).
 
 **Inbox:** when this skill is done, every inbox item has a disposition with its origin, the confirmed items are housed in their one right home, the inbox is cleared, and the harness audit has run on the result.
 
@@ -26,7 +26,7 @@ description: >-
 | Calls | template update → [`references/template-update.md`](references/template-update.md) · inbox → [`references/intake.md`](references/intake.md) · classify → [`references/disposition-rubric.md`](references/disposition-rubric.md) · if an item becomes a new or changed skill → [`meta-write-skill`](../meta-write-skill/SKILL.md) · after apply → [`meta-audit-harness`](../meta-audit-harness/SKILL.md) |
 | Called by | owner · [`loop-ship`](../loop-ship/SKILL.md) (template check after a lap) |
 | Next | [`meta-audit-harness`](../meta-audit-harness/SKILL.md) |
-| Owner stops | The whole report in one pass (harness-skills D15); per item only for a new file, a rejection or a protected-path write; a secret found in the inbox; one yes per template update |
+| Owner stops | The whole report in one pass (harness-skills D15); per item only for a new file, a rejection or a protected-path write; a secret found in the inbox; one yes per template update; one answer per look at the projects |
 
 ## Steps
 
