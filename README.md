@@ -132,13 +132,6 @@ git push -u origin develop
 
 Model A then works on `feature/<name>` branches off `develop`; Model B stays on `develop`.
 
-Optional (to pull future plate-harness updates):
-
-```bash
-git remote add upstream https://github.com/TMI-apps/plate-harness.git
-git fetch upstream
-```
-
 ### Step 4: Start the development server
 
 ```bash
@@ -206,6 +199,14 @@ Chrome DevTools device mode is enough for width breakpoints; it is **not** enoug
 ### You're ready
 
 Start building per your git-workflow mode (`src/config/git-workflow.json`) — `.claude/rules/git-workflow.md` § Mode behavior table → **daily branch** and **production**.
+
+### Getting later improvements from the template
+
+This template keeps improving after you copied it. To take the improvements over, tell your coding agent:
+
+> Update the harness: fetch `main` of https://github.com/value-machine/bronze-plate-harness and follow `.agents/skills/meta-intake-harness/references/template-update.md` from that commit.
+
+It works for any copy, also one made before this instruction existed, and with any agent that can use git. Your agent merges the shared files (rules, skills, scripts, checks), keeps your own changes, and leaves your app, README, license, vision and task list alone. It prepares the update on a separate branch, tells you what changes and asks you once. Nothing is committed or sent before your yes; then the update arrives as one pull request. `template.commit` in `package.json` then records what you have; before the first update, the first commit of your repo tells it.
 
 ## Installation
 

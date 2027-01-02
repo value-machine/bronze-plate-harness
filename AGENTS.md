@@ -17,7 +17,7 @@ Project agent workflows live under **`.agents/skills/<name>/SKILL.md`**. **Regis
 
 Layer model: `documentation/DOC_AGENT_WORKFLOW_LAYERS.md`.
 
-**Harness maintenance:** Coherence audit and context-cost pruning → `.agents/skills/meta-audit-harness/SKILL.md`. External intake → drop in `.agents/harness-inbox/` then `.agents/skills/meta-intake-harness/SKILL.md`.
+**Harness maintenance:** Coherence audit and context-cost pruning → `.agents/skills/meta-audit-harness/SKILL.md`. Template update or external intake → `.agents/skills/meta-intake-harness/SKILL.md`.
 
 ## Rules
 
