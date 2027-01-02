@@ -6,6 +6,19 @@ The template is `template.repository` in `package.json`, or `https://github.com/
 
 **Follow the template's copy of this file, not the project's** (after step 1: `git show $NEW:.agents/skills/meta-intake-harness/references/template-update.md`). It is newer, and a project that has no copy yet takes the same route.
 
+## Check after each lap
+
+[`loop-ship`](../../loop-ship/SKILL.md) step 8 runs this, so the owner never has to mention updates. Read the template's newest commit: `git ls-remote <template repository> refs/heads/main`. An update is due when `template` in the `package.json` that just landed names that commit neither as `commit` nor as `skipped`. Say nothing and go on when:
+
+- this repo is the template, or `template.follow` is `false`;
+- the template can't be reached;
+- the owner's last answer (`template.answered`; without one, the date of the project's first commit, after `git fetch --unshallow origin` in a shallow clone) is less than 7 days old;
+- the pull request of an earlier update is still open (it waits as it is; a newer template comes after its answer), or the owner closed the one for this commit.
+
+A due update is the next lap, with the steps below as its brief and plan. The owner first gets the test of the lap that landed; the update's question comes later and on its own.
+
+**Too far apart:** when a due update ends step 2 with an estimate, or step 4 starts with more than 20 collided files and `OLD` is right, undo it. On the same branch, set `template.follow` to `false` and add the backlog task `Catch up with the template`, land that, and tell the owner in one line. The catch-up follows the steps below when the owner picks it.
+
 ## Steps
 
 The commands are bash. If your shell forgets variables between calls, write the two hashes out.
@@ -50,17 +63,20 @@ The commands are bash. If your shell forgets variables between calls, write the 
    ```
 
 4. **Combine the collisions** (`git diff --name-only --diff-filter=U`) per § Collisions.
-5. **Finish the files.** In `package.json`, put back the project's name, version and license, and set `template` to the repository and the full `NEW` commit. Run `pnpm install`, which rebuilds the lockfile from the merged `package.json`, then `node scripts/sync-agent-config.mjs` for the generated `.claude/skills` and `.cursor/rules`. Stage everything.
-6. **Check** that the project's own lines survived: read `git diff $OLD HEAD -- <file>` for each shared file the project had changed, and find each change back in the result, without template text that now says the opposite. Then run every check in the merged `ci.yml`, plus `pnpm validate:docs` and the full `pnpm test:run`. A failure is fixed in this update, never by loosening a check. Over the size limit for always-on rules: shorten or path-scope the project's own lines; if that would lose meaning, raising the project's limit is part of the question in step 7. After the last fix, sync the mirrors and stage again.
-7. **Ask the owner once,** before committing (`.claude/rules/agent-behavior.md` § How to ask), in plain words: what they will notice, which of their own changes were combined and how, any new dependency, and then the protected files that change, a few words per group. A no means the branch is dropped. A yes covers this update only.
-8. **Ship** as one pull request, on its own, through [`loop-ship`](../../loop-ship/SKILL.md) (a project that lacks it: its own way). Title `chore: Update the harness to template <short NEW>`. The body lists the combined files, the files the project had removed, and what the template changed outside § Shared files (`git diff --stat $OLD $NEW`), which was not taken. Undoing the update is reverting that pull request.
+5. **Finish the files.** In `package.json`, put back the project's name, version and license, and set `template` to the repository, `commit` (the full `NEW`) and `answered` (today's date); `skipped` and `follow` go. Run `pnpm install`, which rebuilds the lockfile from the merged `package.json`, then `node scripts/sync-agent-config.mjs` for the generated `.claude/skills` and `.cursor/rules`. Stage everything.
+6. **Check** that the project's own lines survived: read `git diff $OLD HEAD -- <file>` for each shared file the project had changed, and find each change back in the result, without template text that now says the opposite. Then run every check in the merged `ci.yml`, plus `pnpm validate:docs` and the full `pnpm test:run`. A failure is fixed in this update, never by loosening a check. Over the size limit for always-on rules: shorten or path-scope the project's own lines; if that would lose meaning, raising the project's limit is part of the question in step 8. After the last fix, sync the mirrors and stage again.
+7. **Ship it as a draft:** one pull request, on its own, through [`loop-ship`](../../loop-ship/SKILL.md), which keeps a change with an open consent unmergeable (its step 5; a project that lacks it: its own way). Other work goes on while it waits. Title `chore: Update the harness to template <short NEW>`. The body lists the combined files, the files the project had removed, and what the template changed outside § Shared files (`git diff --stat $OLD $NEW`), which was not taken. Undoing the update is reverting that pull request.
+8. **Ask the owner once** (`.claude/rules/agent-behavior.md` § How to ask), in plain words: what they will notice, which of their own changes were combined and how, any new dependency, and then the protected files that change, a few words per group. Nothing is merged before the answer:
+   - **Take it over:** bring the branch up to date with the default branch (conflicts: § Collisions) and `answered` to today, and merge on green. This yes covers this update only.
+   - **Skip this one:** revert the update on its branch, so that only `template.skipped` (the full `NEW`) and `template.answered` (today) change in `package.json`, and land that as `chore: Skip template <short NEW>` without asking again.
+   - **Stop following the template:** the same, with `template.follow` set to `false` instead. "Update the harness" still works, and turns the check on again.
 
 ## Shared files
 
 The paths in step 3 are merged. Everything else stays as the project has it: app code, README, license, changelog, vision, preferences, decisions, tasks, lap folders, Supabase and hosting settings. So does every file only the project has, such as its own skills. The two `tasks` folders are shared because they are the page for the harness's own task list. A decision that a shared file cites and the project's log lacks is in the template's log.
 
-- A check can fail because the harness now expects something newer in an app file. Where the project never changed that feature folder or page, take the template's version of it (`git restore --source=$NEW --staged --worktree -- <path>`); otherwise adapt the project's file.
-- A document that shared files link to and the project doesn't have (`DOC_OWNER_PREFERENCES.md`) is taken the same way, once.
+- A check can fail because the harness now expects something newer in an app file. Adapt the project's file with the smallest change that passes. Take the template's version (`git restore --source=$NEW --staged --worktree -- <path>`) only of files the project never changed and when no user can notice the difference. A difference they can notice is named in the question, and never goes against what the project has decided or left open.
+- A document that shared files link to and the project doesn't have is taken from the template, once. Of `DOC_OWNER_PREFERENCES.md` take only the headings and explanation, with empty lists: the preferences in it are the template owner's.
 
 ## Collisions
 
